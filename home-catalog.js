@@ -24,9 +24,9 @@
     list.replaceChildren();
     for(const x of found.slice(0,3)){
      const li=el('li'),a=el('a');a.href=detail(x);
-     const icon=el('span','mb-academy-icon',isAcademy?(x.archiveKind==='materials'?'📄':'▶'):'▤');icon.setAttribute('aria-hidden','true');
+     let icon;if(isAcademy&&/^\.\/assets\/academy\/[a-z0-9-]+\.webp$/.test(x.thumbnail?.image||'')){icon=el('img','mb-catalog-photo');icon.src=x.thumbnail.image;icon.alt='';icon.loading='lazy';icon.decoding='async';icon.onerror=()=>icon.remove()}else if(!isAcademy){icon=el('span','mb-academy-icon','▤');icon.setAttribute('aria-hidden','true')}else{icon=el('span','mb-catalog-no-photo');icon.setAttribute('aria-hidden','true')}
      const info=el('span','mb-catalog-text');
-     if(isAcademy){info.append(el('small','',x.archiveKind==='materials'?kindNames[x.type]+' · پوستر یا فایل':kindNames[x.type]+' · '+(x.recording==='provider'?'فیلم از برگزارکننده':'فیلم عمومی')))}
+     if(isAcademy){info.append(el('small','',x.archiveKind==='materials'?kindNames[x.type]+' · پوستر یا فایل':kindNames[x.type]+' · '+(x.recording==='provider'?'دسترسی با خرید دوره':'رایگان')))}
      else info.append(el('small','',x.kind));
      info.append(el('strong','',x.title));
      if(isAcademy){const time=el('time','mb-catalog-date',x.date);time.dateTime=x.sortDate;info.append(time)}

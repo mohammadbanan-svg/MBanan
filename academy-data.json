@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "updated": "2026-12-11",
   "owner": "دکتر محمد بنان",
   "channel": "https://t.me/MBanan",
@@ -83,7 +83,12 @@
       ],
       "sortDate": "2026-11-04",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/revit-tehran.webp",
+        "alt": "پوستر اصلی؛ دوره رایگان Revit Structure دانشگاه تهران",
+        "source": "https://t.me/MBanan/429"
+      }
     },
     {
       "id": "wallpost-qa",
@@ -116,7 +121,12 @@
       ],
       "sortDate": "2026-11-03",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/wallpost-qa.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ پرسش‌وپاسخ طراحی، نظارت و اجرای وال‌پست",
+        "source": "https://jasazeh.ir/product/wallpost/"
+      }
     },
     {
       "id": "foundation-qa-1405",
@@ -148,7 +158,12 @@
       ],
       "sortDate": "2026-11-03",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/foundation-qa-1405.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ پرسش‌وپاسخ طراحی فونداسیون",
+        "source": "https://jasazeh.ir/product/safe-webinar/"
+      }
     },
     {
       "id": "shearwall-qa-1405",
@@ -181,7 +196,12 @@
       ],
       "sortDate": "2026-11-01",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/shearwall-qa-1405.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ پرسش‌وپاسخ طراحی دیوار برشی",
+        "source": "https://jasazeh.ir/product/wsw/"
+      }
     },
     {
       "id": "asce7-vs-2800",
@@ -214,7 +234,12 @@
       "note": "فیلم قابل بازبینی در این فهرست تأیید نشده است.",
       "sortDate": "2026-09-21",
       "recording": "none",
-      "archiveKind": "materials"
+      "archiveKind": "materials",
+      "thumbnail": {
+        "image": "./assets/academy/asce7-vs-2800.webp",
+        "alt": "پوستر اصلی؛ سمینار و وبینار استاندارد ۲۸۰۰: مقایسه با ASCE 7-22",
+        "source": "https://t.me/MBanan/1861"
+      }
     },
     {
       "id": "concrete-site-seminar-1405",
@@ -270,7 +295,12 @@
       ],
       "sortDate": "2026-07-11",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/concrete-site-seminar-1405.webp",
+        "alt": "پوستر اصلی؛ چالش‌های اجرایی و نکات نظارتی در سازه‌های بتن‌آرمه",
+        "source": "https://t.me/MBanan/1669"
+      }
     },
     {
       "id": "apadana-1404-2-1",
@@ -328,7 +358,12 @@
       "note": "لینک‌ها عیناً از فهرست عمومی مدرس هستند.",
       "sortDate": "2026-06-21",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/apadana-1404-2-1.webp",
+        "alt": "نمای اسلاید از فیلم کلاس؛ سازه‌های بتن‌آرمه ۱ (عمران)",
+        "source": "https://my.uupload.ir/dl/dxv4JNBr"
+      }
     },
     {
       "id": "apadana-1404-2-2",
@@ -385,7 +420,12 @@
       "note": "لینک‌ها عیناً از فهرست عمومی مدرس هستند.",
       "sortDate": "2026-06-21",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/apadana-1404-2-2.webp",
+        "alt": "نمای اسلاید از فیلم کلاس؛ اصول مهندسی زلزله (عمران)",
+        "source": "https://my.uupload.ir/dl/NdQ8aEOd"
+      }
     },
     {
       "id": "apadana-1404-2-3",
@@ -441,7 +481,12 @@
       ],
       "sortDate": "2026-06-21",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/apadana-1404-2-3.webp",
+        "alt": "نمای اسلاید از فیلم کلاس؛ طراحی ساختمان‌های بتنی (معماری)",
+        "source": "https://my.uupload.ir/dl/dxv8b66z"
+      }
     },
     {
       "id": "apadana-1404-2-4",
@@ -492,7 +537,12 @@
       ],
       "sortDate": "2026-06-21",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/apadana-1404-2-4.webp",
+        "alt": "نمای اسلاید از فیلم کلاس؛ مقاومت مصالح و سازه‌های فلزی (معماری)",
+        "source": "https://my.uupload.ir/dl/4e0gk1r7"
+      }
     },
     {
       "id": "foundation-safe-sabz-course",
@@ -522,7 +572,12 @@
       "note": "دسترسی و ثبت‌نام در اختیار عرضه‌کننده است؛ فیلم تجاری در سایت منتشر نشده است.",
       "sortDate": "2026-06-13",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/foundation-safe-sabz-course.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ دورهٔ جامع طراحی فونداسیون در SAFE",
+        "source": "https://sabzsaze.com/product/safe/"
+      }
     },
     {
       "id": "revit-jasazeh",
@@ -555,7 +610,12 @@
       "note": "دسترسی به دوره از مسیر برگزارکننده است.",
       "sortDate": "2026-06-08",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/revit-jasazeh.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ Revit Structure بر مبنای BIM؛ مدل‌سازی سازه‌های فولادی و بتنی",
+        "source": "https://jasazeh.ir/product/revit/"
+      }
     },
     {
       "id": "wallpost-kazerun",
@@ -594,7 +654,12 @@
       "note": "لینک فیلم در پست اصلی است.",
       "sortDate": "2025-12-03",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/wallpost-kazerun.webp",
+        "alt": "پوستر اصلی؛ سمینار و وبینار وال‌پست در کازرون",
+        "source": "https://t.me/MBanan/1360"
+      }
     },
     {
       "id": "wallpost-estahban",
@@ -621,7 +686,12 @@
       "note": "لینک فیلم در پست اصلی است.",
       "sortDate": "2025-12-01",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/wallpost-estahban.webp",
+        "alt": "پوستر اصلی؛ سمینار و وبینار وال‌پست در استهبان",
+        "source": "https://t.me/MBanan/1331"
+      }
     },
     {
       "id": "advanced-concrete-apadana",
@@ -678,7 +748,12 @@
       "note": "با جلسات استهبان و کازرون و نسخهٔ تجاری وبینار اشتباه نشود.",
       "sortDate": "2025-11-03",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/wallpost-public.webp",
+        "alt": "تصویر اصلی؛ وبینار وال‌پست؛ فیلم و جزوهٔ آموزشی",
+        "source": "https://t.me/MBanan/1233"
+      }
     },
     {
       "id": "concrete-design-tehran",
@@ -709,7 +784,12 @@
       "duration": "۷۲ ساعت",
       "sortDate": "2025-08-26",
       "recording": "provider",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/concrete-design-tehran.webp",
+        "alt": "کاور منتشرشدهٔ برگزارکننده؛ طراحی ساختمان‌های بتن‌آرمه",
+        "source": "https://jasazeh.ir/product/reinforced-concrete-design/"
+      }
     },
     {
       "id": "architecture-structural-notes-1404",
@@ -739,7 +819,12 @@
       "note": "فیلم در پست اصلی کانال منتشر شده است.",
       "sortDate": "2025-05-31",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/architecture-structural-notes-1404.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ نکات سازه‌ای در نقشه‌های معماری",
+        "source": "https://t.me/MBanan/939"
+      }
     },
     {
       "id": "2800-draft-civiltalks",
@@ -769,7 +854,12 @@
       "note": "موضوع مربوط به پیش‌نویس همان زمان است؛ آن را با متن ابلاغی اشتباه نگیرید.",
       "sortDate": "2025-05-16",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/2800-draft-civiltalks.webp",
+        "alt": "پوستر اصلی؛ بررسی پیش‌نویس ویرایش پنجم استاندارد ۲۸۰۰؛ بخش اول",
+        "source": "https://t.me/MBanan/869"
+      }
     },
     {
       "id": "foundation-project-sabz",
@@ -799,7 +889,12 @@
       "note": "فیلم قابل بازبینی در این فهرست تأیید نشده است.",
       "sortDate": "2024-12-30",
       "recording": "none",
-      "archiveKind": "materials"
+      "archiveKind": "materials",
+      "thumbnail": {
+        "image": "./assets/academy/foundation-project-sabz.webp",
+        "alt": "پوستر اصلی؛ مدل‌سازی و نقشه‌های اجرایی فونداسیون",
+        "source": "https://sabzsaze.com/product/foundation_plans/"
+      }
     },
     {
       "id": "aparat-tutorial-jt4vj",
@@ -828,7 +923,12 @@
       "note": "",
       "sortDate": "2024-03-29",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-jt4vj.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ ساخت فمیلی تیرچه در Revit 2025",
+        "source": "https://www.aparat.com/v/jt4vJ"
+      }
     },
     {
       "id": "asce7-seminar-1402",
@@ -861,7 +961,12 @@
       "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند.",
       "sortDate": "2024-02-16",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/asce7-seminar-1402.webp",
+        "alt": "تصویر آغاز بخش دوم فیلم؛ بررسی رویکرد ویرایش پنجم استاندارد ۲۸۰۰ بر پایهٔ ASCE 7",
+        "source": "https://t.me/MBanan/234"
+      }
     },
     {
       "id": "revit-structure-workshop-1402",
@@ -886,7 +991,12 @@
       "note": "فیلم قابل بازبینی در این فهرست تأیید نشده است.",
       "sortDate": "2023-12-27",
       "recording": "none",
-      "archiveKind": "materials"
+      "archiveKind": "materials",
+      "thumbnail": {
+        "image": "./assets/academy/revit-structure-workshop-1402.webp",
+        "alt": "برنامهٔ اصلی همایش شامل کارگاه؛ کارگاه Revit Structure",
+        "source": "https://t.me/MBanan/172"
+      }
     },
     {
       "id": "aparat-tutorial-w757m08",
@@ -915,7 +1025,12 @@
       "note": "",
       "sortDate": "2023-11-16",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-w757m08.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ ترسیم دال با شیب در دو راستا و مش آرماتور در Revit",
+        "source": "https://www.aparat.com/v/w757m08"
+      }
     },
     {
       "id": "aparat-tutorial-s80126s",
@@ -943,7 +1058,12 @@
       "note": "",
       "sortDate": "2023-09-24",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-s80126s.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ نصب افزونهٔ YQArch در AutoCAD",
+        "source": "https://www.aparat.com/v/s80126s"
+      }
     },
     {
       "id": "concrete-site-seminar-1402",
@@ -989,7 +1109,12 @@
       ],
       "sortDate": "2023-08-01",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/concrete-site-seminar-1402.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ نکات فنی و اجرایی سازه‌های بتن‌آرمه",
+        "source": "https://www.aparat.com/v/c64u789"
+      }
     },
     {
       "id": "aparat-tutorial-q4109mf",
@@ -1017,7 +1142,12 @@
       "note": "",
       "sortDate": "2023-03-14",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-q4109mf.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ مرتب‌سازی ترازها با Level، بدون تغییر نام",
+        "source": "https://www.aparat.com/v/q4109mf"
+      }
     },
     {
       "id": "revit-bim-1401",
@@ -1071,7 +1201,12 @@
       "note": "",
       "sortDate": "2022-09-10",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-a31s919.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ خروجی ETABS برای استفاده در Revit Structure",
+        "source": "https://www.aparat.com/v/a31s919"
+      }
     },
     {
       "id": "aparat-tutorial-c330o3c",
@@ -1099,7 +1234,12 @@
       "note": "",
       "sortDate": "2022-09-03",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-c330o3c.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ تعریف Tower و اعمال بار باد در ETABS 20.3",
+        "source": "https://www.aparat.com/v/c330o3c"
+      }
     },
     {
       "id": "aparat-tutorial-prwf9",
@@ -1128,7 +1268,12 @@
       "note": "",
       "sortDate": "2022-09-02",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/aparat-tutorial-prwf9.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ ساخت فمیلی مقطع IPE در Revit Structure",
+        "source": "https://www.aparat.com/v/pRwF9"
+      }
     },
     {
       "id": "revit-navid-pars-aparat-1401",
@@ -1228,7 +1373,12 @@
       "note": "این دوره جدا از دورهٔ رایگان ۱۱ جلسه‌ای دانشگاه تهران است.",
       "sortDate": "2022-09-01",
       "recording": "public",
-      "archiveKind": "recordings"
+      "archiveKind": "recordings",
+      "thumbnail": {
+        "image": "./assets/academy/revit-navid-pars-aparat-1401.webp",
+        "alt": "تصویر پیش‌نمایش فیلم؛ دورهٔ رایگان Revit Structure مؤسسهٔ نوید پارس",
+        "source": "https://www.aparat.com/v/1NeD9"
+      }
     }
   ],
   "categories": [

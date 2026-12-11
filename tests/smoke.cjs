@@ -74,7 +74,7 @@ assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="moti
 assert.match(homeCss,/grid-template-areas:"academy resources motion";align-items:stretch/);
 assert.match(homeCss,/\.mb-header-tools\{[^}]*margin-inline-start:auto/);
 assert.match(homeCss,/padding:var\(--showcase-padding\)/);
-function element(){return {children:[],set innerHTML(_){this.children=[]},setAttribute(){},append(...args){this.children.push(...args)},prepend(...args){this.children.unshift(...args)}}}
+function element(){return {children:[],dataset:{},set innerHTML(_){this.children=[]},setAttribute(){},append(...args){this.children.push(...args)},prepend(...args){this.children.unshift(...args)}}}
 (async()=>{
   for(const id of selected){
     assert.ok(academicEvents.some(e=>e.id===id));
@@ -89,7 +89,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۶<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۷<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -241,7 +241,7 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.26');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.27');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1/);
@@ -255,7 +255,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.26');assert.equal(fa.textContent,'۱٫۸٫۲۶');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.27');assert.equal(fa.textContent,'۱٫۸٫۲۷');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
@@ -285,3 +285,15 @@ assert.ok(!registrationEvents.some(x=>academicEvents.some(y=>x.id===y.id)));
  r.input.value='ناموجود___';r.input.changed();assert.equal(r.list.children.length,0);
  console.log('PASS: homepage live search, dated placeholders, materials and recordings separate.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.match(acad,/provider:'دسترسی با خرید دوره'/);
+assert.match(acad,/public:'رایگان'/);
+assert.match(acad,/id="accessFilters"/);
+assert.equal(academicEvents.filter(x=>x.thumbnail).length,30);
+for(const x of academicEvents.filter(x=>x.thumbnail)){
+ const image=x.thumbnail.image.slice(2);assert.match(image,/^assets\/academy\/[a-z0-9-]+\.webp$/);
+ assert.match(x.thumbnail.source,/^https:\/\//);assert.ok(x.thumbnail.alt.includes(x.title));
+ const bytes=fs.readFileSync(path.join(__dirname,'..',image));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+}
+assert.ok(home.includes('./assets/academy/revit-tehran.webp'));
+console.log('PASS: approved access labels and 30 real-event thumbnails.');
