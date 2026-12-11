@@ -70,7 +70,7 @@ const brandTools=home.match(/<div class="mb-header-tools">.*?<\/button><\/div>/)
 assert.ok(brandTools?.includes('Banan AI')&&brandTools.includes('mbanan-telegram.webp')&&brandTools.includes('id="theme"'));
 const homeCss=read('assets/home-motion.css');
 assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="motionStudio"'));
-assert.match(homeCss,/grid-template-areas:"academy motion";align-items:stretch/);
+assert.match(homeCss,/grid-template-areas:"academy resources motion";align-items:stretch/);
 assert.match(homeCss,/\.mb-header-tools\{[^}]*margin-inline-start:auto/);
 assert.match(homeCss,/padding:var\(--showcase-padding\)/);
 function element(){return {children:[],set innerHTML(_){this.children=[]},setAttribute(){},append(...args){this.children.push(...args)},prepend(...args){this.children.unshift(...args)}}}
@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۴')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۵')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -106,3 +106,9 @@ assert.ok(home.includes('نسخه ۱٫۸٫۱۴')&&home.includes('<span>👨‍�
 })().catch(e=>{console.error(e);process.exitCode=1});
 
 for(const page of [home,acad]){assert.match(page,/>آکادمی دکتر محمد بنان</);assert.doesNotMatch(page,/آکادمی مهندسی/)}
+
+assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="mb-resources-heading"')&&showcase.indexOf('id="mb-resources-heading"')<showcase.indexOf('id="motionStudio"'));
+assert.match(homeCss,/\.rolegrid,\.mb-showcase\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:12px/);
+assert.match(home,/<\/div><\/section>\s*<div class="mb-showcase">/);
+assert.ok(showcase.includes('library.html#verified-resources')&&showcase.includes('./files.html'));
+assert.ok(read('library.html').includes('id="verified-resources"'));
