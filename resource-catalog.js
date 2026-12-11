@@ -22,7 +22,7 @@
     const categories=[{id:'all',title:'همهٔ منابع'},...data.categories];
     function render(){
       const q=norm(query.value);
-      const selected=data.items.filter(x=>(category==='all'||x.category===category)&&norm([x.title,x.kind,x.desc].join(' ')).includes(q));
+      const selected=data.items.filter(x=>!x.id.startsWith('code-ref-')&&(category==='all'||x.category===category)&&norm([x.title,x.kind,x.desc].join(' ')).includes(q));
       for(const btn of filters.children)btn.setAttribute('aria-pressed',String(category===btn.dataset.c));
       items.replaceChildren();
       for(const group of categories.slice(1)){

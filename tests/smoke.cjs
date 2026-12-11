@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۲۲')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۲۳')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -219,3 +219,17 @@ assert.equal(academicEvents.find(x=>x.id==='revit-navid-pars-aparat-1401').mater
 assert.match(reg,/<section id="site-membership"[\s\S]*عضویت هنوز باز نیست/);
 assert.match(reg,/<section id="current-events"[\s\S]*id="events"/);
 assert.doesNotMatch(reg,/<form\b|<input\b/);
+const lib=read('library.html'), handbook=JSON.parse(read('engineering-data.json'));
+assert.deepEqual(handbook.books.map(x=>x.number).sort((a,b)=>a-b),Array.from({length:24},(_,i)=>i+1));
+assert.match(lib,/<section id="standard2800"[\s\S]*<section id="national-catalog"/);
+assert.match(lib,/\['چهارم','ویرایش چهارم'\],\['پنجم','ویرایش پنجم'\]/);
+assert.match(lib,/\[\.\.\.data.books\].sort\(\(a,b\)=>a.number-b.number\)/);
+const videoIds=new Set(academicEvents.flatMap(x=>[...x.links,...(x.materials||[])]).filter(x=>/^https:\/\/www\.aparat\.com\/v\/[A-Za-z0-9]+$/.test(x.url)).map(x=>x.url));
+assert.equal(videoIds.size,28);
+assert.equal(academicEvents.filter(x=>x.type==='tutorial').length,7);
+assert.match(acad,/topic=aparat#academy-catalog/);
+console.log('PASS: full 28-video Aparat inventory, numerical chapters 1–24, separate 2800 editions.');
+
+assert.match(reg,/id="site-membership" class="card register-section register-membership"/);
+assert.match(reg,/id="current-events" class="card register-section register-events"/);
+assert.match(reg,/register-badge">به‌زودی/);

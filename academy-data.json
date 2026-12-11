@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated": "2026-12-11",
   "owner": "دکتر محمد بنان",
   "channel": "https://t.me/MBanan",
@@ -597,7 +597,8 @@
       "categories": [
         "concrete",
         "field",
-        "structural"
+        "structural",
+        "aparat"
       ],
       "links": [
         {
@@ -1337,7 +1338,8 @@
       ],
       "categories": [
         "bim",
-        "professional"
+        "professional",
+        "aparat"
       ],
       "links": [
         {
@@ -1416,6 +1418,185 @@
         }
       ],
       "note": "این دوره جدا از دورهٔ رایگان ۱۱ جلسه‌ای دانشگاه تهران است."
+    },
+    {
+      "id": "aparat-tutorial-jt4vj",
+      "type": "tutorial",
+      "status": "past",
+      "title": "ساخت فمیلی تیرچه در Revit 2025",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۱۰ فروردین ۱۴۰۳",
+      "duration": "۳۲:۱۸",
+      "desc": "آموزش ساخت فمیلی تیرچه برای مدل‌سازی سقف.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim",
+        "concrete"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/jt4vJ"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-w757m08",
+      "type": "tutorial",
+      "status": "past",
+      "title": "ترسیم دال با شیب در دو راستا و مش آرماتور در Revit",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۲۵ آبان ۱۴۰۲",
+      "duration": "۰۴:۴۶",
+      "desc": "ترسیم دال شیب‌دار و نمایش شبکهٔ آرماتور.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim",
+        "concrete"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/w757m08"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-s80126s",
+      "type": "tutorial",
+      "status": "past",
+      "title": "نصب افزونهٔ YQArch در AutoCAD",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۰۲ مهر ۱۴۰۲",
+      "duration": "۰۲:۱۵",
+      "desc": "راهنمای نصب افزونه؛ نسخه و منبع دریافت را مستقل بررسی کنید.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/s80126s"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-q4109mf",
+      "type": "tutorial",
+      "status": "past",
+      "title": "مرتب‌سازی ترازها با Level، بدون تغییر نام",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۲۳ اسفند ۱۴۰۱",
+      "duration": "۰۱:۵۲",
+      "desc": "گردش کار آموزشی برای یکدست‌کردن ترتیب ترازها.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/q4109mf"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-a31s919",
+      "type": "tutorial",
+      "status": "past",
+      "title": "خروجی ETABS برای استفاده در Revit Structure",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۱۹ شهریور ۱۴۰۱",
+      "duration": "۰۶:۲۱",
+      "desc": "نمونهٔ انتقال داده بین دو نرم‌افزار؛ صحت مدل انتقال‌یافته نیازمند کنترل است.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/a31s919"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-c330o3c",
+      "type": "tutorial",
+      "status": "past",
+      "title": "تعریف Tower و اعمال بار باد در ETABS 20.3",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۱۲ شهریور ۱۴۰۱",
+      "duration": "۳۲:۰۸",
+      "desc": "دموی نرم‌افزاری؛ ضوابط بارگذاری و اعتبار مدل مستقل بررسی شوند.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/c330o3c"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "aparat-tutorial-prwf9",
+      "type": "tutorial",
+      "status": "past",
+      "title": "ساخت فمیلی مقطع IPE در Revit Structure",
+      "host": "کانال آپارات محمد بنان",
+      "role": "مدرس: محمد بنان",
+      "date": "انتشار در آپارات: ۱۱ شهریور ۱۴۰۱",
+      "duration": "۲۵:۲۴",
+      "desc": "معرفی محیط Family و دسته‌بندی مقاطع فولادی IPE.",
+      "tags": [
+        "آپارات"
+      ],
+      "categories": [
+        "aparat",
+        "bim",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "تماشای ویدئو در آپارات",
+          "url": "https://www.aparat.com/v/pRwF9"
+        }
+      ],
+      "note": ""
     }
   ],
   "categories": [
@@ -1426,6 +1607,10 @@
     {
       "id": "wallpost",
       "title": "وال‌پست و مهار دیوار"
+    },
+    {
+      "id": "aparat",
+      "title": "آموزش‌های آپارات"
     },
     {
       "id": "seismic",
