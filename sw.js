@@ -1,5 +1,5 @@
-const CACHE='banan-ai-v18-44';
-const SHELL=['index.html','site-version.json','site-version.js','registration.html','academy.html','academy-data.json','events-data.json','home-catalog.js','files.html','desktop.js',
+const CACHE='banan-ai-v18-45';
+const SHELL=['index.html','site-version.json','site-version.js','registration.html','academy.html','academy-data.json','events-data.json','home-catalog.js','home-member.js','files.html','desktop.js',
   'desktop.css','assets/home-motion.css','assets/home-motion.js','assets/brand/mbanan-telegram.webp','assets/brand/site-icon-192.png','assets/brand/site-icon-512.png','media/mbanan-solat-poster.webp','media/mbanan-stair-poster.webp','media/mbanan-software-poster.webp','media/mbanan-github-poster.webp','assets/vazir.css','assets/fonts/Vazir-Regular.woff','assets/fonts/Vazir-Bold.woff','office-reader.js','file-visuals.js','file-center.js','assets/file-center.css','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
   'icon.svg','seismic.html','beam.html','field.html','library.html','assets/iran-profile-cities.json','steel-connections.html','engineering-data.json','resource-catalog.json','resource-catalog.js','offline.html','privacy.html'];
 const scope=new URL(self.registration.scope);
