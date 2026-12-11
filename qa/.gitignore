@@ -4,3 +4,5 @@ node_modules/
 **/playwright-report/
 pagefind/site/
 links/*.json
+ifc/viewer-desktop.png
+ifc/viewer-narrow.png
