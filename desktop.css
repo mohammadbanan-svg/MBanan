@@ -35,3 +35,5 @@ body.light .mbdesk .deskfold>summary:hover{background:#dceaf0}
 body.light .mbdesk .deskfold-active>summary{background:#ccebe6;color:#006b66}
 body.light .mbdesk .deskchildren{border-color:#9bb5c6}
 }
+
+@media screen and (min-width:1100px){.mbdesk .deskbrand{gap:6px}.mbdesk .deskmark{flex:none}.mbdesk .desktelegram{width:31px;height:31px;border-radius:50%;object-fit:cover;flex:none}.mbdesk .deskbrand strong{font-size:14px}.mbdesk .deskbrand small{font-size:9px}}
