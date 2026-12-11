@@ -219,7 +219,7 @@ assert.ok(home.includes('class="mb-social-link mb-social-aparat" href="https://w
 assert.equal(academicEvents.find(x=>x.id==='concrete-site-seminar-1402').materials.length,4);
 assert.equal(academicEvents.find(x=>x.id==='revit-navid-pars-aparat-1401').materials.length,17);
 
-assert.match(reg,/<section id="site-membership"[\s\S]*عضویت هنوز باز نیست/);
+assert.match(reg,/<section id="site-membership"[\s\S]*عضویت عمومی هنوز راه‌اندازی نشده است/);
 assert.match(reg,/<section id="current-events"[\s\S]*id="events"/);
 assert.doesNotMatch(reg,/<form\b|<input\b/);
 const lib=read('library.html'), handbook=JSON.parse(read('engineering-data.json'));
@@ -243,7 +243,7 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.40');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.41');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1830/);
@@ -257,7 +257,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.40');assert.equal(fa.textContent,'۱٫۸٫۴۰');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.41');assert.equal(fa.textContent,'۱٫۸٫۴۱');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
