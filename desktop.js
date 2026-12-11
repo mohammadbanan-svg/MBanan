@@ -39,12 +39,13 @@
   nav.setAttribute('role','navigation');
   nav.className='mbdesk';
   nav.setAttribute('aria-label','ناوبری دسکتاپ');
-  nav.innerHTML='<div class="deskbrand"><span class="deskmark">MB</span><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.4</small></div></div>';
+  nav.innerHTML='<div class="deskbrand"><span class="deskmark">MB</span><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.5</small></div></div>';
   const links=new Map(), parents=new Map();
   function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg>';}
   function link([id,name,href]){
     const a=document.createElement('a');
     a.href=href;
+    a.dataset.deskItem=id;
     a.innerHTML=icon(id);
     const label=document.createElement('span');
     label.textContent=name;
@@ -56,6 +57,7 @@
   for(const [id,title,children] of groups){
     const section=document.createElement('details');
     section.className='deskfold';
+    section.dataset.deskGroup=id;
     const summary=document.createElement('summary');
     summary.innerHTML=icon(id);
     const label=document.createElement('span');
@@ -81,6 +83,13 @@
   document.body.prepend(nav);
   function synchronize(){
     const key=active(), parent=parents.get(key);
+    const area={
+      calc:'calc',seismic:'calc',beam:'calc',quantity:'calc',
+      supervision:'supervision',project:'supervision',construction:'construction',
+      academy:'academy',live:'academy'
+    }[key];
+    if(area)document.body.dataset.mbArea=area;
+    else delete document.body.dataset.mbArea;
     for(const [id,a] of links){
       if(id===key) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
@@ -91,6 +100,28 @@
       const records=document.getElementById('recordList');
       if(records?.hidden)document.getElementById('records')?.click();
     }
+  }
+  const preview=params.get('palette');
+  let paletteOn=preview==='sections';
+  try {
+    if(preview==='default')sessionStorage.removeItem('banan-section-palette');
+    else if(preview==='sections')sessionStorage.setItem('banan-section-palette','on');
+    paletteOn=sessionStorage.getItem('banan-section-palette')==='on';
+  } catch {}
+  if(paletteOn){
+    document.body.dataset.mbPalette='sections';
+    const box=document.createElement('div');
+    box.className='mb-palette-note';
+    const label=document.createElement('span');
+    label.textContent='پیش‌نمایش رنگ‌بندی بخش‌ها';
+    const reset=document.createElement('a');
+    const url=new URL(location.href);
+    url.searchParams.set('palette','default');
+    reset.href=url.href;
+    reset.textContent='بازگشت به رنگ فعلی';
+    box.append(label,reset);
+    const main=document.querySelector('main');
+    if(main)main.prepend(box);
   }
   synchronize();
   addEventListener('hashchange',synchronize);
