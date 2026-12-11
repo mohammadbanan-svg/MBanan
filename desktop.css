@@ -83,3 +83,11 @@ body[data-mb-area] main .tag{color:var(--p-area)}
   body:not(.light)[data-mb-area]{background-color:var(--p-wash-fallback)}
  }
 }
+
+/* Decorative emoji are visually separated from, but not part of, the label. */
+.mb-emoji-heading{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:4px}
+.mb-role-emoji{display:inline-flex;align-items:center;gap:6px;direction:ltr;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:.72em;line-height:1;white-space:nowrap}
+.mb-role-emoji[hidden]{display:none!important}
+.tabs .mb-emoji-heading{column-gap:8px}
+.tabs .mb-role-emoji{font-size:.9em;gap:4px}
+@media(max-width:480px){.mb-emoji-heading{column-gap:9px}.mb-role-emoji{gap:4px}}

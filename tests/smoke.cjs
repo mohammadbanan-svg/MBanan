@@ -51,3 +51,13 @@ assert.ok(order[0]>=0 && order[0]<order[1] && order[1]<order[2]);
 assert.equal((home.match(/id="motionStudio"/g)||[]).length,1);
 assert.equal(home.match(/<video\b[^>]*>/)?.[0]?.includes(' muted'),false);
 console.log('PASS: field CSV/checklists, beam reference cases, signed charts with mm and zero, homepage order and sound.');
+const field=read('field.html');
+for(const [key,title] of [['calc','محاسبات'],['supervision','نظارت'],['construction','اجرا']]){
+  const start=home.indexOf('data-palette-card="'+key+'"');
+  const tile=home.slice(start,home.indexOf('</a>',start));
+  assert.ok(tile.includes('<svg')&&tile.includes('<span>'+title+'</span>'));
+  const icons=tile.match(/class="mb-role-emoji" aria-hidden="true">((?:<span>[^<]+<\/span>){3})<\/span>/);
+  assert.ok(icons);
+  assert.ok(field.includes(icons[1]));
+}
+assert.ok(field.includes("$('headingConstruction').hidden=role!=='construction'"));
