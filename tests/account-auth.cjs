@@ -6,7 +6,9 @@ const source=html.match(/<script type="module">([\s\S]+)<\/script>/)[1]
 function el(){return {hidden:true,value:'',dataset:{},handlers:{},button:{disabled:false,textContent:'send'},addEventListener(n,fn){this.handlers[n]=fn},querySelector(){return this.button},focus(){},replaceChildren(){},append(){}}}
 async function launch(query='',{valid=true,confirmed=true,sendError=null}={}){
   const location=new URL('https://mohammadbanan-svg.github.io/MBanan/account.html'+query);
-  const e={},digits=Array.from({length:6},el),calls=[];
+  const count=[...html.matchAll(/aria-label="رقم [0-9]+"/g)].length;
+  assert.equal(count,8);
+  const e={},digits=Array.from({length:count},el),calls=[];
   let active=false;
   const get=id=>e[id]??(e[id]=el());
   const client={auth:{
@@ -45,7 +47,10 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null}={}){
  assert.deepEqual(a.calls[0],['send','pilot@example.test','https://mohammadbanan-svg.github.io/MBanan/account.html']);
  a.digits[0].value='۱۲۳۴۵۶';a.digits[0].handlers.input();
  await a.get('otpForm').handlers.submit(submit);
- assert.deepEqual(a.calls.find(x=>x[0]==='verify'),['verify','pilot@example.test','123456','email']);
+ assert.ok(!a.calls.some(x=>x[0]==='verify'));
+ a.digits[0].handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
+ await a.get('otpForm').handlers.submit(submit);
+ assert.deepEqual(a.calls.find(x=>x[0]==='verify'),['verify','pilot@example.test','01234567','email']);
  assert.equal(a.get('member').hidden,false);
  assert.equal(a.get('email').readOnly,false);
  const pilot=await launch();
@@ -58,5 +63,5 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null}={}){
  await smtp.get('loginForm').handlers.submit(submit);
  assert.match(smtp.get('emailFeedback').textContent,/SMTP.*HTTP 500/);
  assert.equal(smtp.get('email').readOnly,false);
- console.log('PASS: PKCE callback cleanup and failure, verified-email gate, resend lock and Persian six-digit OTP with mocked auth.');
+ console.log('PASS: PKCE callback cleanup and failure, verified-email gate, resend lock and Persian eight-digit OTP with mocked auth.');
 })().catch(e=>{console.error(e);process.exitCode=1});
