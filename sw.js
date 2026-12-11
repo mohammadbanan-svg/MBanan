@@ -1,4 +1,4 @@
-const CACHE='banan-ai-v18-11';
+const CACHE='banan-ai-v18-12';
 const SHELL=['index.html','academy.html','academy-data.json','files.html','desktop.js',
   'desktop.css','assets/home-motion.css','assets/home-motion.js','assets/brand/mbanan-telegram.webp','assets/brand/site-icon-192.png','assets/brand/site-icon-512.png','media/mbanan-solat-poster.webp','media/mbanan-stair-poster.webp','media/mbanan-software-poster.webp','assets/vazir.css','assets/fonts/Vazir-Regular.woff','assets/fonts/Vazir-Bold.woff','office-reader.js','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
   'icon.svg','seismic.html','beam.html','field.html','library.html','engineering-data.json','offline.html'];
@@ -19,14 +19,16 @@ self.addEventListener('fetch',event=>{
   const page=u.pathname.slice(scope.pathname.length)||'index.html';
   // Never serve stale live-registration pages or intercept any API request.
   if(page==='live.html'&&req.mode==='navigate'){
-    event.respondWith(fetch(req).catch(async()=>await (await caches.open(CACHE)).match(canonical('offline.html'))||Response.error()));
+    event.respondWith(fetch(req,{cache:'no-cache'}).catch(async()=>await (await caches.open(CACHE)).match(canonical('offline.html'))||Response.error()));
     return;
   }
   if(!SHELL.includes(page))return;
   event.respondWith((async()=>{
     const c=await caches.open(CACHE),key=canonical(page);
     try {
-      const res=await fetch(req);
+      // Revalidate pages and app code while online; retain the local shell on network failure.
+      const refresh=req.mode==='navigate'||/\.(?:html|css|js|json|webmanifest)$/.test(page);
+      const res=await (refresh?fetch(req,{cache:'no-cache'}):fetch(req));
       if(res.ok&&res.type==='basic'){try{await c.put(key,res.clone());}catch{}}
       return res;
     } catch {

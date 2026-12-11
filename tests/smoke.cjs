@@ -84,3 +84,19 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+assert.ok(home.includes('نسخه ۱٫۸٫۱۲')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+(async()=>{
+ const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
+ const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
+ const net={ok:true,type:'basic',clone(){return this}};
+ vm.runInNewContext(read('sw.js'),{URL,Response,self:{registration:{scope},addEventListener:(event,cb)=>listeners[event]=cb},caches:{open:async()=>cache},
+   fetch:async(req,opt)=>{calls.push([req.url,opt?.cache]);if(offline)throw Error('offline');return net;}});
+ const request=(path='',mode='navigate',method='GET')=>{let p;listeners.fetch({request:{url:scope+path,mode,method},respondWith:x=>{p=x}});return p};
+ assert.equal(await request(),net);assert.deepEqual(calls.at(-1),[scope,'no-cache']);assert.equal(saved.at(-1),scope+'index.html');
+ assert.equal(await request('assets/home-motion.css?v=1811','cors'),net);assert.equal(calls.at(-1)[1],'no-cache');
+ assert.equal(request('live.html','cors','POST'),undefined);
+ assert.equal(request('media/mbanan-solat-wide.mp4','cors'),undefined);
+ offline=true;assert.equal(await request(),'cached:'+scope+'index.html');
+ assert.equal(await request('live.html?event=2800-panel'),'cached:'+scope+'offline.html');
+ console.log('PASS: canonical homepage revalidation, offline cache, emoji.');
+})().catch(e=>{console.error(e);process.exitCode=1});
