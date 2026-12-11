@@ -40,7 +40,7 @@
 const $=id=>document.getElementById(id), node=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x};
 const hosts=new Set(['jasazeh.ir','civilbahonarshiraz.ir']);
 const anchor=(label,url,cls)=>{const a=node('a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
-fetch('./academy-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+fetch('./events-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const rows=d.events.filter(x=>x.status==='upcoming'&&/^\d{4}-\d{2}-\d{2}$/.test(x.iso)&&x.iso>=today&&x.registrationPage).sort((a,b)=>a.iso.localeCompare(b.iso));
  for(const item of rows){

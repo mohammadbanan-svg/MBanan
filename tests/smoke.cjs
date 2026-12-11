@@ -62,10 +62,11 @@ for(const [key,title] of [['calc','محاسبات'],['supervision','نظارت']
 }
 assert.ok(field.includes("$('headingConstruction').hidden=role!=='construction'"));
 const acad=read('academy.html'),academicEvents=JSON.parse(read('academy-data.json')).events;
+const registrationEvents=JSON.parse(read('events-data.json')).events;
 const showcase=home.split('<div class="mb-showcase">')[1].split('مهندسی دقیق‌تر،')[0];
 assert.ok(showcase.includes('id="motionStudio"')&&showcase.includes('id="mb-academy-heading"'));
 const selected=[...showcase.matchAll(/academy\.html\?event=([\w-]+)#academy-catalog/g)].map(m=>m[1]);
-assert.equal(new Set(selected).size,4);
+assert.equal(new Set(selected).size,1);
 const brandTools=home.match(/<div class="mb-header-tools">.*?<\/button><\/div>/)?.[0];
 assert.ok(brandTools?.includes('Banan AI')&&brandTools.includes('mbanan-telegram.webp')&&brandTools.includes('id="theme"'));
 const homeCss=read('assets/home-motion.css');
@@ -81,14 +82,14 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
     const context={document:{getElementById:k=>cache[k]??(cache[k]=element()),createElement:element,createElementNS:element},URL,URLSearchParams,location:new URL('https://example.com/academy.html?event='+id+'#academy-catalog'),history:{replaceState(){}},fetch:async()=>({ok:true,json:async()=>({events:academicEvents})})};
     vm.runInNewContext(acad.match(/<script>([\s\S]*?)<\/script>/)[1],context);
     await new Promise(setImmediate);
-    assert.equal(cache.cards.children.filter(x=>x.className==='card').length,1);
-    assert.ok(cache.cards.children[1].children.some(e=>e.textContent===academicEvents.find(x=>x.id===id).title));
-    cache.cards.children[0].onclick();
-    assert.equal(cache.cards.children.length,academicEvents.length);
+    assert.equal(cache.cards.children.filter(x=>x.className==='card archive-card').length,1);
+    assert.ok(cache.cards.children[0].children.some(e=>e.textContent===academicEvents.find(x=>x.id===id).title));
+    cache.featuredControls.children[0].onclick();
+    assert.equal(cache.cards.children.length,academicEvents.filter(x=>x.archiveKind==='recordings').length);
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۵<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۶<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -110,7 +111,7 @@ for(const page of [home,acad]){assert.match(page,/>آکادمی دکتر محم�
 assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="mb-resources-heading"')&&showcase.indexOf('id="mb-resources-heading"')<showcase.indexOf('id="motionStudio"'));
 assert.match(homeCss,/\.rolegrid,\.mb-showcase\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:12px/);
 assert.match(home,/<\/div><\/section>\s*<div class="mb-showcase">/);
-assert.ok(showcase.includes('library.html#verified-resources')&&showcase.includes('./files.html'));
+assert.ok(showcase.includes('library.html#verified-resources')&&showcase.includes('data-home-catalog="resources"'));
 assert.ok(read('library.html').includes('id="verified-resources"'));
 const swatches=[...homeCss.matchAll(/(--show-card:#[a-f0-9]{6};--show-wash:[^}]+)/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--show-([\w-]+):#([a-f0-9]{6})/g)].map(x=>[x[1],x[2]])));
 assert.equal(swatches.length,4);
@@ -185,11 +186,11 @@ assert.ok(home.includes('class="mb-register-cta" href="./registration.html"'));
 const reg=read('registration.html'), live=read('live.html');
 assert.match(live,/id="email" type="email"/);assert.match(live,/state.emailReady===true/);assert.doesNotMatch(live,/smsReady|type="tel"/);
 assert.match(live,/<form id="register" hidden>/);
-assert.ok(!academicEvents.some(x=>x.live?.registrationApi));
+assert.ok(!registrationEvents.some(x=>x.live?.registrationApi));
 (async()=>{
   const elm={}; const node=tag=>({children:[],append(...x){this.children.push(...x)},textContent:'',tag});
   class FixedDate extends Date{constructor(...a){super(...(a.length?a:['2026-12-11T07:30:00Z']))}}
-  vm.runInNewContext(reg.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:k=>elm[k]??(elm[k]=node()),createElement:node},Date:FixedDate,Intl,URL,fetch:async()=>({ok:true,json:async()=>({events:academicEvents})})});
+  vm.runInNewContext(reg.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:k=>elm[k]??(elm[k]=node()),createElement:node},Date:FixedDate,Intl,URL,fetch:async()=>({ok:true,json:async()=>({events:registrationEvents})})});
   await new Promise(setImmediate);assert.equal(elm.events.children.length,2);
   assert.ok(elm.events.children.flatMap(x=>x.children).some(x=>x.href==='https://civilbahonarshiraz.ir/visits/5'));
   console.log('PASS: shareable file report safely escapes data, registration links and disabled email form.');
@@ -207,8 +208,8 @@ assert.ok(home.includes('class="mb-social-link mb-social-aparat" href="https://w
     const context={document:{getElementById:k=>cache[k]??(cache[k]=element()),createElement:element,createElementNS:element},URL,URLSearchParams,location:new URL('https://example.com/academy.html?topic='+category+'#academy-catalog'),history:{replaceState(){}},fetch:async()=>({ok:true,json:async()=>({events:academicEvents,categories:topics})})};
     vm.runInNewContext(acad.match(/<script>([\s\S]*?)<\/script>/)[1],context);
     await new Promise(setImmediate);
-    assert.equal(cache.cards.children.filter(x=>x.className==='card').length,academicEvents.filter(x=>x.categories.includes(category)).length);
-    assert.ok(cache.cards.children.length>=5);
+    assert.equal(cache.cards.children.filter(x=>x.className==='card archive-card').length,academicEvents.filter(x=>x.archiveKind==='recordings'&&x.categories.includes(category)).length);
+    assert.ok(cache.cards.children.length>=4);
   }
   console.log('PASS: concrete and wallpost academy direct topic links, verified personal Aparat account.');
 })().catch(e=>{console.error(e);process.exitCode=1});
@@ -240,11 +241,11 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.25');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.26');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1/);
-assert.equal(academicEvents.length,81);
+assert.equal(academicEvents.length,32);
 assert.equal(curated.items.length,102);
 const apadana=Array.from({length:4},(_,i)=>academicEvents.find(x=>x.id==='apadana-1404-2-'+(i+1)));
 assert.deepEqual(apadana.map(x=>x.materials.length),[7,7,7,6]);
@@ -254,6 +255,33 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.25');assert.equal(fa.textContent,'۱٫۸٫۲۵');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.26');assert.equal(fa.textContent,'۱٫۸٫۲۶');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
+})().catch(e=>{console.error(e);process.exitCode=1});
+assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
+assert.equal(academicEvents.filter(x=>x.archiveKind==='recordings').length,28);
+assert.ok(academicEvents.every(x=>x.role.includes('محمد بنان')&&/^\d{4}-\d{2}-\d{2}$/.test(x.sortDate)));
+assert.ok(academicEvents.every((x,i)=>i===0||academicEvents[i-1].sortDate>=x.sortDate));
+assert.ok(!academicEvents.some(x=>x.id==='electrical-handover-fceo'));
+assert.match(acad,/id="academy-catalog"[\s\S]*فیلم‌های قابل بازبینی[\s\S]*id="academy-materials"[\s\S]*پوستر یا فایل/);
+assert.equal(registrationEvents.filter(x=>x.registrationPage).length,2);
+assert.ok(!registrationEvents.some(x=>academicEvents.some(y=>x.id===y.id)));
+(async()=>{
+ const environment=(kind)=>{
+  const input={value:'',addEventListener(_,cb){this.changed=cb}},form={querySelector:()=>input,addEventListener(_,cb){this.submit=cb}};
+  const list={...element(),replaceChildren(){this.children=[]}},liveStatus={},more={href:''};
+  const root={dataset:{homeCatalog:kind},querySelector:s=>({form,ul:list,'[role=status]':liveStatus,'[data-catalog-more]':more})[s]};
+  return {input,list,root,more};
+ };
+ const a=environment('academy'),r=environment('resources');
+ vm.runInNewContext(read('home-catalog.js'),{document:{querySelectorAll:()=>[a.root,r.root],createElement:element},URLSearchParams,fetch:async(path)=>({ok:true,json:async()=>path.includes('academy-data')?{events:academicEvents}:curated})});
+ await new Promise(setImmediate);
+ assert.equal(a.list.children.length,3);assert.equal(r.list.children.length,3);
+ const first=a.list.children[0].children[0];assert.match(first.href,/event=revit-tehran/);
+ assert.ok(first.children[1].children.some(x=>x.dateTime==='2026-11-04'));
+ a.input.value='وال‌پست';a.input.changed();assert.ok(a.list.children.length>0);assert.match(a.more.href,/\?q=/);
+ a.input.value='مقایسه ASCE';a.input.changed();assert.ok(a.list.children.length>=1);
+ r.input.value='مبحث ۹';r.input.changed();assert.ok(r.list.children.some(li=>li.children[0].href.includes('chapter=9')));
+ r.input.value='ناموجود___';r.input.changed();assert.equal(r.list.children.length,0);
+ console.log('PASS: homepage live search, dated placeholders, materials and recordings separate.');
 })().catch(e=>{console.error(e);process.exitCode=1});

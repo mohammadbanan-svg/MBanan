@@ -1,0 +1,112 @@
+{
+  "events": [
+    {
+      "id": "ai-civil-1405",
+      "type": "webinar",
+      "status": "upcoming",
+      "title": "کاربرد هوش مصنوعی در مهندسی عمران",
+      "host": "جعبه‌ابزار سازه",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "۲۶ آذر ۱۴۰۵، ساعت ۱۴ تا ۱۸",
+      "iso": "2026-12-17",
+      "duration": "۴ ساعت",
+      "desc": "کاربرد ChatGPT و Office، ابزارهای مهندسی، ETABS، Revit، ایجنت‌ها و اتوماسیون Make.",
+      "tags": [
+        "AI",
+        "ETABS",
+        "Revit",
+        "Office"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2139"
+        },
+        {
+          "label": "صفحهٔ برگزارکننده و ثبت‌نام",
+          "url": "https://jasazeh.ir/product/ai-civil-engineering-webinar-banan/"
+        }
+      ],
+      "note": "تاریخ و ساعت بر اساس آخرین اطلاعیهٔ کانال است. مبلغ و شرایط ثبت‌نام را از برگزارکننده بررسی کنید.",
+      "categories": [
+        "ai",
+        "structural",
+        "bim",
+        "telegram"
+      ],
+      "registrationPage": "https://jasazeh.ir/product/ai-civil-engineering-webinar-banan/"
+    },
+    {
+      "id": "2800-panel",
+      "type": "webinar",
+      "status": "planned",
+      "title": "نشست تخصصی چالش‌های استاندارد ۲۸۰۰ ویرایش پنجم",
+      "host": "جعبه‌ابزار سازه (پیشنهادی)",
+      "role": "ترکیب پیشنهادی: دکتر محمد بنان، دکتر حسین معز، مهندس احمدرضا جعفری",
+      "date": "بازه پیشنهادی: ۵ تا ۱۰ دی ۱۴۰۵",
+      "desc": "بررسی چالش‌های معماری، محاسبات، نظارت و اجرا در ویرایش پنجم؛ برنامه در مرحله هماهنگی.",
+      "tags": [
+        "2800",
+        "Seismic",
+        "Panel"
+      ],
+      "links": [],
+      "note": "برگزاری، مدعوین و تاریخ نهایی هنوز قطعی نیستند.",
+      "categories": [
+        "seismic",
+        "structural",
+        "field",
+        "professional"
+      ],
+      "duration": "۹۰ دقیقه (پیشنهادی)",
+      "live": {
+        "status": "planning",
+        "provider": "Skyroom (پیشنهادی)",
+        "backup": "Google Meet (پیشنهادی)",
+        "start": null,
+        "joinUrl": null,
+        "backupUrl": null,
+        "registration": "pending",
+        "fee": null,
+        "capacity": null
+      },
+      "speakers": [
+        "دکتر محمد بنان",
+        "دکتر حسین معز",
+        "مهندس احمدرضا جعفری"
+      ]
+    },
+    {
+      "id": "civil-talk-shiraz-stair",
+      "type": "seminar",
+      "status": "upcoming",
+      "title": "نکات اجرایی سازهٔ پلهٔ ۱۰۰ تنی پارک آبی شیراز",
+      "host": "انجمن علمی عمران آبادیس",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "۲۴ آذر ۱۴۰۵، ساعت ۱۵ تا ۱۹",
+      "desc": "جانمایی پله، مدل‌سازی اتصال در Revit و اتصال اسکلت الحاقی فولادی به بتن موجود.",
+      "tags": [
+        "Revit",
+        "اتصال"
+      ],
+      "categories": [
+        "field",
+        "bim",
+        "telegram"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2137"
+        },
+        {
+          "label": "صفحهٔ برگزارکننده",
+          "url": "https://civilbahonarshiraz.ir/visits/5"
+        }
+      ],
+      "note": "جزئیات حضور و ثبت‌نام در صفحهٔ برگزارکننده است.",
+      "iso": "2026-12-15",
+      "registrationPage": "https://civilbahonarshiraz.ir/visits/5"
+    }
+  ]
+}
