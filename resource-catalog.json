@@ -36,6 +36,19 @@
   ],
   "items": [
     {
+      "id": "steel-connection-lab",
+      "category": "site",
+      "title": "آزمایشگاه اتصالات فولادی محمد بنان",
+      "kind": "مدل سه‌بعدی و HTML آفلاین",
+      "desc": "پکیج آموزشی ۱۰ ردیف مبحث دهم و پیوست AISC؛ برای تأیید طراحی یا ساخت نیست.",
+      "links": [
+        {
+          "label": "باز کردن آزمایشگاه",
+          "url": "https://mohammadbanan-svg.github.io/MBanan/steel-connections.html"
+        }
+      ]
+    },
+    {
       "id": "pub55-1",
       "category": "regulations",
       "title": "نشریهٔ ۵۵-۱؛ کلیات، سلامت، ایمنی و محیط زیست و مستندسازی",

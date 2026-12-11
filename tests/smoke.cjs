@@ -243,12 +243,12 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.37');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.38');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1830/);
 assert.equal(academicEvents.length,32);
-assert.equal(curated.items.length,102);
+assert.equal(curated.items.length,103);
 const apadana=Array.from({length:4},(_,i)=>academicEvents.find(x=>x.id==='apadana-1404-2-'+(i+1)));
 assert.deepEqual(apadana.map(x=>x.materials.length),[7,7,7,6]);
 assert.equal(new Set(apadana.flatMap(x=>x.materials.map(y=>y.url))).size,27);
@@ -257,7 +257,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.37');assert.equal(fa.textContent,'۱٫۸٫۳۷');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.38');assert.equal(fa.textContent,'۱٫۸٫۳۸');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
