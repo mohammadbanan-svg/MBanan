@@ -12,7 +12,7 @@ assert.deepEqual(bananFieldRecords.restore(['A'],['ok'],['A','A']),[null,null]);
 const beam=read('beam.html');
 const solve=beam.slice(beam.indexOf('function solve()'),beam.indexOf("for(const btn of $('addButtons')"));
 assert.ok(solve.startsWith('function solve')&&solve.length>1000);
-function run(L,EI,support,type,a,b,p) {
+function run(L,EI,support,type,a,b,p,checks) {
   const ids={L:{value:L},EI:{value:EI},support:{value:support},loads:{children:[{dataset:{id:1}}]},
     enabled1:{checked:true},type1:{value:type},a1:{value:a},b1:{value:b},p1:{value:p},pos1:{},supportGrid:{children:[]}};
   const $=id=>ids[id]??(ids[id]={});
@@ -20,6 +20,7 @@ function run(L,EI,support,type,a,b,p) {
   vm.runInContext(solve+';solve()',state);
   const values=$('results').textContent.split('\n').map(line=>Number(line.match(/=\s*(-?[0-9.]+)/)?.[1]));
   assert.equal(values.length,7,$('results').textContent);
+  if(checks)checks(ids,state.csv);
   return values;
 }
 const [ra,rb,,, ,m,d]=run(6,18000,'simple','udl',0,6,12);
@@ -28,4 +29,25 @@ const fixed=run(6,18000,'fixed','udl',0,6,12);
 assert.deepEqual([fixed[0],fixed[1],fixed[2],fixed[3],fixed[6]],[36,36,36,-36,2.25]);
 const cant=run(3,18000,'cant','point',3,3,12);
 assert.deepEqual([cant[0],cant[1],cant[2],cant[6]],[12,0,36,6]);
-console.log('PASS: field CSV, checklist restore, 3 beam reference cases.');
+const inspect=(ids,csv,expected)=>{
+  for(const name of ['shear','moment','deflection']){
+    const markup=ids[name].innerHTML;
+    assert.match(markup,new RegExp('clip-path="url\\(#'+name+'-pos\\)"'));
+    assert.match(markup,new RegExp('clip-path="url\\(#'+name+'-neg\\)"'));
+    assert.ok(!/NaN|Infinity/.test(markup));
+  }
+  const rows=csv.split('\n');
+  assert.equal(rows.shift(),'x_m,V_kN,M_kNm,deflection_m');
+  const mid=rows.map(r=>r.split(',').map(Number)).find(r=>r[0]===3);
+  assert.equal(mid[3],expected/1000);
+  assert.ok(ids.deflection.innerHTML.includes('>'+expected.toString().replace('-','−')+'</text>') || ids.deflection.innerHTML.includes('>+'+expected+'</text>'));
+};
+run(6,18000,'simple','udl',0,6,12,(ids,csv)=>inspect(ids,csv,-11.25));
+run(6,18000,'simple','udl',0,6,-12,(ids,csv)=>inspect(ids,csv,11.25));
+run(6,18000,'simple','udl',0,6,0,(ids)=>assert.doesNotMatch(ids.deflection.innerHTML,/clip-path=/));
+const home=read('index.html');
+const order=['id="roleHub"','id="motionStudio"','مهندسی دقیق‌تر،'].map(x=>home.indexOf(x));
+assert.ok(order[0]>=0 && order[0]<order[1] && order[1]<order[2]);
+assert.equal((home.match(/id="motionStudio"/g)||[]).length,1);
+assert.equal(home.match(/<video\b[^>]*>/)?.[0]?.includes(' muted'),false);
+console.log('PASS: field CSV/checklists, beam reference cases, signed charts with mm and zero, homepage order and sound.');
