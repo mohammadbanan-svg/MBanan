@@ -89,7 +89,7 @@ function element(){return {children:[],dataset:{},set innerHTML(_){this.children
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۸<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۹<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -243,7 +243,7 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.28');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.29');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1/);
@@ -257,7 +257,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.28');assert.equal(fa.textContent,'۱٫۸٫۲۸');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.29');assert.equal(fa.textContent,'۱٫۸٫۲۹');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
@@ -299,3 +299,7 @@ for(const x of academicEvents.filter(x=>x.thumbnail)){
 }
 assert.ok(home.includes('./assets/academy/revit-tehran.webp'));
 console.log('PASS: approved access labels and 30 real-event thumbnails.');
+
+assert.match(homeCss,/@supports \(grid-template-rows:subgrid\)\{\s*@media\(min-width:800px\)/);
+assert.match(homeCss,/\.mb-showcase \.mb-home-catalog\{display:grid;grid-template-rows:subgrid;grid-row:4\/9\}/);
+assert.match(homeCss,/\.mb-showcase \.mb-academy-list\{grid-row:4;align-self:start\}/);

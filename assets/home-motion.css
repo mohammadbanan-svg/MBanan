@@ -159,3 +159,24 @@ header .mb-register-cta:focus-visible,.mb-register-inline:focus-visible{outline:
 .mb-catalog-no-photo{width:3px}
 .mb-social-instagram svg{color:#ff8ac9}
 body.light .mb-social-instagram svg{color:#a71965}
+
+/* Share intrinsic rows between adjacent catalog panels, even when copy wraps. */
+@supports (grid-template-rows:subgrid){
+ @media(min-width:800px){
+  .mb-showcase{grid-template-areas:none;grid-template-rows:auto auto auto auto auto auto minmax(min-content,1fr) auto auto;row-gap:0}
+  .mb-showcase .mb-academy-panel{display:grid;grid-template-rows:subgrid;grid-column:1;grid-row:1/-1}
+  .mb-showcase .mb-resources-panel{grid-column:2}
+  .mb-showcase #motionStudio{grid-column:3;grid-row:1/-1}
+  .mb-showcase .mb-academy-panel>.eyebrow{grid-row:1}
+  .mb-showcase .mb-academy-panel>h2{grid-row:2}
+  .mb-showcase .mb-academy-panel>p{grid-row:3}
+  .mb-showcase .mb-home-catalog{display:grid;grid-template-rows:subgrid;grid-row:4/9}
+  .mb-showcase .mb-catalog-search{display:grid;grid-template-rows:subgrid;grid-row:1/3}
+  .mb-showcase .mb-catalog-search label{grid-row:1;align-self:end}
+  .mb-showcase .mb-catalog-search input{grid-row:2}
+  .mb-showcase .mb-catalog-status{grid-row:3}
+  .mb-showcase .mb-academy-list{grid-row:4;align-self:start}
+  .mb-showcase .mb-academy-more{grid-row:5;margin-block-start:0}
+  .mb-showcase .mb-academy-panel>.mb-register-inline{grid-row:9}
+ }
+}
