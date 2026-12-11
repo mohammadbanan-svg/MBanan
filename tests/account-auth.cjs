@@ -4,13 +4,14 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'..','account.htm
 const geo=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'..','assets/iran-profile-cities.json'),'utf8'));
 const source=html.match(/<script type="module">([\s\S]+)<\/script>/)[1]
   .replace(/await import\('[^']+'\)/,'{createClient:mockCreateClient}');
-function el(){return {hidden:true,value:'',dataset:{},handlers:{},button:{disabled:false,textContent:'send'},addEventListener(n,fn){this.handlers[n]=fn},querySelector(){return this.button},focus(){},options:[],replaceChildren(...children){this.options=children},append(...children){this.options.push(...children)}}}
+function el(){return {hidden:true,value:'',dataset:{},handlers:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},remove(){this.removed=true},button:{disabled:false,textContent:'send'},addEventListener(n,fn){this.handlers[n]=fn},querySelector(){return this.button},focus(){},options:[],replaceChildren(...children){this.options=children},append(...children){this.options.push(...children)}}}
 async function launch(query='',{valid=true,confirmed=true,sendError=null,profile=null}={}){
   const location=new URL('https://mohammadbanan-svg.github.io/MBanan/account.html'+query);
   const count=[...html.matchAll(/aria-label="رقم [0-9]+"/g)].length;
   assert.equal(count,8);
   const e={},digits=Array.from({length:count},el),calls=[];
-  let active=false;
+  let active=false, onAuth, persisted=new Map();
+  const nav=['overview','tools','profile'].map(key=>Object.assign(el(),{dataset:{deskSection:key}}));
   const get=id=>e[id]??(e[id]=el());
   if(profile)get('discipline').options=['','عمران','معماری','سایر'].map(value=>({value}));
   const client={auth:{
@@ -18,16 +19,17 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null,profile
     async getUser(){return {data:{user:active?{id:'fake',email:'pilot@example.test',email_confirmed_at:confirmed?'now':null}:null}}},
     async signInWithOtp(opts){calls.push(['send',opts.email,opts.options.emailRedirectTo]);return {error:sendError}},
     async verifyOtp(opts){calls.push(['verify',opts.email,opts.token,opts.type]);active=true;return {data:{session:{}}}},
-    onAuthStateChange(){}
+    onAuthStateChange(fn){onAuth=fn}
   },from(name){calls.push(['read',name]);return {select(){return this},eq(){return this},async maybeSingle(){return {data:name==='member_profiles'?profile:null}},async upsert(value){calls.push(['save',value]);profile={...value};return {}}}}};
   await vm.runInNewContext('(async()=>{'+source+'})()',{
     URL,URLSearchParams,location,history:{replaceState(_,__,path){calls.push(['clean',path])}},
-    document:{getElementById:get,querySelectorAll:()=>digits,createElement:el},
+    document:{getElementById:get,querySelectorAll:s=>s==='.otp-digits input'?digits:nav,createElement:el},
+    localStorage:{setItem(k,v){persisted.set(k,v)},getItem:k=>persisted.get(k)},
     mockCreateClient:(_,__,opts)=>{assert.equal(opts.auth.detectSessionInUrl,false);return client},
     fetch:async(path)=>({ok:true,json:async()=>path.includes('iran-profile-cities')?geo:({enabled:true,url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'})}),
     setInterval:()=>1,clearInterval(){},setTimeout
   });
-  return {calls,get,digits};
+  return {calls,get,digits,nav,persisted,signout(){active=false;onAuth('SIGNED_OUT')}};
 }
 (async()=>{
  const ok=await launch('?v=1837&code=fixture');
@@ -69,6 +71,33 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null,profile
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(Object.keys(geo).length,31);
  assert.equal(p.get('discipline').value,'عمران');
+ assert.match(p.get('welcome').textContent,/کاربر آزمایشی/);
+ assert.equal(p.get('memberName').textContent,'کاربر آزمایشی');
+ assert.equal(p.get('desk-overview').hidden,false);
+ assert.equal(p.get('desk-profile').hidden,true);
+ const deskClick=(dataset)=>p.get('member').handlers.click({target:{closest:()=>({dataset})}});
+ deskClick({deskTool:'beam'});
+ assert.equal(p.get('desk-work').hidden,false);
+ assert.equal(p.get('desk-overview').hidden,true);
+ const frame=p.get('deskFrames').options[0];
+ assert.equal(frame.src,'https://mohammadbanan-svg.github.io/MBanan/beam.html');
+ assert.match(frame.attrs.sandbox,/allow-downloads/);
+ assert.equal(p.get('deskWorkTitle').textContent,'تحلیل تیر');
+ assert.equal(p.nav.find(n=>n.dataset.deskSection==='tools').attrs['aria-pressed'],'true');
+ p.get('deskBack').onclick();
+ assert.equal(frame.hidden,true);
+ assert.equal(p.get('resumeTool').hidden,false);
+ p.get('resumeTool').onclick();
+ assert.equal(p.get('deskFrames').options.length,1);
+ deskClick({deskTool:'seismic'});
+ assert.equal(p.get('deskFrames').options[1].dataset.workspaceMember,'fake');
+ assert.equal(new URL(p.get('deskFrames').options[1].src).search,'');
+ deskClick({deskTool:'toString'});
+ assert.equal(p.get('deskFrames').options.length,2);
+ deskClick({deskSection:'profile'});
+ assert.equal(p.get('desk-profile').hidden,false);
+ assert.equal(p.get('desk-work').hidden,true);
+
  assert.equal(p.get('province').value,'فارس');
  assert.equal(p.get('city').value,'شیراز');
  assert.ok(p.get('city').options.some(x=>x.value==='شهر صدرا'));
@@ -84,6 +113,12 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null,profile
  p.get('city').handlers.change();
  await p.get('profileForm').handlers.submit(submit);
  assert.equal(p.calls.find(x=>x[0]==='save')[1].city,'تهران / تهران');
+ p.signout();
+ await new Promise(resolve=>setTimeout(resolve,8));
+ assert.equal(frame.removed,true);
+ assert.equal(p.get('member').hidden,true);
+ assert.equal(p.get('memberName').textContent,'حساب من');
+ console.log('PASS personal desk: verified name, inline tool, back/resume, isolated tool namespace, sign-out teardown.');
  console.log('PASS province/city: all provinces, existing Shiraz restored, province switch clears city, saved selection round-trip.');
  console.log('PASS: PKCE callback cleanup and failure, verified-email gate, resend lock and Persian eight-digit OTP with mocked auth.');
 })().catch(e=>{console.error(e);process.exitCode=1});
