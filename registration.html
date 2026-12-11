@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ثبت‌نام رویدادها | Banan AI</title><link rel="stylesheet" href="./assets/vazir.css?v=182"><style>
+*{box-sizing:border-box}body{margin:0;background:#081725;color:#edf6fa;font:15px/1.9 Vazir,Tahoma,sans-serif}main{max-width:900px;margin:auto;padding:24px}a{color:#96efd7}h1{line-height:1.4;font-size:clamp(25px,5vw,40px);margin:12px 0}h2{font-size:20px;line-height:1.5;margin:7px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.card{border:1px solid #3d5f64;background:#152e35;border-radius:15px;padding:16px}.meta,small{color:#c0d6db}.cta{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;background:#98e9cf;color:#102924;font-weight:bold;text-decoration:none}.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}.card a+a{display:block;margin-top:7px}.notice{margin-top:14px;padding:12px;border-inline-start:3px solid #e4b778;background:#162b38;color:#e4eef1}
+</style></head>
+<body><main>
+<a href="./">← صفحهٔ اصلی</a>
+<h1>ثبت‌نام رویدادها</h1>
+<p>ثبت‌نام نهایی و پرداخت، در صورت نیاز، در سایت برگزارکننده انجام می‌شود.</p>
+<p id="status" class="meta" role="status">در حال دریافت برنامه‌های پیش‌رو…</p>
+<div class="grid" id="events"></div>
+<p class="notice">ثبت‌نام داخلی Banan AI با کد ایمیل هنوز فعال نیست. این صفحه اطلاعات تماس شما را دریافت نمی‌کند.</p>
+<p><a href="./academy.html#academy-catalog">مشاهدهٔ آرشیو آکادمی</a> · <a href="https://t.me/MBanan" target="_blank" rel="noopener noreferrer">اطلاعیه‌های کانال</a></p>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), node=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x};
+const hosts=new Set(['jasazeh.ir','civilbahonarshiraz.ir']);
+const anchor=(label,url,cls)=>{const a=node('a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+fetch('./academy-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const rows=d.events.filter(x=>x.status==='upcoming'&&/^\d{4}-\d{2}-\d{2}$/.test(x.iso)&&x.iso>=today&&x.registrationPage).sort((a,b)=>a.iso.localeCompare(b.iso));
+ for(const item of rows){
+  let url;try{url=new URL(item.registrationPage)}catch{continue}
+  if(url.protocol!=='https:'||!hosts.has(url.hostname)||url.username||url.password)continue;
+  const card=node('article','','card');
+  card.append(node('div',item.type==='webinar'?'وبینار':'سمینار','meta'),node('h2',item.title),node('p',item.date,'meta'),node('p',item.host));
+  card.append(anchor('ثبت‌نام در سایت برگزارکننده ↗',url.href,'cta'));
+  const source=item.links?.find(x=>/^https:\/\/t\.me\/MBanan\/\d+$/.test(x.url));
+  if(source)card.append(anchor('اطلاعیهٔ اصلی رویداد ↗',source.url));
+  $('events').append(card);
+ }
+ $('status').textContent=$('events').children.length?'برنامه‌های دارای لینک ثبت‌نام:':'فعلاً رویداد پیش‌رویی با لینک ثبت‌نام در فهرست نیست.';
+}).catch(()=>{$('status').textContent='فهرست بارگیری نشد؛ از پیوند کانال برای اطلاعیه‌ها استفاده کنید.'});
+</script></body></html>

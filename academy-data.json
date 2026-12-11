@@ -36,7 +36,8 @@
         "ai",
         "structural",
         "bim"
-      ]
+      ],
+      "registrationPage": "https://jasazeh.ir/product/ai-civil-engineering-webinar-banan/"
     },
     {
       "id": "etabs13748",
@@ -412,7 +413,9 @@
           "url": "https://civilbahonarshiraz.ir/visits/5"
         }
       ],
-      "note": "جزئیات حضور و ثبت‌نام در صفحهٔ برگزارکننده است."
+      "note": "جزئیات حضور و ثبت‌نام در صفحهٔ برگزارکننده است.",
+      "iso": "2026-12-15",
+      "registrationPage": "https://civilbahonarshiraz.ir/visits/5"
     },
     {
       "id": "engineering-law-fars",

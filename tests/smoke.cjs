@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۹')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۲۰')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -135,19 +135,20 @@ assert.ok(!read('sw.js').includes('mbanan-github-wide.mp4'));
 console.log('PASS: 24 regulation topics plus 2800 use Uupload; archive and motion sources.');
 for(const page of [home,read('files.html')]){
   assert.equal((page.match(/<div data-file-center>/g)||[]).length,1);
-  assert.ok(page.includes('./file-center.js?v=1819')&&page.includes('./assets/file-center.css?v=1819'));
+  assert.ok(page.includes('./file-center.js?v=1820')&&page.includes('./assets/file-center.css?v=1820'));
 }
 assert.match(home,/<section id="fileCenterHero"[^>]*>[\s\S]*مهندسی دقیق‌تر[\s\S]*<div data-file-center>/);
 assert.ok(!home.includes("$('heroStories')")&&!home.includes("$('frame').innerHTML"));
 assert.match(read('sw.js'),/'file-center\.js','assets\/file-center\.css'/);
 (async()=>{
   const scoped={};let picks=0,readCount=0,clipboard;
-  const make=tag=>({tag,children:[],dataset:{},classList:{add(){},remove(){}},append(...els){this.children.push(...els)},set innerHTML(v){this.children=[];this.html=v},textContent:'',setAttribute(){},click(){if(tag==='files')picks++}});
+  const make=tag=>({tag,children:[],dataset:{},style:{},replaceChildren(){this.children=[]},classList:{add(){},remove(){}},append(...els){this.children.push(...els)},set innerHTML(v){this.children=[];this.html=v},textContent:'',setAttribute(){},click(){if(tag==='files')picks++}});
   const root=make('root');
   root.querySelector=s=>{const k=s.match(/data-mbfc="(.*?)"/)[1];return scoped[k]??(scoped[k]=make(k));};
   const get=k=>root.querySelector('[data-mbfc="'+k+'"]');
   const pick={addEventListener(_,cb){this.open=cb}};
-  const env={document:{querySelector:s=>s==='[data-file-center]'?root:pick,createElement:make,body:make('body')},navigator:{clipboard:{writeText:async t=>{clipboard=JSON.parse(t)}}},URL,window:{print(){}},setTimeout};
+  const env={document:{querySelector:s=>s==='[data-file-center]'?root:pick,createElement:make,body:make('body')},navigator:{clipboard:{writeText:async t=>{clipboard=JSON.parse(t)}}},URL,File,window:{print(){}},setTimeout};
+  vm.runInNewContext(read('file-visuals.js'),env);
   vm.runInNewContext(read('file-center.js'),env);
   assert.match(root.html,/type="file" multiple/);
   pick.open({preventDefault(){}});assert.equal(picks,1);
@@ -173,3 +174,27 @@ assert.match(read('sw.js'),/'file-center\.js','assets\/file-center\.css'/);
   assert.equal(get('title').textContent,'sample.f2k');assert.equal(get('preview').hidden,false);
   console.log('PASS: file center opens from home, previews E2K/F2K/CSV, detects EDB, handles multiple files and drop.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+const vCtx=vm.createContext({});vm.runInContext(read('file-visuals.js'),vCtx);
+const unsafe={file:'<script>alert(1)</script>.ifc',bytes:1024,capability:'<img>',format:'ifc',analysis:{type:'ifc-record-inventory',schema:'IFC4',uniqueIds:4,duplicateIds:0,entityCounts:{IFCWALL:3,IFCSLAB:1}}};
+assert.equal(vCtx.bananFileVisuals.summary(unsafe).rows[0][0],'IFCWALL');
+assert.match(vCtx.bananFileVisuals.html(unsafe),/&lt;script&gt;/);
+assert.doesNotMatch(vCtx.bananFileVisuals.html(unsafe),/<script>|<img>/);
+assert.equal(vCtx.bananFileVisuals.summary({...unsafe,analysis:{type:'metadata-only'}}).rows.length,0);
+assert.ok(home.includes('class="mb-register-cta" href="./registration.html"'));
+const reg=read('registration.html'), live=read('live.html');
+assert.match(live,/id="email" type="email"/);assert.match(live,/state.emailReady===true/);assert.doesNotMatch(live,/smsReady|type="tel"/);
+assert.match(live,/<form id="register" hidden>/);
+assert.ok(!academicEvents.some(x=>x.live?.registrationApi));
+(async()=>{
+  const elm={}; const node=tag=>({children:[],append(...x){this.children.push(...x)},textContent:'',tag});
+  class FixedDate extends Date{constructor(...a){super(...(a.length?a:['2026-12-11T07:30:00Z']))}}
+  vm.runInNewContext(reg.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:k=>elm[k]??(elm[k]=node()),createElement:node},Date:FixedDate,Intl,URL,fetch:async()=>({ok:true,json:async()=>({events:academicEvents})})});
+  await new Promise(setImmediate);assert.equal(elm.events.children.length,2);
+  assert.ok(elm.events.children.flatMap(x=>x.children).some(x=>x.href==='https://civilbahonarshiraz.ir/visits/5'));
+  console.log('PASS: shareable file report safely escapes data, registration links and disabled email form.');
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+const about=home.slice(home.indexOf('<section id="about">'),home.indexOf('class="mb-social"'));
+assert.ok(about.includes('id="resume"')&&about.includes('رزومهٔ حرفه‌ای محمد بنان'));
+assert.doesNotMatch(about,/سربازی|تأهل|تاریخ تولد|۰۹۱۷/);

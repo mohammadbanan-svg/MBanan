@@ -1,0 +1,21 @@
+name = "banan-email-registration"
+main = "worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = false
+
+[observability]
+enabled = false
+
+[vars]
+REG_ENABLED = "false"
+REG_ORIGINS = "https://mohammadbanan-svg.github.io"
+REG_EVENTS_JSON = "{}"
+# Set RESEND_FROM only after your sending domain is verified.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "banan-registration"
+database_id = "<owner-managed database UUID>"
+
+[triggers]
+crons = ["0 * * * *"]
