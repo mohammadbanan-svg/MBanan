@@ -25,11 +25,24 @@ jobs:
           npm ci --ignore-scripts
           npx --no-install playwright install --with-deps firefox
           npm test
+      - name: Test IFC geometry and viewer without uploads
+        working-directory: qa/ifc
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          node test-frame.mjs
+          python3 -m http.server 8753 --bind 127.0.0.1 > /tmp/ifc-pilot-http.log 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          for i in {1..15}; do curl -fsS http://127.0.0.1:8753/viewer.html -o /dev/null && break; sleep 1; done
+          node viewer-test.mjs
       - name: Retain evidence if a browser test fails
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: academy-failure
-          path: qa/academy/test-results/
+          path: |
+            qa/academy/test-results/
+            qa/ifc/viewer-desktop.png
+            qa/ifc/viewer-narrow.png
           if-no-files-found: ignore
           retention-days: 7

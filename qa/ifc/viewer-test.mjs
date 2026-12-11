@@ -1,36 +1,56 @@
 import {firefox} from '../academy/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
-const browser=await firefox.launch({headless:true,timeout:14000,firefoxUserPrefs:{'webgl.force-enabled':true,'webgl.disabled':false}});
-try{
- const page=await browser.newPage({viewport:{width:980,height:760}});
- const outgoing=[], errors=[];
- page.on('request',req=>{if(!req.url().startsWith('http://127.0.0.1:8753/'))outgoing.push(req.url());});
+const browser=await firefox.launch({headless:true,timeout:14000});
+try {
+ const page=await browser.newPage({viewport:{width:980,height:850}});
+ const outbound=[],errors=[];
+ page.on('request',req=>{if(!req.url().startsWith('http://127.0.0.1:8753/')||req.method()!=='GET')outbound.push([req.method(),req.url()]);});
  page.on('pageerror',err=>errors.push(String(err)));
  await page.goto('http://127.0.0.1:8753/viewer.html');
- await page.waitForFunction(()=>window.demoData||window.demoError,{},{timeout:20000}).catch(()=>{});
- const state=await page.evaluate(()=>({data:window.demoData,error:window.demoError,status:document.querySelector('#status').textContent}));
- console.log({state,outgoing,errors});assert.ok(state.data,state.error);
- const {mode,...facts}=state.data;assert.deepEqual(facts,{schema:'IFC4',columns:1,storeys:1,meshes:1,tris:12});
+ await page.waitForFunction(()=>window.demoData||window.demoError,{}, {timeout:20000});
+ const state=()=>page.evaluate(()=>({data:window.demoData,error:window.demoError,visible:window.visibleMembers,status:document.querySelector('#status').textContent}));
+ const initial=await state();
+ assert.ok(initial.data,initial.error); assert.deepEqual([initial.data.schema,initial.data.storeys,initial.data.columns,initial.data.beams,initial.data.slabs],['IFC4',2,4,2,2]); assert.equal(initial.visible,8);
  const pixels=()=>page.evaluate(()=>{
   const c=document.querySelector('canvas'), gl=window.demoData.mode==='WebGL 2'?c.getContext('webgl2'):null;
-  const buf=gl?new Uint8Array(c.width*c.height*4):c.getContext('2d').getImageData(0,0,c.width,c.height).data;if(gl)gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,buf);
-  let green=0,hash=1;
-  for(let i=0;i<buf.length;i+=4){if(buf[i+1]>105 && buf[i+1]>buf[i]*1.3 && buf[i+1]>buf[i+2]*1.05)green++;
-   hash=(Math.imul(hash,31)+buf[i]+buf[i+1]*5+buf[i+2]*3)>>>0;}
-  return {green,hash,width:c.width,height:c.height,mode:window.demoData.mode};
+  const buf=gl?new Uint8Array(c.width*c.height*4):c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+  if(gl)gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+  let hash=1,green=0,amber=0,blue=0;
+  for(let i=0;i<buf.length;i+=4){
+   const [r,g,b]=[buf[i],buf[i+1],buf[i+2]];
+   if(g>100&&g>r*1.35&&g>b*1.04)green++;
+   if(r>100&&r>g*1.18&&g>b*1.13)amber++;
+   if(b>109&&b>r*1.25&&b>g*1.15)blue++;
+   hash=(Math.imul(hash,31)+r+g*5+b*3)>>>0;
+  }
+  return {hash,green,amber,blue,w:c.width};
  });
- const first=await pixels(); assert.ok(first.green>1000);
+ const all=await pixels(); assert(all.green>100&&all.amber>100&&all.blue>100);
  await page.screenshot({path:'viewer-desktop.png'});
- const box=await page.locator('canvas').boundingBox();
- await page.mouse.move(box.x+box.width*.5,box.y+box.height*.52);await page.mouse.down();await page.mouse.move(box.x+box.width*.66,box.y+box.height*.6,{steps:8});await page.mouse.up();
- const turned=await pixels();assert.notEqual(first.hash,turned.hash);assert.ok(turned.green>1000);
- await page.mouse.wheel(0,-170);await page.waitForTimeout(100);
- const zoom=await pixels();assert.notEqual(turned.hash,zoom.hash);
- await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
- const mobile=await pixels();assert.ok(mobile.green>500);assert.ok(mobile.width<390);
+ const slab=page.getByRole('checkbox',{name:/دال/});
+ await slab.uncheck();
+ assert.equal((await state()).visible,6);
+ const filtered=await pixels();assert.notEqual(filtered.hash,all.hash);
+ await slab.check();assert.equal((await state()).visible,8);
+ const field=await page.locator('canvas').boundingBox();
+ await page.mouse.move(field.x+field.width*.51,field.y+field.height*.51);
+ await page.mouse.down();await page.mouse.move(field.x+field.width*.62,field.y+field.height*.62,{steps:8});await page.mouse.up();
+ const turned=await pixels();assert.notEqual(turned.hash,all.hash);
+ await page.getByRole('button',{name:'بزرگ‌نمایی',exact:true}).click();
+ const zoomed=await pixels();assert.notEqual(zoomed.hash,turned.hash);
+ await page.getByRole('button',{name:'نمای اولیه',exact:true}).click();
+ assert.equal((await pixels()).hash,all.hash);
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(140);
+ const narrow=await pixels();assert(narrow.w<390&&narrow.green>100&&narrow.amber>100&&narrow.blue>100);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.screenshot({path:'viewer-narrow.png'});
  await page.locator('#file').setInputFiles('ColumnSample.ifc');
- await page.waitForFunction(()=>window.demoData?.tris===12);
- assert.deepEqual(outgoing,[]); assert.deepEqual(errors,[]);
- console.log({first,turned,zoom,mobile,outgoing,closedLoop:true});
-}finally{await browser.close();}
+ await page.waitForFunction(()=>window.demoData?.columns===1);
+ assert.equal((await state()).visible,1);
+ await page.locator('#file').setInputFiles({name:'invalid.ifc',mimeType:'application/octet-stream',buffer:Buffer.from('invalid')});
+ await page.waitForFunction(()=>window.demoData===null);
+ assert.equal((await state()).visible,0);
+ assert.match((await state()).status,/معتبر نیست/);
+ assert.deepEqual(outbound,[]);assert.deepEqual(errors,[]);
+ console.log({model:initial.data, all,filtered,turned,zoomed,narrow,localImport:true,invalidRejected:true,outbound});
+} finally { await browser.close(); }
