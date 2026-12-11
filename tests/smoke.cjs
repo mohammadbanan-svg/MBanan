@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۶')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۷')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -122,3 +122,5 @@ for(const colors of swatches)for(const fill of ['card','wash','item'])for(const 
   assert.ok((b+.05)/(a+.05)>=4.5,fill+' / '+label+' contrast');
 }
 console.log('PASS: distinct showcase backgrounds and text contrast in both themes.');
+
+assert.match(homeCss,/\.mb-showcase #motionStudio\{background:#102a39/);
