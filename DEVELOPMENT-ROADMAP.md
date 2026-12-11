@@ -21,3 +21,6 @@ Check calculation units, reference scope, invalid inputs, benchmark cases, acces
 
 ## Collaboration
 Dot and other contributors should read this guide and MOTION-GUIDE.md, use branches and pull requests when feasible, avoid parallel edits to the same file, record test evidence and request owner review before publishing protected or licensed content. Verify connector access in the actual Dot session; this guide does not grant permissions.
+
+## v1.4 desktop workspace
+Shared desktop.css and desktop.js provide sidebar navigation and wide-screen layouts on the six core pages at viewport widths >=1100px. Existing mobile layouts and calculation engines are retained. Browser rendering and regression tests remain release gates.
