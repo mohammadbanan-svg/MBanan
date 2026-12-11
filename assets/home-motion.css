@@ -15,3 +15,39 @@
   .mb-brand-pair .mb-telegram-mark{width:29px;height:29px}
   .mb-motion-choices{justify-content:flex-start}
 }
+
+/* Put the workspaces first and keep media a secondary, responsive card. */
+#roleHub{scroll-margin-top:94px;margin-block-start:12px}
+#roleHub h1{font-size:clamp(23px,3vw,34px);line-height:1.4;margin:0}
+#motionStudio{width:min(100%,820px);margin:30px auto 24px;scroll-margin-top:104px;padding:12px}
+#motionStudio .mb-motion-feature{gap:8px 14px}
+#motionStudio .mb-motion-feature h2{font-size:clamp(17px,2vw,23px)}
+#motionStudio video{height:auto;max-width:100%;aspect-ratio:16/9}
+#motionStudio .motiontop{flex-wrap:wrap}
+#motionStudio .mb-motion-choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#motionStudio .motionnote{margin-block:2px}
+@media screen and (min-width:1000px){
+ #motionStudio .mb-motion-feature{grid-template-columns:minmax(0,1fr) minmax(158px,200px);align-items:start}
+ #motionStudio .mb-motion-feature h2,#motionStudio .mb-motion-feature>.motionnote{grid-column:1/-1}
+ #motionStudio .mb-motion-feature figure{grid-column:1;align-self:start}
+ #motionStudio .mb-motion-choices{grid-column:2;flex-direction:column;align-items:stretch;justify-content:start}
+ #motionStudio .mb-motion-choices button{text-align:start}
+}
+@media screen and (max-width:650px){
+ #roleHub{margin-block-start:8px}
+ #motionStudio{padding:9px;margin:20px auto 18px;scroll-margin-top:140px;border-radius:14px}
+ #motionStudio .mb-motion-feature figure{width:100%}
+ #motionStudio .mb-motion-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #motionStudio .mb-motion-choices button{font-size:12px;line-height:1.55;padding:6px;min-height:42px}
+}
+@media screen and (max-width:350px){#motionStudio .mb-motion-choices{grid-template-columns:minmax(0,1fr)}}
+
+.mb-social{margin:20px auto 10px;padding:12px 0;border-block-start:1px solid var(--line)}
+.mb-social h2{margin:0 0 8px;font-size:16px}
+.mb-social-links{display:flex;flex-wrap:wrap;gap:8px}
+.mb-social .mb-social-link{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.mb-social-link svg{width:19px;height:19px;flex:none}
+.mb-social-telegram svg{color:#43b9f1}
+body.light .mb-social-telegram svg{color:#05678f}
+.mb-social-email svg{color:var(--accent)}
+.mb-social .mb-social-link:hover{border-color:var(--accent)}
