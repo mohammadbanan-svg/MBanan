@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۲۱')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۲۲')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -215,3 +215,7 @@ assert.ok(home.includes('class="mb-social-link mb-social-aparat" href="https://w
 
 assert.equal(academicEvents.find(x=>x.id==='concrete-site-seminar-1402').materials.length,4);
 assert.equal(academicEvents.find(x=>x.id==='revit-navid-pars-aparat-1401').materials.length,17);
+
+assert.match(reg,/<section id="site-membership"[\s\S]*عضویت هنوز باز نیست/);
+assert.match(reg,/<section id="current-events"[\s\S]*id="events"/);
+assert.doesNotMatch(reg,/<form\b|<input\b/);

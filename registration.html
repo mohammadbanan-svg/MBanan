@@ -1,15 +1,27 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ثبت‌نام رویدادها | Banan AI</title><link rel="stylesheet" href="./assets/vazir.css?v=182"><style>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عضویت و ثبت‌نام رویدادها | Banan AI</title><link rel="stylesheet" href="./assets/vazir.css?v=182"><style>
 *{box-sizing:border-box}body{margin:0;background:#081725;color:#edf6fa;font:15px/1.9 Vazir,Tahoma,sans-serif}main{max-width:900px;margin:auto;padding:24px}a{color:#96efd7}h1{line-height:1.4;font-size:clamp(25px,5vw,40px);margin:12px 0}h2{font-size:20px;line-height:1.5;margin:7px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.card{border:1px solid #3d5f64;background:#152e35;border-radius:15px;padding:16px}.meta,small{color:#c0d6db}.cta{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;background:#98e9cf;color:#102924;font-weight:bold;text-decoration:none}.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}.card a+a{display:block;margin-top:7px}.notice{margin-top:14px;padding:12px;border-inline-start:3px solid #e4b778;background:#162b38;color:#e4eef1}
+.register-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.register-nav a{display:flex;flex-direction:column;text-decoration:none}.register-nav small{margin-top:3px}.register-nav a:focus-visible{outline:2px solid #96efd7;outline-offset:3px}.register-section{scroll-margin-top:18px;margin:18px 0}.register-section .notice{margin-bottom:0}@media(max-width:540px){.register-nav{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 <a href="./">← صفحهٔ اصلی</a>
-<h1>ثبت‌نام رویدادها</h1>
-<p>ثبت‌نام نهایی و پرداخت، در صورت نیاز، در سایت برگزارکننده انجام می‌شود.</p>
-<p id="status" class="meta" role="status">در حال دریافت برنامه‌های پیش‌رو…</p>
+<h1>عضویت و ثبت‌نام</h1>
+<nav class="register-nav" aria-label="مسیرهای ثبت‌نام">
+<a class="card" href="#site-membership"><strong>عضویت در Banan AI</strong><small>ساخت حساب در خود سایت، با تأیید ایمیل</small></a>
+<a class="card" href="#current-events"><strong>ثبت‌نام رویدادهای جاری</strong><small>رزرو یا خرید از سایت برگزارکننده</small></a>
+</nav>
+<section id="site-membership" class="card register-section" aria-labelledby="membership-heading">
+<h2 id="membership-heading">۱. ثبت‌نام در سایت Banan AI</h2>
+<p>این مسیر برای عضویت در خودِ سایت است، نه ثبت‌نام در یک وبینار یا سمینار. قرار است مالکیت ایمیل با کد یک‌بارمصرف تأیید شود.</p>
+<p class="notice" id="membership-status">عضویت هنوز باز نیست. تا زمان اتصال و آزمایش ارسال ایمیل، نام و ایمیل از این بخش دریافت نمی‌شود.</p>
+</section>
+<section id="current-events" class="register-section" aria-labelledby="current-events-heading">
+<h2 id="current-events-heading">۲. ثبت‌نام رویدادهای جاری</h2>
+<p>هر رویداد مسیر ثبت‌نام خودش را دارد. برای این رویدادها لازم نیست در Banan AI عضو شوید.</p>
+<p id="status" class="meta" role="status">در حال دریافت برنامه‌های جاری…</p>
 <div class="grid" id="events"></div>
-<p class="notice">ثبت‌نام داخلی Banan AI با کد ایمیل هنوز فعال نیست. این صفحه اطلاعات تماس شما را دریافت نمی‌کند.</p>
+</section>
 <p><a href="./academy.html#academy-catalog">مشاهدهٔ آرشیو آکادمی</a> · <a href="https://t.me/MBanan" target="_blank" rel="noopener noreferrer">اطلاعیه‌های کانال</a></p>
 </main><script>
 'use strict';
@@ -29,6 +41,6 @@ fetch('./academy-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).t
   if(source)card.append(anchor('اطلاعیهٔ اصلی رویداد ↗',source.url));
   $('events').append(card);
  }
- $('status').textContent=$('events').children.length?'برنامه‌های دارای لینک ثبت‌نام:':'فعلاً رویداد پیش‌رویی با لینک ثبت‌نام در فهرست نیست.';
+ $('status').textContent=$('events').children.length?'رویدادهای دارای لینک ثبت‌نام:':'فعلاً رویداد پیش‌رویی با لینک ثبت‌نام در فهرست نیست.';
 }).catch(()=>{$('status').textContent='فهرست بارگیری نشد؛ از پیوند کانال برای اطلاعیه‌ها استفاده کنید.'});
 </script></body></html>
