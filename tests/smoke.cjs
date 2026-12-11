@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۲۴')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('data-site-version="fa">۱٫۸٫۲۵<')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -224,7 +224,7 @@ assert.deepEqual(handbook.books.map(x=>x.number).sort((a,b)=>a-b),Array.from({le
 assert.match(lib,/<section id="standard2800"[\s\S]*<section id="national-catalog"/);
 assert.match(lib,/\['چهارم','ویرایش چهارم'\],\['پنجم','ویرایش پنجم'\]/);
 assert.match(lib,/\[\.\.\.data.books\].sort\(\(a,b\)=>a.number-b.number\)/);
-const videoIds=new Set(academicEvents.flatMap(x=>[...x.links,...(x.materials||[])]).filter(x=>/^https:\/\/www\.aparat\.com\/v\/[A-Za-z0-9]+$/.test(x.url)).map(x=>x.url));
+const videoIds=new Set(academicEvents.filter(x=>x.categories.includes('aparat')).flatMap(x=>[...x.links,...(x.materials||[])]).filter(x=>/^https:\/\/www\.aparat\.com\/v\/[A-Za-z0-9]+$/.test(x.url)).map(x=>x.url));
 assert.equal(videoIds.size,28);
 assert.equal(academicEvents.filter(x=>x.type==='tutorial').length,7);
 assert.match(acad,/topic=aparat#academy-catalog/);
@@ -238,3 +238,22 @@ assert.match(reg,/main\{width:100%/);
 assert.match(reg,/grid-template-areas:"membership events"/);
 assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membership" "events"/);
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
+
+const release=JSON.parse(read('site-version.json')).version;
+assert.equal(release,'1.8.25');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.match(read('desktop.js'),/data-site-version="en"/);
+assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
+for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1/);
+assert.equal(academicEvents.length,81);
+assert.equal(curated.items.length,102);
+const apadana=Array.from({length:4},(_,i)=>academicEvents.find(x=>x.id==='apadana-1404-2-'+(i+1)));
+assert.deepEqual(apadana.map(x=>x.materials.length),[7,7,7,6]);
+assert.equal(new Set(apadana.flatMap(x=>x.materials.map(y=>y.url))).size,27);
+for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vol);assert.ok(card?.links.some(y=>y.url==='https://t.me/MBanan/'+(619+vol)))}
+(async()=>{
+  const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
+  vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
+  await new Promise(setImmediate);
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.25');assert.equal(fa.textContent,'۱٫۸٫۲۵');
+  console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
+})().catch(e=>{console.error(e);process.exitCode=1});

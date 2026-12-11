@@ -18,7 +18,7 @@
 </style></head>
 <body><main>
 <a href="./">← صفحهٔ اصلی</a>
-<h1>عضویت و ثبت‌نام</h1>
+<h1>عضویت و ثبت‌نام</h1><small>نسخهٔ سایت <span data-site-version="fa">—</span></small>
 <div class="register-layout">
 <section id="site-membership" class="card register-section register-membership" aria-labelledby="membership-heading">
 <span class="register-badge">به‌زودی</span>
@@ -55,4 +55,4 @@ fetch('./academy-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).t
  }
  $('status').textContent=$('events').children.length?'رویدادهای دارای لینک ثبت‌نام:':'فعلاً رویداد پیش‌رویی با لینک ثبت‌نام در فهرست نیست.';
 }).catch(()=>{$('status').textContent='فهرست بارگیری نشد؛ از پیوند کانال برای اطلاعیه‌ها استفاده کنید.'});
-</script></body></html>
+</script><script defer src="./site-version.js?v=1"></script></body></html>

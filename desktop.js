@@ -39,7 +39,7 @@
   nav.setAttribute('role','navigation');
   nav.className='mbdesk';
   nav.setAttribute('aria-label','ناوبری دسکتاپ');
-  nav.innerHTML='<div class="deskbrand"><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.7</small></div></div>';
+  nav.innerHTML='<div class="deskbrand"><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / <span data-site-version="en">—</span></small></div></div>';
   const links=new Map(), parents=new Map();
   function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg>';}
   function link([id,name,href]){
