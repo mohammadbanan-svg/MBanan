@@ -35,7 +35,8 @@
     if(kind==='field') return params.get('role')==='construction'?'construction':location.hash==='#records'?'project':'supervision';
     return kind;
   }
-  const nav=document.createElement('nav');
+  const nav=document.createElement('aside');
+  nav.setAttribute('role','navigation');
   nav.className='mbdesk';
   nav.setAttribute('aria-label','ناوبری دسکتاپ');
   nav.innerHTML='<div class="deskbrand"><span class="deskmark">MB</span><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.3</small></div></div>';
