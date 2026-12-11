@@ -1,1 +1,36 @@
-const CACHE='banan-ai-v16'; self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./academy.html','./academy-data.json','./files.html','./desktop.js?v=15','./desktop.js?v=16','./desktop.css','./desktop.js','./desktop.css?v=14','./desktop.js?v=14','./quantity.html','./motion-catalog.json','./','./index.html','./manifest.webmanifest','./icon.svg','./seismic.html','./beam.html','./field.html','./library.html','./engineering-data.json'])).then(()=>self.skipWaiting()))); self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('banan-ai-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))); self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r;}).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match(new URL(e.request.url).pathname.endsWith('/academy.html')?'./academy.html':new URL(e.request.url).pathname.endsWith('/files.html')?'./files.html':new URL(e.request.url).pathname.endsWith('/quantity.html')?'./quantity.html':new URL(e.request.url).pathname.endsWith('/field.html')?'./field.html':new URL(e.request.url).pathname.endsWith('/library.html')?'./library.html':new URL(e.request.url).pathname.endsWith('/beam.html')?'./beam.html':new URL(e.request.url).pathname.endsWith('/seismic.html')?'./seismic.html':'./index.html'):null)||Response.error()));});
+const CACHE='banan-ai-v18';
+const SHELL=['index.html','academy.html','academy-data.json','files.html','desktop.js',
+  'desktop.css','office-reader.js','quantity.html','motion-catalog.json','manifest.webmanifest',
+  'icon.svg','seismic.html','beam.html','field.html','library.html','engineering-data.json','offline.html'];
+const scope=new URL(self.registration.scope);
+const canonical=name=>new URL(name,scope).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  await c.addAll(SHELL.map(name=>new Request(canonical(name),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith('banan-ai-')&&key!==CACHE)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  const req=event.request,u=new URL(req.url);
+  if(req.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+  const page=u.pathname.slice(scope.pathname.length)||'index.html';
+  // Never serve stale live-registration pages or intercept any API request.
+  if(page==='live.html'&&req.mode==='navigate'){
+    event.respondWith(fetch(req).catch(async()=>await (await caches.open(CACHE)).match(canonical('offline.html'))||Response.error()));
+    return;
+  }
+  if(!SHELL.includes(page))return;
+  event.respondWith((async()=>{
+    const c=await caches.open(CACHE),key=canonical(page);
+    try {
+      const res=await fetch(req);
+      if(res.ok&&res.type==='basic'){try{await c.put(key,res.clone());}catch{}}
+      return res;
+    } catch {
+      return await c.match(key)||Response.error();
+    }
+  })());
+});

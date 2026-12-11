@@ -24,3 +24,8 @@ Dot and other contributors should read this guide and MOTION-GUIDE.md, use branc
 
 ## v1.4 desktop workspace
 Shared desktop.css and desktop.js provide sidebar navigation and wide-screen layouts on the six core pages at viewport widths >=1100px. Existing mobile layouts and calculation engines are retained. Browser rendering and regression tests remain release gates.
+
+## v1.8 — Office previews and offline navigation
+- The Engineering File Center reads DOCX text and counts tables. XLSX/XLSM list worksheet names and preview the first worksheet. Outputs are local, bounded, and read-only. There is no formula evaluation, macro execution, chart rendering, or conversion of displayed Excel number formats.
+- The service worker stores a fixed first-party offline shell, including Office preview assets. A live event or OTP still needs a network connection; no offline registration or live link is shown.
+- Next gates: validate file samples with more templates, add a sheet selector and larger data exports, and connect SMS and live events to a real backend only after credentials and an approved registration/privacy workflow are available.
