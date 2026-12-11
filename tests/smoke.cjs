@@ -68,7 +68,11 @@ const selected=[...showcase.matchAll(/academy\.html\?event=([\w-]+)#academy-cata
 assert.equal(new Set(selected).size,4);
 const brandTools=home.match(/<div class="mb-header-tools">.*?<\/button><\/div>/)?.[0];
 assert.ok(brandTools?.includes('Banan AI')&&brandTools.includes('mbanan-telegram.webp')&&brandTools.includes('id="theme"'));
-assert.match(read('assets/home-motion.css'),/@media\(min-width:800px\)\{\.mb-showcase\{grid-template-columns:minmax\(0,1\.15fr\) minmax\(0,1fr\)/);
+const homeCss=read('assets/home-motion.css');
+assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="motionStudio"'));
+assert.match(homeCss,/grid-template-areas:"academy motion";align-items:stretch/);
+assert.match(homeCss,/\.mb-header-tools\{[^}]*margin-inline-start:auto/);
+assert.match(homeCss,/padding:var\(--showcase-padding\)/);
 function element(){return {children:[],set innerHTML(_){this.children=[]},setAttribute(){},append(...args){this.children.push(...args)},prepend(...args){this.children.unshift(...args)}}}
 (async()=>{
   for(const id of selected){
@@ -84,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۲')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۳')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
