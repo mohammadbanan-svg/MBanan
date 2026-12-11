@@ -94,7 +94,11 @@ body.light .mb-showcase .mb-resources-panel{
  --show-card:#eaf0dc;--show-wash:#f3f8e9;--show-item:#f7faef;
  --show-line:#b6c698;--show-ink:#28391b;--show-muted:#4b5c3c;--show-accent:#3d5b24;--show-icon:#e4ecd2
 }
-.mb-showcase #motionStudio{background:#102a39;border-color:#396174}
+.mb-showcase #motionStudio{background:#1c4050;background:linear-gradient(145deg,#294c5a,#1b3a49 70%);border-color:#497286}
+body.light .mb-showcase #motionStudio{background:linear-gradient(145deg,#edf8fa,#dcebF0 72%);border-color:#9bbbc6;color:#183642}
+body.light .mb-showcase #motionStudio .motiontop strong,body.light .mb-showcase #motionStudio summary{color:#075768}
+body.light .mb-showcase #motionStudio .motiontop a,body.light .mb-showcase #motionStudio .motionnote a,body.light .mb-showcase #motionStudio .mb-motion-extra a{color:#145368}
+body.light .mb-showcase #motionStudio .motionnote{color:#3c5d6a}
 .mb-showcase .mb-academy-panel>p,.mb-showcase .mb-academy-list small{color:var(--show-muted)}
 .mb-showcase .mb-academy-list a{background:var(--show-item);border-color:var(--show-line);color:var(--show-ink)}
 .mb-showcase .mb-academy-panel .eyebrow,.mb-showcase .mb-academy-arrow,.mb-showcase .mb-academy-more{color:var(--show-accent)}
@@ -122,3 +126,8 @@ body.light .mb-showcase .mb-resources-panel{
  .mb-showcase #motionStudio .mb-motion-choices button{font-size:12px;padding:5px 6px}
  .mb-showcase #motionStudio .mb-motion-choices button:first-child{grid-column:1/-1}
 }
+
+.mb-motion-extra{margin-block:6px 10px;font-size:13px}
+.mb-motion-extra summary{cursor:pointer;color:#9fe1ed;font-weight:700}
+.mb-motion-extra ul{margin-block:6px;padding-inline-start:20px}
+.mb-motion-extra a{color:#c8eaf3}

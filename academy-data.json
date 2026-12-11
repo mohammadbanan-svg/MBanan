@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updated": "2026-12-11",
   "owner": "دکتر محمد بنان",
   "channel": "https://t.me/MBanan",
@@ -11,7 +11,7 @@
       "title": "کاربرد هوش مصنوعی در مهندسی عمران",
       "host": "جعبه‌ابزار سازه",
       "role": "مدرس: دکتر محمد بنان",
-      "date": "۲۶ آذر ۱۴۰۵",
+      "date": "۲۶ آذر ۱۴۰۵، ساعت ۱۴ تا ۱۸",
       "iso": "2026-12-17",
       "duration": "۴ ساعت",
       "desc": "کاربرد ChatGPT و Office، ابزارهای مهندسی، ETABS، Revit، ایجنت‌ها و اتوماسیون Make.",
@@ -23,11 +23,15 @@
       ],
       "links": [
         {
-          "label": "اطلاع‌رسانی ثبت‌نام",
-          "url": "https://t.me/MBanan"
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2139"
+        },
+        {
+          "label": "صفحهٔ برگزارکننده و ثبت‌نام",
+          "url": "https://jasazeh.ir/product/ai-civil-engineering-webinar-banan/"
         }
       ],
-      "note": "زمان و شرایط ثبت‌نام را در صفحه برگزارکننده بررسی کنید.",
+      "note": "تاریخ و ساعت بر اساس آخرین اطلاعیهٔ کانال است. مبلغ و شرایط ثبت‌نام را از برگزارکننده بررسی کنید.",
       "categories": [
         "ai",
         "structural",
@@ -52,8 +56,8 @@
       ],
       "links": [
         {
-          "label": "اطلاع‌رسانی آموزشی",
-          "url": "https://t.me/MBanan"
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2033"
         }
       ],
       "note": "بر اساس آخرین سوابق آموزشی؛ پایان دوره هنوز تأیید نشده است. فیلم‌های دارای لایسنس در این آرشیو عمومی قرار نمی‌گیرند.",
@@ -78,8 +82,8 @@
       ],
       "links": [
         {
-          "label": "اطلاع‌رسانی و منابع دوره در کانال",
-          "url": "https://t.me/MBanan"
+          "label": "فهرست فایل‌های عمومی دوره",
+          "url": "./library.html#verified-resources"
         }
       ],
       "note": "برگزاری دوره تأیید شده است؛ پیوند مستقیم منابع و فیلم‌ها پس از تأیید مجوز انتشار عمومی افزوده می‌شود.",
@@ -95,7 +99,7 @@
       "title": "دوره رایگان Revit Structure دانشگاه تهران",
       "host": "انجمن علمی دانشگاه تهران",
       "role": "مدرس: دکتر محمد بنان",
-      "date": "۱۴۰۵",
+      "date": "انتشار رایگان آرشیو: آبان ۱۴۰۵",
       "duration": "۴۸ ساعت",
       "desc": "آموزش مدل‌سازی سازه و BIM؛ منابع و فیلم‌های آموزشی منتشرشده در کانال.",
       "tags": [
@@ -105,19 +109,69 @@
       ],
       "links": [
         {
-          "label": "کانال آموزشی",
-          "url": "https://t.me/MBanan"
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2024"
+        },
+        {
+          "label": "پوشهٔ عمومی فایل‌های تمرینی",
+          "url": "https://drive.google.com/drive/folders/12i5zYzDmFUfLfeoXEoBeWwAYBeLbiJ4J"
         }
       ],
-      "note": "پایان کامل دوره در سوابق بازیابی‌شده قطعی نیست؛ آرشیو جلسات منتشرشده.",
+      "note": "یازده جلسه و فایل‌های تمرینی به‌صورت رایگان منتشر شده‌اند. لینک پوشهٔ تمرین‌ها در پست اصلی آمده است.",
       "categories": [
         "bim",
         "structural"
+      ],
+      "materials": [
+        {
+          "label": "فیلم جلسهٔ 1",
+          "url": "https://t.me/MBanan/549"
+        },
+        {
+          "label": "فیلم جلسهٔ 2",
+          "url": "https://t.me/MBanan/550"
+        },
+        {
+          "label": "فیلم جلسهٔ 3",
+          "url": "https://t.me/MBanan/551"
+        },
+        {
+          "label": "فیلم جلسهٔ 4",
+          "url": "https://t.me/MBanan/552"
+        },
+        {
+          "label": "فیلم جلسهٔ 5",
+          "url": "https://t.me/MBanan/553"
+        },
+        {
+          "label": "فیلم جلسهٔ 6",
+          "url": "https://t.me/MBanan/554"
+        },
+        {
+          "label": "فیلم جلسهٔ 7",
+          "url": "https://t.me/MBanan/555"
+        },
+        {
+          "label": "فیلم جلسهٔ 8",
+          "url": "https://t.me/MBanan/556"
+        },
+        {
+          "label": "فیلم جلسهٔ 9",
+          "url": "https://t.me/MBanan/557"
+        },
+        {
+          "label": "فیلم جلسهٔ 10",
+          "url": "https://t.me/MBanan/558"
+        },
+        {
+          "label": "فیلم جلسهٔ 11",
+          "url": "https://t.me/MBanan/614"
+        }
       ]
     },
     {
       "id": "bim-builders-1405",
-      "type": "seminar",
+      "type": "conference",
       "status": "archive",
       "title": "هوشمندسازی ساختمان‌ها با رویکرد BIM",
       "host": "اجلاس سازندگان مسکن و ساختمان",
@@ -130,8 +184,8 @@
       ],
       "links": [
         {
-          "label": "اطلاع‌رسانی آموزشی",
-          "url": "https://t.me/MBanan"
+          "label": "اطلاعیهٔ پنجمین اجلاس سازندگان",
+          "url": "https://t.me/MBanan/1885"
         }
       ],
       "note": "سابقه ارائه و محتوای آموزشی موجود است؛ تاریخ دقیق و فیلم نهایی نیازمند تأیید.",
@@ -195,8 +249,25 @@
         "نظارت",
         "اجرا"
       ],
-      "links": [],
-      "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1669"
+        },
+        {
+          "label": "فیلم بخش اول",
+          "url": "https://my.uupload.ir/dl/wZKYeD7N"
+        },
+        {
+          "label": "فیلم بخش دوم",
+          "url": "https://my.uupload.ir/dl/wZKYeebZ"
+        },
+        {
+          "label": "فیلم بخش سوم",
+          "url": "https://my.uupload.ir/dl/BvxEyy87"
+        }
+      ],
+      "note": "سه بخش فیلم طبق پست عمومی؛ فایل‌های ارائه در کتابخانه نیز فهرست شده‌اند.",
       "categories": [
         "structural"
       ]
@@ -214,7 +285,16 @@
         "وال‌پست",
         "دیتایل اجرایی"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2011"
+        },
+        {
+          "label": "معرفی نسخهٔ ضبط‌شده",
+          "url": "https://jasazeh.ir/product/wallpost/"
+        }
+      ],
       "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
       "categories": [
         "structural"
@@ -233,7 +313,16 @@
         "دیوار برشی",
         "سازه"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2009"
+        },
+        {
+          "label": "معرفی نسخهٔ ضبط‌شده",
+          "url": "https://jasazeh.ir/product/wsw/"
+        }
+      ],
       "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
       "categories": [
         "structural"
@@ -252,11 +341,922 @@
         "فونداسیون",
         "سازه"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2011"
+        },
+        {
+          "label": "معرفی نسخهٔ ضبط‌شده",
+          "url": "https://jasazeh.ir/product/safe-webinar/"
+        }
+      ],
       "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
       "categories": [
         "structural"
       ]
+    },
+    {
+      "id": "revit-jasazeh",
+      "type": "course",
+      "status": "archive",
+      "title": "Revit Structure بر مبنای BIM؛ مدل‌سازی سازه‌های فولادی و بتنی",
+      "host": "جعبه‌ابزار سازه",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "معرفی: خرداد ۱۴۰۵",
+      "desc": "دورهٔ آفلاین جدا از مجموعهٔ رایگان دانشگاه تهران.",
+      "tags": [
+        "Revit",
+        "BIM"
+      ],
+      "categories": [
+        "bim",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1609"
+        },
+        {
+          "label": "صفحهٔ دوره",
+          "url": "https://jasazeh.ir/product/revit/"
+        }
+      ],
+      "note": "دسترسی به دوره از مسیر برگزارکننده است."
+    },
+    {
+      "id": "civil-talk-shiraz-stair",
+      "type": "seminar",
+      "status": "upcoming",
+      "title": "نکات اجرایی سازهٔ پلهٔ ۱۰۰ تنی پارک آبی شیراز",
+      "host": "انجمن علمی عمران آبادیس",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "۲۴ آذر ۱۴۰۵، ساعت ۱۵ تا ۱۹",
+      "desc": "جانمایی پله، مدل‌سازی اتصال در Revit و اتصال اسکلت الحاقی فولادی به بتن موجود.",
+      "tags": [
+        "Revit",
+        "اتصال"
+      ],
+      "categories": [
+        "field",
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2137"
+        },
+        {
+          "label": "صفحهٔ برگزارکننده",
+          "url": "https://civilbahonarshiraz.ir/visits/5"
+        }
+      ],
+      "note": "جزئیات حضور و ثبت‌نام در صفحهٔ برگزارکننده است."
+    },
+    {
+      "id": "engineering-law-fars",
+      "type": "seminar",
+      "status": "past",
+      "title": "سمینار حقوق مهندسی",
+      "host": "سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "سخنران: دکتر محمدیان",
+      "date": "۵ شهریور ۱۴۰۵",
+      "desc": "گزارش رویداد آموزشی حقوق مهندسی از کانال.",
+      "tags": [
+        "حقوق مهندسی"
+      ],
+      "categories": [
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1805"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "university-to-engineering",
+      "type": "seminar",
+      "status": "archive",
+      "title": "از دانشگاه تا نظام مهندسی و بازار کار",
+      "host": "انجمن علمی دانشگاه شیراز",
+      "role": "",
+      "date": "۱۷ دی ۱۴۰۲ (اطلاعیه)",
+      "desc": "نشست آموزشی درباره مسیر ورود به حرفه و بازار کار مهندسی.",
+      "tags": [
+        "ورود به حرفه"
+      ],
+      "categories": [
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/184"
+        }
+      ],
+      "note": "بایگانی اطلاعیه؛ برگزاری مستقل احراز نشده است."
+    },
+    {
+      "id": "asce7-vs-2800",
+      "type": "seminar",
+      "status": "archive",
+      "title": "سمینار و وبینار استاندارد ۲۸۰۰: مقایسه با ASCE 7-22",
+      "host": "سازمان نظام مهندسی فارس و دانشکدهٔ مهندسی عمران دانشگاه تهران",
+      "role": "مدرسان: دکتر محمد بنان و دکتر علی رحیمی",
+      "date": "۳۰ شهریور ۱۴۰۵ (اطلاعیه)",
+      "desc": "بخش نخست مجموعهٔ آموزشی استاندارد ۲۸۰۰ ویرایش پنجم.",
+      "tags": [
+        "ASCE 7-22",
+        "۲۸۰۰"
+      ],
+      "categories": [
+        "seismic",
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1861"
+        }
+      ],
+      "note": "بایگانی اطلاعیه؛ لینک ثبت‌نام قدیمی بازنشر نشده است."
+    },
+    {
+      "id": "design-after-2800-v5",
+      "type": "webinar",
+      "status": "archive",
+      "title": "طراحی سازه بعد از ویرایش پنجم ۲۸۰۰؛ مهارت‌ها و فرصت‌های پیش‌رو",
+      "host": "معرفی در کانال MBanan",
+      "role": "",
+      "date": "آرشیو اطلاعیهٔ شهریور ۱۴۰۵",
+      "desc": "مروری بر اثر تغییر ضوابط بر کار مهندس طراح.",
+      "tags": [
+        "۲۸۰۰",
+        "طراحی عملکردی"
+      ],
+      "categories": [
+        "seismic",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1850"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "excavation-oversight",
+      "type": "seminar",
+      "status": "archive",
+      "title": "نکات نظارتی و اجرایی گودبرداری و پایدارسازی گودهای شهری؛ جلسهٔ دوم",
+      "host": "سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "مدرسان: دکتر هادی بیاتی و مهندس احسان پاک‌نیت جهرمی",
+      "date": "آرشیو اطلاعیه",
+      "desc": "معرفی برنامهٔ آموزشی مرتبط با نظارت و گودبرداری.",
+      "tags": [
+        "گودبرداری",
+        "نظارت"
+      ],
+      "categories": [
+        "field",
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2046"
+        }
+      ],
+      "note": "اطلاعات قدیمی اتاق آنلاین به‌عنوان لینک فعال منتشر نشده است."
+    },
+    {
+      "id": "revit-bim-1401",
+      "type": "webinar",
+      "status": "archive",
+      "title": "Revit در سازه، معماری و تأسیسات با رویکرد BIM",
+      "host": "آرشیو اطلاعیه",
+      "role": "سخنران: دکتر محمد بنان و همکاران",
+      "date": "۲۶ بهمن ۱۴۰۱",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/37"
+        }
+      ],
+      "note": "پیوند اتاق قدیمی بازنشر نشده است."
+    },
+    {
+      "id": "revit-structure-workshop-1402",
+      "type": "seminar",
+      "status": "archive",
+      "title": "کارگاه Revit Structure",
+      "host": "آرشیو کانال",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "انتشار: دی ۱۴۰۲",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/174"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "concrete-site-seminar-1402",
+      "type": "seminar",
+      "status": "past",
+      "title": "نکات فنی و اجرایی سازه‌های بتن‌آرمه",
+      "host": "آرشیو سمینار",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "مرداد ۱۴۰۲",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/65"
+        },
+        {
+          "label": "فیلم بخش اول در آپارات",
+          "url": "https://www.aparat.com/v/XgOT7"
+        },
+        {
+          "label": "فیلم بخش دوم در آپارات",
+          "url": "https://www.aparat.com/v/Wg4J1"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "2800-draft-civiltalks",
+      "type": "webinar",
+      "status": "past",
+      "title": "بررسی پیش‌نویس ویرایش پنجم استاندارد ۲۸۰۰؛ بخش اول",
+      "host": "سیویل تاکس",
+      "role": "سخنرانان: دکتر محمد بنان و مهندس احمدرضا جعفری",
+      "date": "۲۶ اردیبهشت ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "seismic",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/891"
+        },
+        {
+          "label": "صفحهٔ ضبط وبینار",
+          "url": "https://thesetosa.com/civiltalks_30/"
+        }
+      ],
+      "note": "موضوع مربوط به پیش‌نویس همان زمان است؛ آن را با متن ابلاغی اشتباه نگیرید."
+    },
+    {
+      "id": "revit-fars-bim",
+      "type": "course",
+      "status": "archive",
+      "title": "Revit Structure با رویکرد BIM؛ دورهٔ نظام مهندسی فارس",
+      "host": "سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "اطلاعیهٔ تیر ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim",
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/955"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "concrete-design-tehran",
+      "type": "course",
+      "status": "past",
+      "title": "طراحی ساختمان‌های بتن‌آرمه",
+      "host": "انجمن علمی عمران دانشگاه تهران / جعبه‌ابزار سازه",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "شروع دورهٔ آنلاین: ۴ شهریور ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1442"
+        },
+        {
+          "label": "معرفی دوره",
+          "url": "https://jasazeh.ir/product/reinforced-concrete-design/"
+        }
+      ],
+      "note": "دورهٔ ضبط‌شدهٔ تجاری؛ فایل دوره عمومی نشده است.",
+      "duration": "۷۲ ساعت"
+    },
+    {
+      "id": "advanced-concrete-apadana",
+      "type": "course",
+      "status": "past",
+      "title": "بتن پیشرفتهٔ کارشناسی ارشد مهندسی سازه",
+      "host": "دانشگاه آپادانا",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "نیمسال اول ۱۴۰۴–۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1200"
+        },
+        {
+          "label": "جلسات و فایل‌های منتشرشده",
+          "url": "https://t.me/MBanan/1249"
+        }
+      ],
+      "note": "نشر آموزشی رایگان در پست اصلی اعلام شده است."
+    },
+    {
+      "id": "wallpost-estahban",
+      "type": "seminar",
+      "status": "past",
+      "title": "سمینار و وبینار وال‌پست در استهبان",
+      "host": "دانشگاه استهبان",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "۱۰ آذر ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "seismic"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1331"
+        }
+      ],
+      "note": "لینک فیلم در پست اصلی است."
+    },
+    {
+      "id": "wallpost-kazerun",
+      "type": "seminar",
+      "status": "past",
+      "title": "سمینار و وبینار وال‌پست در کازرون",
+      "host": "شهرستان کازرون",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "۱۲ آذر ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "seismic"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1360"
+        }
+      ],
+      "note": "لینک فیلم در پست اصلی است."
+    },
+    {
+      "id": "wallpost-public",
+      "type": "webinar",
+      "status": "past",
+      "title": "وبینار وال‌پست؛ فیلم و جزوهٔ آموزشی",
+      "host": "آرشیو منتشرشده در کانال",
+      "role": "سخنران: دکتر محمد بنان",
+      "date": "انتشار: آبان ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "seismic"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1233"
+        }
+      ],
+      "note": "با جلسات استهبان و کازرون و نسخهٔ تجاری وبینار اشتباه نشود."
+    },
+    {
+      "id": "structural-modeling-322",
+      "type": "course",
+      "status": "archive",
+      "title": "مبانی مدل‌سازی و طراحی رایانه‌ای؛ ارتقای پایهٔ محاسبات",
+      "host": "برنامهٔ آموزش مهندسان عمران",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "شروع اعلام‌شده: ۱۱ شهریور ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "professional",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1719"
+        }
+      ],
+      "note": "کد ۳۲۲؛ کتابچه یا ضبط دوره در این مدخل بازنشر نشده است.",
+      "duration": "۲۴ ساعت"
+    },
+    {
+      "id": "asce7-seminar-1402",
+      "type": "seminar",
+      "status": "archive",
+      "title": "بررسی رویکرد ویرایش پنجم استاندارد ۲۸۰۰ بر پایهٔ ASCE 7",
+      "host": "آرشیو فیلم سمینار",
+      "role": "",
+      "date": "انتشار فیلم: بهمن ۱۴۰۲",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "seismic"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/233"
+        },
+        {
+          "label": "فیلم بخش دوم در کانال",
+          "url": "https://t.me/MBanan/234"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "wallpost-national-1403",
+      "type": "seminar",
+      "status": "archive",
+      "title": "ضوابط طراحی و اجرای مهار اجزای غیرسازه‌ای؛ وال‌پست",
+      "host": "آرشیو سمینار کشوری",
+      "role": "",
+      "date": "انتشار فیلم: اردیبهشت ۱۴۰۳",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "seismic",
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/327"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "navisworks-2025",
+      "type": "webinar",
+      "status": "archive",
+      "title": "ویژگی‌های جدید Navisworks Manager 2025",
+      "host": "بازنشر در کانال MBanan",
+      "role": "",
+      "date": "انتشار: فروردین ۱۴۰۳",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/299"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "revit-collab",
+      "type": "webinar",
+      "status": "archive",
+      "title": "تیم‌ورک و همکاری در Revit",
+      "host": "ایران BIM",
+      "role": "",
+      "date": "انتشار فیلم: شهریور ۱۴۰۳",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/415"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "foundation-project-sabz",
+      "type": "webinar",
+      "status": "archive",
+      "title": "مدل‌سازی و نقشه‌های اجرایی فونداسیون",
+      "host": "سبزسازه",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "۱۰ دی ۱۴۰۳",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "structural",
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/528"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "revit-rebar",
+      "type": "webinar",
+      "status": "archive",
+      "title": "میلگردگذاری و نقشه‌های اجرایی در Revit",
+      "host": "ایران BIM / RevitAddOns",
+      "role": "",
+      "date": "انتشار: شهریور ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "bim",
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1077"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "voided-slabs",
+      "type": "seminar",
+      "status": "archive",
+      "title": "آشنایی با ضوابط دال‌های دوطرفه و مجوف",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "",
+      "date": "۱۵ آذر ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1337"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "joist-rebar",
+      "type": "seminar",
+      "status": "archive",
+      "title": "آرماتورگذاری سازه‌های بتنی با سقف تیرچه‌بلوک",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "دکتر محمدرضا جوانمردی و مهندس مهرداد خواجه‌پور",
+      "date": "۲۴ آذر ۱۴۰۴",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1376"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "steel-execution",
+      "type": "seminar",
+      "status": "archive",
+      "title": "نکات اجرایی سازه‌های فولادی",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "مهندس فریدون پارسا",
+      "date": "۲۴ تیر ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1675"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "smart-buildings-rasht",
+      "type": "conference",
+      "status": "archive",
+      "title": "فناوری‌های هوشمند در صنعت ساختمان با رویکرد توسعهٔ پایدار",
+      "host": "دانشگاه آزاد اسلامی واحد رشت",
+      "role": "",
+      "date": "۸ مهر ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "professional",
+        "bim"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1798"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "formwork-seminar",
+      "type": "seminar",
+      "status": "archive",
+      "title": "چالش‌های اجرایی بتن‌آرمه: قالب‌بندی و قالب‌برداری",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "مهندس عباس پژمان",
+      "date": "۱۷ شهریور ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1821"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "2800-diaphragm",
+      "type": "seminar",
+      "status": "archive",
+      "title": "تغییرات ویرایش پنجم استاندارد ۲۸۰۰ و ضوابط طراحی دیافراگم",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "دکتر محمدرضا جوانمردی",
+      "date": "۱۴ مهر ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "seismic",
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1920"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "excavation-oversight-first",
+      "type": "seminar",
+      "status": "archive",
+      "title": "نکات نظارتی و اجرایی در گودبرداری و پایدارسازی گودهای شهری؛ جلسهٔ اول",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "دکتر هادی بیاتی و مهندس احسان پاک‌نیت جهرمی",
+      "date": "۲۹ مهر ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1959"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "rebar-lab-seminar",
+      "type": "seminar",
+      "status": "archive",
+      "title": "تفسیر نتایج آزمایشگاهی میلگرد",
+      "host": "معاونت آموزش سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "دکتر سینا سعادت",
+      "date": "۴ آذر ۱۴۰۵",
+      "desc": "",
+      "tags": [],
+      "categories": [
+        "field",
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2079"
+        }
+      ],
+      "note": "مدخل آرشیوی؛ زمان‌ها مربوط به همان اطلاعیه‌اند."
+    },
+    {
+      "id": "apadana-1404-2-1",
+      "type": "course",
+      "status": "past",
+      "title": "سازه های بتن آرمه ۱(عمران)",
+      "host": "دانشگاه آپادانا",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "نیمسال دوم ۱۴۰۴–۱۴۰۵",
+      "desc": "جلسات ضبط‌شده‌ای که مدرس در کانال عمومی منتشر کرده است.",
+      "tags": [
+        "آپادانا"
+      ],
+      "categories": [
+        "structural"
+      ],
+      "links": [
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1635"
+        }
+      ],
+      "materials": [
+        {
+          "label": "فایل آموزشی 1",
+          "url": "https://my.uupload.ir/dl/dxv4JNBr"
+        },
+        {
+          "label": "فایل آموزشی 2",
+          "url": "https://my.uupload.ir/dl/kjXWLe9w"
+        },
+        {
+          "label": "فایل آموزشی 3",
+          "url": "https://my.uupload.ir/dl/2K0GdAQB"
+        },
+        {
+          "label": "فایل آموزشی 4",
+          "url": "https://my.uupload.ir/dl/4eXaNmv2"
+        },
+        {
+          "label": "فایل آموزشی 5",
+          "url": "https://my.uupload.ir/dl/NdwaZzNd"
+        },
+        {
+          "label": "فایل آموزشی 6",
+          "url": "https://my.uupload.ir/dl/n2JXBm4D"
+        },
+        {
+          "label": "فایل آموزشی 7",
+          "url": "https://my.uupload.ir/dl/BvxVkxAk"
+        }
+      ],
+      "note": "لینک‌ها عیناً از فهرست عمومی مدرس هستند."
+    },
+    {
+      "id": "apadana-1404-2-2",
+      "type": "course",
+      "status": "past",
+      "title": "اصول مهندسی زلزله(عمران)",
+      "host": "دانشگاه آپادانا",
+      "role": "مدرس: دکتر محمد بنان",
+      "date": "نیمسال دوم ۱۴۰۴–۱۴۰۵",
+      "desc": "جلسات ضبط‌شده‌ای که مدرس در کانال عمومی منتشر کرده است.",
+      "tags": [
+        "آپادانا"
+      ],
+      "categories": [
+        "seismic"
+      ],
+      "links": [
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1635"
+        }
+      ],
+      "materials": [
+        {
+          "label": "فایل آموزشی 1",
+          "url": "https://my.uupload.ir/dl/NdQ8aEOd"
+        },
+        {
+          "label": "فایل آموزشی 2",
+          "url": "https://my.uupload.ir/dl/ODQ4wVV9"
+        },
+        {
+          "label": "فایل آموزشی 3",
+          "url": "https://my.uupload.ir/dl/wZGVQpD4"
+        },
+        {
+          "label": "فایل آموزشی 4",
+          "url": "https://my.uupload.ir/dl/4eXaQwRd"
+        },
+        {
+          "label": "فایل آموزشی 5",
+          "url": "https://my.uupload.ir/dl/VXwVnLaR"
+        },
+        {
+          "label": "فایل آموزشی 6",
+          "url": "https://my.uupload.ir/dl/4eXAZdLD"
+        },
+        {
+          "label": "فایل آموزشی 7",
+          "url": "https://my.uupload.ir/dl/zbm4Z1Bz"
+        },
+        {
+          "label": "فایل آموزشی 8",
+          "url": "https://my.uupload.ir/dl/dxv8b66z"
+        },
+        {
+          "label": "فایل آموزشی 9",
+          "url": "https://my.uupload.ir/dl/kjXWQ0LQ"
+        },
+        {
+          "label": "فایل آموزشی 10",
+          "url": "https://my.uupload.ir/dl/ODQA0rnm"
+        },
+        {
+          "label": "فایل آموزشی 11",
+          "url": "https://my.uupload.ir/dl/mbJE4E04"
+        },
+        {
+          "label": "فایل آموزشی 12",
+          "url": "https://my.uupload.ir/dl/aG5ZR1Yw"
+        },
+        {
+          "label": "فایل آموزشی 13",
+          "url": "https://my.uupload.ir/dl/wZKNJzZ1"
+        },
+        {
+          "label": "فایل آموزشی 14",
+          "url": "https://my.uupload.ir/dl/n2JMryyM"
+        },
+        {
+          "label": "فایل آموزشی 15",
+          "url": "https://my.uupload.ir/dl/4e0gk1r7"
+        },
+        {
+          "label": "فایل آموزشی 16",
+          "url": "https://my.uupload.ir/dl/1L0K5VrM"
+        },
+        {
+          "label": "فایل آموزشی 17",
+          "url": "https://my.uupload.ir/dl/yoWdONyD"
+        },
+        {
+          "label": "فایل آموزشی 18",
+          "url": "https://my.uupload.ir/dl/EOkyO7eV"
+        },
+        {
+          "label": "فایل آموزشی 19",
+          "url": "https://my.uupload.ir/dl/4eXAzwx0"
+        },
+        {
+          "label": "فایل آموزشی 20",
+          "url": "https://my.uupload.ir/dl/VXw5WMDW"
+        }
+      ],
+      "note": "لینک‌ها عیناً از فهرست عمومی مدرس هستند."
     }
   ],
   "categories": [

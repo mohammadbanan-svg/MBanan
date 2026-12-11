@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۷')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۸')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -97,7 +97,7 @@ assert.ok(home.includes('نسخه ۱٫۸٫۱۷')&&home.includes('<span>👨‍�
    fetch:async(req,opt)=>{calls.push([req.url,opt?.cache]);if(offline)throw Error('offline');return net;}});
  const request=(path='',mode='navigate',method='GET')=>{let p;listeners.fetch({request:{url:scope+path,mode,method},respondWith:x=>{p=x}});return p};
  assert.equal(await request(),net);assert.deepEqual(calls.at(-1),[scope,'no-cache']);assert.equal(saved.at(-1),scope+'index.html');
- assert.equal(await request('assets/home-motion.css?v=1811','cors'),net);assert.equal(calls.at(-1)[1],'no-cache');
+ assert.equal(await request('assets/home-motion.css?v=1818','cors'),net);assert.equal(calls.at(-1)[1],'no-cache');
  assert.equal(request('live.html','cors','POST'),undefined);
  assert.equal(request('media/mbanan-solat-wide.mp4','cors'),undefined);
  offline=true;assert.equal(await request(),'cached:'+scope+'index.html');
@@ -123,4 +123,13 @@ for(const colors of swatches)for(const fill of ['card','wash','item'])for(const 
 }
 console.log('PASS: distinct showcase backgrounds and text contrast in both themes.');
 
-assert.match(homeCss,/\.mb-showcase #motionStudio\{background:#102a39/);
+assert.match(homeCss,/\.mb-showcase #motionStudio\{background:#1c4050/);
+
+const curated=JSON.parse(read('resource-catalog.json'));
+const uupload=/^https:\/\/my\.uupload\.ir\/dl\/[a-z0-9]+$/i;
+assert.equal(new Set(curated.items.map(x=>x.id)).size,curated.items.length);
+for(const id of [...Array.from({length:24},(_,i)=>i+1),2800]){const rec=curated.items.find(x=>x.id==='code-ref-'+id);assert.ok(rec?.links.some(l=>uupload.test(l.url)),String(id));assert.ok(rec.links.every(l=>uupload.test(l.url)||l.url==='https://t.me/MBanan/1968'));}
+assert.equal(academicEvents.find(x=>x.id==='revit-tehran').materials.length,11);
+assert.ok(showcase.includes('mbanan-github-wide.mp4')&&showcase.includes('https://t.me/MBanan/2125'));
+assert.ok(!read('sw.js').includes('mbanan-github-wide.mp4'));
+console.log('PASS: 24 regulation topics plus 2800 use Uupload; archive and motion sources.');

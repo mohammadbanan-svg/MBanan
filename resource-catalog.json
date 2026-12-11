@@ -1,0 +1,847 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "seismic",
+      "title": "استاندارد ۲۸۰۰ و طراحی لرزه‌ای"
+    },
+    {
+      "id": "regulations",
+      "title": "مقررات و نشریات فنی"
+    },
+    {
+      "id": "site",
+      "title": "نظارت، اجرا و دیتایل"
+    },
+    {
+      "id": "bim",
+      "title": "BIM و مدل‌سازی"
+    },
+    {
+      "id": "software",
+      "title": "نرم‌افزارها و افزونه‌ها"
+    },
+    {
+      "id": "learning",
+      "title": "فایل‌های همراه دوره‌ها"
+    }
+  ],
+  "items": [
+    {
+      "id": "2800-checklist",
+      "category": "seismic",
+      "title": "چک‌لیست کنترل ویرایش پنجم استاندارد ۲۸۰۰",
+      "kind": "اکسل آموزشی",
+      "desc": "مرور کنترل‌های طراحی؛ جایگزین متن ابلاغی نیست.",
+      "links": [
+        {
+          "label": "دریافت از Uupload",
+          "url": "https://my.uupload.ir/dl/VXwZwxpQ"
+        },
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2121"
+        }
+      ]
+    },
+    {
+      "id": "2800-workbook",
+      "category": "seismic",
+      "title": "اکسل محاسبات و کنترل‌های استاندارد ۲۸۰۰",
+      "kind": "اکسل آموزشی",
+      "desc": "برش پایه، طیف و کنترل‌ها؛ ورودی و نتیجه را مستقل کنترل کنید.",
+      "links": [
+        {
+          "label": "دریافت از Uupload",
+          "url": "https://my.uupload.ir/dl/5L1bpYxe"
+        }
+      ]
+    },
+    {
+      "id": "pub55-3",
+      "category": "regulations",
+      "title": "نشریهٔ ۵۵-۳: بتن و اجرای آن",
+      "kind": "PDF آرشیوی",
+      "desc": "نسخهٔ آرشیوی تجدیدنظر سوم؛ اصلاحیه و نسخهٔ قابل استناد را از مرجع رسمی تطبیق دهید.",
+      "links": [
+        {
+          "label": "مشاهده یا دریافت PDF از Uupload",
+          "url": "https://my.uupload.ir/dl/dxvgR6pE"
+        },
+        {
+          "label": "درگاه نظام فنی و اجرایی",
+          "url": "https://nezamfanni.ir/"
+        }
+      ]
+    },
+    {
+      "id": "formwork",
+      "category": "site",
+      "title": "کنترل قالب‌بندی و قالب‌برداری بتن",
+      "kind": "نکتهٔ اجرایی",
+      "desc": "مرور آموزشی بر اساس جلد ۳ نشریهٔ ۵۵.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/1958"
+        }
+      ]
+    },
+    {
+      "id": "wall-mesh",
+      "category": "site",
+      "title": "وال‌مش و ملاحظات اجرایی",
+      "kind": "نکتهٔ اجرایی",
+      "desc": "معرفی آموزشی شیوهٔ مهار دیوار؛ جایگزین جزئیات مصوب پروژه نیست.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2090"
+        }
+      ]
+    },
+    {
+      "id": "stair-detail",
+      "category": "site",
+      "title": "اتصال پلهٔ فولادی به اسکلت بتنی پارک آبی",
+      "kind": "نمونهٔ پروژه",
+      "desc": "روایت شکل‌گیری ایدهٔ نشیمن تیر در یک اتصال چندجهته.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2145"
+        }
+      ]
+    },
+    {
+      "id": "autocad-revit",
+      "category": "bim",
+      "title": "از نقشهٔ AutoCAD تا مدل Revit",
+      "kind": "دموی آموزشی",
+      "desc": "نمونهٔ تبدیل نقشه به جریان مدل‌سازی BIM.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2128"
+        }
+      ]
+    },
+    {
+      "id": "revit-sheets",
+      "category": "bim",
+      "title": "خروجی PDF شیت‌ها با pyRevit",
+      "kind": "ابزار متن‌باز",
+      "desc": "دموی استفاده از GitHub و pyRevit در گردش کار Revit.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2141"
+        },
+        {
+          "label": "مخزن رسمی pyRevit",
+          "url": "https://github.com/pyrevitlabs/pyRevit"
+        }
+      ]
+    },
+    {
+      "id": "csi24",
+      "category": "software",
+      "title": "تغییرات ETABS 24 و SAFE 24",
+      "kind": "راهنمای نسخه",
+      "desc": "مرور تغییرات منتشرشده؛ جزئیات از مستندات سازنده.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2112"
+        },
+        {
+          "label": "ETABS در سایت CSI",
+          "url": "https://www.csiamerica.com/products/etabs/enhancements/24"
+        },
+        {
+          "label": "SAFE در سایت CSI",
+          "url": "https://www.csiamerica.com/products/safe/enhancements/24"
+        }
+      ]
+    },
+    {
+      "id": "ai-etabs",
+      "category": "software",
+      "title": "نمونهٔ ارتباط دستیار هوش مصنوعی و ETABS",
+      "kind": "دموی آموزشی",
+      "desc": "نمایش خواندن نقشه و ایجاد تغییر در مدل؛ خروجی نیازمند کنترل مهندس است.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2127"
+        }
+      ]
+    },
+    {
+      "id": "banan-stability",
+      "category": "software",
+      "title": "BananStability برای ETABS 22",
+      "kind": "افزونهٔ مهندسی",
+      "desc": "معرفی نسخهٔ Rev01 برای کنترل شاخص پایداری. آخرین نسخه و سازگاری را از عرضه‌کننده بررسی کنید.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/1906"
+        }
+      ]
+    },
+    {
+      "id": "banan-drift",
+      "category": "software",
+      "title": "BananDrift: دریفت و درز انقطاع",
+      "kind": "معرفی افزونه",
+      "desc": "معرفی افزونهٔ تجاری، بدون بازنشر فایل نصب.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/1953"
+        },
+        {
+          "label": "صفحهٔ عرضه‌کننده",
+          "url": "https://jasazeh.ir/product/banan-drift/"
+        }
+      ]
+    },
+    {
+      "id": "municipal-notebook",
+      "category": "learning",
+      "title": "راهنمای ۰۳–۱۰۲ شهرداری شیراز در NotebookLM",
+      "kind": "منبع آموزشی",
+      "desc": "پیوند دفترچهٔ آموزشی معرفی‌شده در کانال؛ برای استناد، متن اصلی راهنما را بررسی کنید.",
+      "links": [
+        {
+          "label": "پست اصلی کانال",
+          "url": "https://t.me/MBanan/2093"
+        },
+        {
+          "label": "دفترچهٔ آموزشی",
+          "url": "https://notebook.google.com/notebook/a1de0259-eef6-4768-acac-de0a59ace049"
+        }
+      ]
+    },
+    {
+      "id": "seminar-exec-files",
+      "category": "learning",
+      "title": "فایل‌های ارائهٔ سمینار نکات اجرایی بتن‌آرمه",
+      "kind": "فایل‌های همراه",
+      "desc": "دو فایل ارائه که در کنار فیلم سه‌بخشی سمینار تیر ۱۴۰۵ منتشر شدند.",
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1669"
+        },
+        {
+          "label": "فایل اول در Uupload",
+          "url": "https://my.uupload.ir/dl/6EANbb8K"
+        },
+        {
+          "label": "فایل دوم در Uupload",
+          "url": "https://my.uupload.ir/dl/2KD9LLzN"
+        }
+      ]
+    },
+    {
+      "id": "revit-tehran-files",
+      "category": "learning",
+      "title": "فایل‌های تمرینی Revit Structure دانشگاه تهران",
+      "kind": "پوشهٔ عمومی",
+      "desc": "مدل‌ها و نقشه‌های تمرینی معرفی‌شده در پست انتشار رایگان دوره.",
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/2024"
+        },
+        {
+          "label": "پوشهٔ Google Drive",
+          "url": "https://drive.google.com/drive/folders/12i5zYzDmFUfLfeoXEoBeWwAYBeLbiJ4J"
+        }
+      ]
+    },
+    {
+      "id": "shear-wall-public",
+      "category": "learning",
+      "title": "مجموعهٔ آموزشی طراحی دیوار برشی بتن‌آرمه",
+      "kind": "فایل جانبی عمومی",
+      "desc": "مجموعهٔ منابعی که در معرفی دوره عمومی شده است؛ ضبط تجاری دوره نیست.",
+      "links": [
+        {
+          "label": "پست اصلی کانال MBanan",
+          "url": "https://t.me/MBanan/1567"
+        },
+        {
+          "label": "فایل منتشرشده در Uupload",
+          "url": "https://my.uupload.ir/dl/0jkA9MKo"
+        }
+      ]
+    },
+    {
+      "id": "publisher-regulations",
+      "category": "regulations",
+      "title": "درگاه نظام فنی و اجرایی",
+      "kind": "مرجع ناشر",
+      "desc": "برای ابلاغیه‌ها و اصلاحیه‌های نشریات فنی به درگاه ناشر رجوع کنید.",
+      "links": [
+        {
+          "label": "نظام فنی و اجرایی",
+          "url": "https://nezamfanni.ir/"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-1",
+      "category": "regulations",
+      "title": "مبحث ۱؛ تعاریف",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/kjXN4LK2"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-2",
+      "category": "regulations",
+      "title": "مبحث ۲؛ نظامات اداری",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۸۴",
+          "url": "https://my.uupload.ir/dl/dxv2R9VL"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-3",
+      "category": "regulations",
+      "title": "مبحث ۳؛ حفاظت ساختمان‌ها در برابر حریق",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/kjXN4LX6"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-4",
+      "category": "regulations",
+      "title": "مبحث ۴؛ الزامات عمومی ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/BvQr4x8R"
+        },
+        {
+          "label": "دانلود ویرایش ۱۳۹۶",
+          "url": "https://my.uupload.ir/dl/mbA7pVG9"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-5",
+      "category": "regulations",
+      "title": "مبحث ۵؛ مصالح و فرآورده‌های ساختمانی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/5L0rb1WM"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-6",
+      "category": "regulations",
+      "title": "مبحث ۶؛ بارهای وارد بر ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/NdQn7wga"
+        },
+        {
+          "label": "دانلود ویرایش ۱۳۹۸",
+          "url": "https://my.uupload.ir/dl/2K0MbmyB"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-7",
+      "category": "regulations",
+      "title": "مبحث ۷؛ پی و پی‌سازی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/ODQWewEx"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۰",
+          "url": "https://my.uupload.ir/dl/4e0MLVpD"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-8",
+      "category": "regulations",
+      "title": "مبحث ۸؛ طرح و اجرای ساختمان‌های با مصالح بنایی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/1L0rpdR0"
+        },
+        {
+          "label": "دانلود ویرایش ۱۳۹۸",
+          "url": "https://my.uupload.ir/dl/JgwMwwwz"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-9",
+      "category": "regulations",
+      "title": "مبحث ۹؛ طرح و اجرای ساختمان‌های بتن‌آرمه",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/aGgb25og"
+        },
+        {
+          "label": "دانلود ویرایش ۱۳۹۹",
+          "url": "https://my.uupload.ir/dl/n2VeKaeK"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-10",
+      "category": "regulations",
+      "title": "مبحث ۱۰؛ طرح و اجرای ساختمان‌های فولادی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/mbA1DJDn"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۱",
+          "url": "https://my.uupload.ir/dl/EOw4vjQB"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-11",
+      "category": "regulations",
+      "title": "مبحث ۱۱؛ طرح و اجرای صنعتی ساختمان‌ها",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/yoxvg7Gz"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۰",
+          "url": "https://my.uupload.ir/dl/mbA7pEGo"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-12",
+      "category": "regulations",
+      "title": "مبحث ۱۲؛ ایمنی و حفاظت کار در حین اجرا",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/n2V9Nd26"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۳",
+          "url": "https://my.uupload.ir/dl/v9EkJyzb"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-13",
+      "category": "regulations",
+      "title": "مبحث ۱۳؛ طرح و اجرای تأسیسات برقی ساختمان‌ها",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۸۲",
+          "url": "https://my.uupload.ir/dl/VXNvZRrp"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-14",
+      "category": "regulations",
+      "title": "مبحث ۱۴؛ تأسیسات مکانیکی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۱",
+          "url": "https://my.uupload.ir/dl/ODQWeRzx"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-15",
+      "category": "regulations",
+      "title": "مبحث ۱۵؛ آسانسورها و پلکان برقی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/BvQr46GB"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-16",
+      "category": "regulations",
+      "title": "مبحث ۱۶؛ تأسیسات بهداشتی",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۱",
+          "url": "https://my.uupload.ir/dl/VXNvZROX"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-17",
+      "category": "regulations",
+      "title": "مبحث ۱۷؛ سامانه گاز طبیعی در ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۸۹",
+          "url": "https://my.uupload.ir/dl/6E9rJpNL"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۱",
+          "url": "https://my.uupload.ir/dl/1L0MG18V"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-18",
+      "category": "regulations",
+      "title": "مبحث ۱۸؛ عایق‌بندی و تنظیم صدا",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۰",
+          "url": "https://my.uupload.ir/dl/n2V9Nd4m"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-19",
+      "category": "regulations",
+      "title": "مبحث ۱۹؛ مدیریت انرژی در ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۸۹",
+          "url": "https://my.uupload.ir/dl/v9Egmnwv"
+        },
+        {
+          "label": "دانلود ویرایش ۱۴۰۴",
+          "url": "https://my.uupload.ir/dl/aGg4EYOJ"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-20",
+      "category": "regulations",
+      "title": "مبحث ۲۰؛ علائم و تابلوها",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۸۴",
+          "url": "https://my.uupload.ir/dl/BvQr4626"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-21",
+      "category": "regulations",
+      "title": "مبحث ۲۱؛ پدافند غیرعامل",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۱",
+          "url": "https://my.uupload.ir/dl/1L0rpORb"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-22",
+      "category": "regulations",
+      "title": "مبحث ۲۲؛ مراقبت و نگهداری از ساختمان‌ها",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۳۹۲",
+          "url": "https://my.uupload.ir/dl/aGgb2Wy7"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-23",
+      "category": "regulations",
+      "title": "مبحث ۲۳؛ الزامات ترافیکی ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۴۰۱",
+          "url": "https://my.uupload.ir/dl/0jOr0pBN"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-24",
+      "category": "regulations",
+      "title": "مبحث ۲۴؛ انطباق شهری ساختمان",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش ۱۴۰۴",
+          "url": "https://my.uupload.ir/dl/ODwMw0m4"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "code-ref-2800",
+      "category": "seismic",
+      "title": "استاندارد ۲۸۰۰؛ طراحی ساختمان‌ها در برابر زلزله",
+      "kind": "فایل PDF آرشیوی",
+      "desc": "نسخه‌های موجود در Uupload طبق فهرست کانال. سال درج‌شده به‌معنای آخرین ویرایش لازم‌الاجرا نیست.",
+      "links": [
+        {
+          "label": "دانلود ویرایش چهارم",
+          "url": "https://my.uupload.ir/dl/6EAjpbYE"
+        },
+        {
+          "label": "دانلود ویرایش پنجم",
+          "url": "https://my.uupload.ir/dl/wZKBKWQz"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1968"
+        }
+      ]
+    },
+    {
+      "id": "pub524",
+      "category": "regulations",
+      "title": "نشریهٔ ۵۲۴؛ بهسازی لرزه‌ای ساختمان‌های موجود",
+      "kind": "PDF آرشیوی",
+      "desc": "بازنگری نخست معرفی‌شده در کانال.",
+      "links": [
+        {
+          "label": "دریافت PDF از Uupload",
+          "url": "https://my.uupload.ir/dl/zbmBrRVz"
+        },
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1969"
+        }
+      ]
+    },
+    {
+      "id": "shiraz-structural-bulletins",
+      "category": "regulations",
+      "title": "مجموعهٔ نشریه‌های کارگروه سازهٔ شهرداری شیراز",
+      "kind": "۱۳ پیوند PDF",
+      "desc": "راهنماهای ۱۰۱ تا ۱۱۴ در حدود فهرست منتشرشده؛ نسخه‌های ۱۳۹۴ و ۱۴۰۳ نشریهٔ ۱۰۲ از هم جدا هستند.",
+      "links": [
+        {
+          "label": "پست منبع در کانال",
+          "url": "https://t.me/MBanan/1979"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۱",
+          "url": "https://s50.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/101-03-1393%20.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۲ – نسخه ۱۳۹۴",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/102-03-1394.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۲ – نسخه ۱۴۰۳",
+          "url": "https://s41.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/102-03-1403.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۳",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/103-04-1403.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۴",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/104-01-1393.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۵",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/105-01-1394.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۶",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/106-02-1396.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۷",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/107-01-1394.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۸",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/108-04-1404.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۰۹",
+          "url": "https://s41.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/109-01-1401.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۱۱",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/111-04-1404.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۱۲",
+          "url": "https://s41.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/112-04-1404.pdf"
+        },
+        {
+          "label": "📥 دانلود نشریه ۱۱۴",
+          "url": "https://s11.uupload.ir/files/sazebetoni/%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%AA%D8%AE%D8%B5%D8%B5%DB%8C%20%D8%B9%D9%85%D8%B1%D8%A7%D9%86%20%D9%88%20%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C%20%D8%AF%DA%A9%D8%AA%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A8%D9%86%D8%A7%D9%86/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%D9%88%D9%87%20%D8%B3%D8%A7%D8%B2%D9%87%20%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2/114-04-1404.pdf"
+        }
+      ]
+    }
+  ]
+}
