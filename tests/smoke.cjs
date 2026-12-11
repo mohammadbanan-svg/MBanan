@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۳')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۴')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -104,3 +104,5 @@ assert.ok(home.includes('نسخه ۱٫۸٫۱۳')&&home.includes('<span>👨‍�
  assert.equal(await request('live.html?event=2800-panel'),'cached:'+scope+'offline.html');
  console.log('PASS: canonical homepage revalidation, offline cache, emoji.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+for(const page of [home,acad]){assert.match(page,/>آکادمی دکتر محمد بنان</);assert.doesNotMatch(page,/آکادمی مهندسی/)}
