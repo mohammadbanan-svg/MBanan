@@ -38,33 +38,48 @@ body.light .mbdesk .deskchildren{border-color:#9bb5c6}
 
 @media screen and (min-width:1100px){.mbdesk .deskbrand{gap:6px}.mbdesk .deskmark{flex:none}.mbdesk .desktelegram{width:31px;height:31px;border-radius:50%;object-fit:cover;flex:none}.mbdesk .deskbrand strong{font-size:14px}.mbdesk .deskbrand small{font-size:9px}}
 
-/* Optional palette preview. No default surfaces, theme or mobile navigation changed. */
-body[data-mb-palette=sections]{
+/* Section accents and subtle background wash. Shared pages keep the base theme. */
+body{
  --p-calc:#8dbaff;--p-supervision:#65d5a2;--p-construction:#eab27e;--p-academy:#bca7f5;
- --p-note-bg:#13263a;--p-note-ink:#dbe9f7;
+ --p-wash-strong:24%;--p-wash-soft:6%;
 }
-body.light[data-mb-palette=sections]{
+body.light{
  --p-calc:#2456a2;--p-supervision:#14634f;--p-construction:#845014;--p-academy:#62469d;
- --p-note-bg:#eef5fb;--p-note-ink:#244057;
+ --p-wash-strong:14%;--p-wash-soft:4%;
 }
-body[data-mb-palette=sections][data-mb-area=calc]{--p-area:var(--p-calc)}
-body[data-mb-palette=sections][data-mb-area=supervision]{--p-area:var(--p-supervision)}
-body[data-mb-palette=sections][data-mb-area=construction]{--p-area:var(--p-construction)}
-body[data-mb-palette=sections][data-mb-area=academy]{--p-area:var(--p-academy)}
-body[data-mb-palette=sections] .rolecard[data-palette-card=calc]{--role:var(--p-calc)!important}
-body[data-mb-palette=sections] .rolecard[data-palette-card=supervision]{--role:var(--p-supervision)!important}
-body[data-mb-palette=sections] .rolecard[data-palette-card=construction]{--role:var(--p-construction)!important}
-body[data-mb-palette=sections] .rolecard[data-palette-card]{border-inline-start:3px solid var(--role)}
-body[data-mb-palette=sections][data-mb-area] main h1:first-of-type{border-inline-start:4px solid var(--p-area);padding-inline-start:10px}
-body[data-mb-palette=sections][data-mb-area] main .tag{color:var(--p-area)}
-body[data-mb-palette=sections] .mb-palette-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 14px;border:1px solid currentColor;border-radius:9px;background:var(--p-note-bg);color:var(--p-note-ink);padding:6px 11px;margin-block:10px;font-size:13px}
-body[data-mb-palette=sections] .mb-palette-note a{color:inherit;text-decoration:underline}
+body[data-mb-area=calc]{--p-area:var(--p-calc)}
+body[data-mb-area=supervision]{--p-area:var(--p-supervision)}
+body[data-mb-area=construction]{--p-area:var(--p-construction)}
+body[data-mb-area=academy]{--p-area:var(--p-academy)}
+body .rolecard[data-palette-card=calc]{--role:var(--p-calc)!important}
+body .rolecard[data-palette-card=supervision]{--role:var(--p-supervision)!important}
+body .rolecard[data-palette-card=construction]{--role:var(--p-construction)!important}
+body .rolecard[data-palette-card]{border-inline-start:3px solid var(--role)}
+body[data-mb-area] main h1:first-of-type{border-inline-start:4px solid var(--p-area);padding-inline-start:10px}
+body[data-mb-area] main .tag{color:var(--p-area)}
 @media screen and (min-width:1100px){
- body[data-mb-palette=sections] [data-desk-group=calc]{--p-group:var(--p-calc)}
- body[data-mb-palette=sections] [data-desk-group=supervision]{--p-group:var(--p-supervision)}
- body[data-mb-palette=sections] [data-desk-group=academy]{--p-group:var(--p-academy)}
- body[data-mb-palette=sections] [data-desk-group] summary svg{color:var(--p-group,currentColor)}
- body[data-mb-palette=sections] [data-desk-item=construction] svg{color:var(--p-construction)}
- body[data-mb-palette=sections][data-mb-area] .mbdesk a[aria-current=page]{color:var(--p-area);border-inline-start:3px solid var(--p-area);background:color-mix(in srgb,var(--p-area) 11%,transparent)}
- body[data-mb-palette=sections][data-mb-area] .mbdesk .deskfold-active>summary{color:var(--p-area);background:color-mix(in srgb,var(--p-area) 9%,transparent)}
+ body [data-desk-group=calc]{--p-group:var(--p-calc)}
+ body [data-desk-group=supervision]{--p-group:var(--p-supervision)}
+ body [data-desk-group=academy]{--p-group:var(--p-academy)}
+ body [data-desk-group] summary svg{color:var(--p-group,currentColor)}
+ body [data-desk-item=construction] svg{color:var(--p-construction)}
+ body[data-mb-area] .mbdesk a[aria-current=page]{color:var(--p-area);border-inline-start:3px solid var(--p-area);background:color-mix(in srgb,var(--p-area) 11%,transparent)}
+ body[data-mb-area] .mbdesk .deskfold-active>summary{color:var(--p-area);background:color-mix(in srgb,var(--p-area) 9%,transparent)}
+}
+
+@media screen{
+ body[data-mb-area]{
+  background-image:
+   radial-gradient(ellipse at 84% 0%,color-mix(in srgb,var(--p-area) var(--p-wash-strong),transparent),transparent 69%),
+   linear-gradient(to bottom,color-mix(in srgb,var(--p-area) var(--p-wash-soft),transparent),color-mix(in srgb,var(--p-area) var(--p-wash-soft),transparent));
+  background-size:100% 720px,100% 100%;
+  background-repeat:no-repeat;
+ }
+ body[data-mb-area=calc]{--p-wash-fallback:#101d30}
+ body[data-mb-area=supervision]{--p-wash-fallback:#0e2426}
+ body[data-mb-area=construction]{--p-wash-fallback:#211e25}
+ body[data-mb-area=academy]{--p-wash-fallback:#1d1d35}
+ @supports not (background:color-mix(in srgb,blue,transparent)){
+  body:not(.light)[data-mb-area]{background-color:var(--p-wash-fallback)}
+ }
 }

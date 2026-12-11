@@ -39,7 +39,7 @@
   nav.setAttribute('role','navigation');
   nav.className='mbdesk';
   nav.setAttribute('aria-label','ناوبری دسکتاپ');
-  nav.innerHTML='<div class="deskbrand"><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.6</small></div></div>';
+  nav.innerHTML='<div class="deskbrand"><img class="desktelegram" src="./assets/brand/mbanan-telegram.webp" width="31" height="31" alt=""><div><strong>BANAN AI</strong><small>DESKTOP STUDIO / 1.8.7</small></div></div>';
   const links=new Map(), parents=new Map();
   function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg>';}
   function link([id,name,href]){
@@ -100,28 +100,6 @@
       const records=document.getElementById('recordList');
       if(records?.hidden)document.getElementById('records')?.click();
     }
-  }
-  const preview=params.get('palette');
-  let paletteOn=preview==='sections';
-  try {
-    if(preview==='default')sessionStorage.removeItem('banan-section-palette');
-    else if(preview==='sections')sessionStorage.setItem('banan-section-palette','on');
-    paletteOn=sessionStorage.getItem('banan-section-palette')==='on';
-  } catch {}
-  if(paletteOn){
-    document.body.dataset.mbPalette='sections';
-    const box=document.createElement('div');
-    box.className='mb-palette-note';
-    const label=document.createElement('span');
-    label.textContent='پیش‌نمایش رنگ‌بندی بخش‌ها';
-    const reset=document.createElement('a');
-    const url=new URL(location.href);
-    url.searchParams.set('palette','default');
-    reset.href=url.href;
-    reset.textContent='بازگشت به رنگ فعلی';
-    box.append(label,reset);
-    const main=document.querySelector('main');
-    if(main)main.prepend(box);
   }
   synchronize();
   addEventListener('hashchange',synchronize);
