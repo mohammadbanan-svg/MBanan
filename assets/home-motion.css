@@ -51,3 +51,27 @@
 body.light .mb-social-telegram svg{color:#05678f}
 .mb-social-email svg{color:var(--accent)}
 .mb-social .mb-social-link:hover{border-color:var(--accent)}
+
+/* Homepage band: one video gallery and one editorial card. */
+.mb-header-tools{display:flex;align-items:center;gap:clamp(9px,1.5vw,18px);max-width:100%}
+.mb-header-tools .brand{white-space:nowrap}
+header .mb-header-tools .theme,body[data-studio=home] header .mb-header-tools .theme{margin-inline-start:0;white-space:nowrap;min-height:40px}
+.mb-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;width:min(100%,1050px);margin:22px auto 28px}
+.mb-showcase #motionStudio{margin:0;width:100%;min-width:0}
+.mb-showcase #motionStudio .mb-motion-feature{display:grid;grid-template-columns:minmax(0,1fr)}
+.mb-showcase #motionStudio .mb-motion-feature>*{grid-column:1}
+.mb-showcase #motionStudio .mb-motion-choices{flex-direction:row;justify-content:flex-start}
+.mb-showcase #motionStudio .mb-motion-schematics{overflow:hidden}
+.mb-academy-panel{min-width:0;margin:0;padding:clamp(13px,1.8vw,22px);border-inline-start:3px solid var(--mb-lavender,#bca7f5)}
+.mb-academy-panel h2{font-size:clamp(18px,1.8vw,23px);line-height:1.5;margin:4px 0 6px}
+.mb-academy-panel>p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.mb-academy-list{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.mb-academy-list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.6}
+.mb-academy-list small,.mb-academy-list strong{display:block}
+.mb-academy-list small{color:var(--muted);font-size:11px}
+.mb-academy-list strong{font-size:13px;overflow-wrap:anywhere}
+.mb-academy-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#bca7f520}
+.mb-academy-arrow{color:var(--accent)}
+.mb-academy-more{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:700}
+.mb-academy-list a:hover,.mb-academy-list a:focus-visible{border-color:var(--accent)}
+@media(min-width:800px){.mb-showcase{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}

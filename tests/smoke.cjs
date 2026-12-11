@@ -61,3 +61,26 @@ for(const [key,title] of [['calc','محاسبات'],['supervision','نظارت']
   assert.ok(field.includes(icons[1]));
 }
 assert.ok(field.includes("$('headingConstruction').hidden=role!=='construction'"));
+const acad=read('academy.html'),academicEvents=JSON.parse(read('academy-data.json')).events;
+const showcase=home.split('<div class="mb-showcase">')[1].split('مهندسی دقیق‌تر،')[0];
+assert.ok(showcase.includes('id="motionStudio"')&&showcase.includes('id="mb-academy-heading"'));
+const selected=[...showcase.matchAll(/academy\.html\?event=([\w-]+)#academy-catalog/g)].map(m=>m[1]);
+assert.equal(new Set(selected).size,4);
+const brandTools=home.match(/<div class="mb-header-tools">.*?<\/button><\/div>/)?.[0];
+assert.ok(brandTools?.includes('Banan AI')&&brandTools.includes('mbanan-telegram.webp')&&brandTools.includes('id="theme"'));
+assert.match(read('assets/home-motion.css'),/@media\(min-width:800px\)\{\.mb-showcase\{grid-template-columns:minmax\(0,1\.15fr\) minmax\(0,1fr\)/);
+function element(){return {children:[],set innerHTML(_){this.children=[]},setAttribute(){},append(...args){this.children.push(...args)},prepend(...args){this.children.unshift(...args)}}}
+(async()=>{
+  for(const id of selected){
+    assert.ok(academicEvents.some(e=>e.id===id));
+    const cache={search:{value:''}};
+    const context={document:{getElementById:k=>cache[k]??(cache[k]=element()),createElement:element,createElementNS:element},URL,URLSearchParams,location:new URL('https://example.com/academy.html?event='+id+'#academy-catalog'),history:{replaceState(){}},fetch:async()=>({ok:true,json:async()=>({events:academicEvents})})};
+    vm.runInNewContext(acad.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+    await new Promise(setImmediate);
+    assert.equal(cache.cards.children.filter(x=>x.className==='card').length,1);
+    assert.ok(cache.cards.children[1].children.some(e=>e.textContent===academicEvents.find(x=>x.id===id).title));
+    cache.cards.children[0].onclick();
+    assert.equal(cache.cards.children.length,academicEvents.length);
+  }
+  console.log('PASS: academy showcase, event links and reset, header branding.');
+})().catch(e=>{console.error(e);process.exitCode=1});
