@@ -1,0 +1,50 @@
+/* Shared picker and local analysis, scoped to the embedded file center. */
+#fileCenterHero{scroll-margin-top:105px}
+#fileCenterHero .hero{padding-block:clamp(16px,3vw,30px) 8px}
+.mbfc-hero-entry{padding:16px;border:1px solid var(--line,#30495f);border-radius:14px;background:var(--panel,#13263a);min-width:0}
+.mbfc-hero-entry h3{margin:0 0 7px}
+#fileCenterHero .mbfc-hero-entry p{margin:8px 0 0;font-size:13px}
+.mbfc-formats{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
+.mbfc-formats span{padding:3px 7px;background:var(--bg,#081321);border:1px solid var(--line,#30495f);border-radius:7px;color:var(--ink,#eaf5ff);font-size:12px}
+[data-file-center]{
+ --mbfc-panel:var(--panel,#13263a);--mbfc-field:var(--bg,#081321);--mbfc-ink:var(--ink,#eaf5ff);
+ --mbfc-muted:var(--muted,#b5c8d9);--mbfc-border:var(--line,#47677d);--mbfc-accent:var(--accent,#65e2d4);
+ color:var(--mbfc-ink)
+}
+[data-file-center] [hidden]{display:none!important}
+.mbfc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+[data-file-center][data-has-files] .mbfc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.mbfc-card{min-width:0;padding:14px;border:1px solid var(--mbfc-border);border-radius:14px;background:var(--mbfc-panel);overflow-wrap:anywhere}
+.mbfc-card h2{font-size:18px;margin:0 0 8px;line-height:1.5}
+.mbfc-drop{padding:14px;text-align:center;border:2px dashed var(--mbfc-border);border-radius:12px;background:var(--mbfc-field)}
+.mbfc-drop.over,.mbfc-drop:focus-within{border-color:var(--mbfc-accent)}
+.mbfc-drop label{display:block;margin-top:8px}
+.mbfc-drop input{max-width:100%;min-height:44px;scroll-margin-top:125px}
+.mbfc-drop input::file-selector-button,[data-file-center] button{min-height:38px;padding:6px 10px;border:1px solid var(--mbfc-border);border-radius:8px;background:var(--mbfc-field);color:var(--mbfc-ink);font:inherit;cursor:pointer}
+.mbfc-drop input::file-selector-button{margin-inline-end:8px}
+[data-file-center] button:focus-visible{outline:2px solid var(--mbfc-accent)}
+[data-file-center] button:disabled{opacity:.52;cursor:default}
+.mbfc-note{font-size:13px;color:var(--mbfc-muted);line-height:1.65}
+.mbfc-row,.mbfc-viewcontrols{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.mbfc-fileitem{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.mbfc-fileitem button{max-width:100%;text-align:start;overflow-wrap:anywhere}
+.mbfc-fileitem button.active{border-color:var(--mbfc-accent)}
+.mbfc-scroll{max-height:380px;overflow:auto}
+.mbfc-scroll table{width:100%;border-collapse:collapse;direction:ltr;text-align:left}
+.mbfc-scroll th,.mbfc-scroll td{min-width:65px;padding:6px;border-bottom:1px solid var(--mbfc-border);overflow-wrap:anywhere}
+[data-file-center] pre{padding:9px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:var(--mbfc-field);border-radius:8px}
+[data-file-center] svg{display:block;width:100%;max-height:420px;background:#091827;border-radius:9px}
+.mbfc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mbfc-stat{padding:8px;background:var(--mbfc-field);border-radius:8px}
+.mbfc-stat small,.mbfc-stat b{display:block}.mbfc-stat b{color:var(--mbfc-accent)}
+@media(max-width:760px){
+ #fileCenterHero{scroll-margin-top:140px}
+ [data-file-center][data-has-files] .mbfc-grid{grid-template-columns:minmax(0,1fr)}
+ .mbfc-drop{padding:10px}
+}
+@media print{
+ .mbfc-printing header,.mbfc-printing .mbdesk,.mbfc-printing main:has(#fileCenterHero)>:not(#fileCenterHero),.mbfc-printing main:has(>[data-file-center])>:not([data-file-center]),.mbfc-printing #fileCenterHero>.hero,.mbfc-printing .mbfc-grid>:first-child,.mbfc-printing .mbfc-row{display:none!important}
+ .mbfc-printing,.mbfc-printing [data-file-center],.mbfc-printing .mbfc-card{color:#111!important;background:#fff!important}
+ .mbfc-printing .mbfc-grid{display:block!important}.mbfc-printing .mbfc-scroll,.mbfc-printing pre{overflow:visible;max-height:none}
+ .mbfc-printing [data-file-center]{--mbfc-accent:#111;--mbfc-muted:#333;--mbfc-field:#fff}
+}

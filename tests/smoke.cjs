@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۸')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۹')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -133,3 +133,43 @@ assert.equal(academicEvents.find(x=>x.id==='revit-tehran').materials.length,11);
 assert.ok(showcase.includes('mbanan-github-wide.mp4')&&showcase.includes('https://t.me/MBanan/2125'));
 assert.ok(!read('sw.js').includes('mbanan-github-wide.mp4'));
 console.log('PASS: 24 regulation topics plus 2800 use Uupload; archive and motion sources.');
+for(const page of [home,read('files.html')]){
+  assert.equal((page.match(/<div data-file-center>/g)||[]).length,1);
+  assert.ok(page.includes('./file-center.js?v=1819')&&page.includes('./assets/file-center.css?v=1819'));
+}
+assert.match(home,/<section id="fileCenterHero"[^>]*>[\s\S]*مهندسی دقیق‌تر[\s\S]*<div data-file-center>/);
+assert.ok(!home.includes("$('heroStories')")&&!home.includes("$('frame').innerHTML"));
+assert.match(read('sw.js'),/'file-center\.js','assets\/file-center\.css'/);
+(async()=>{
+  const scoped={};let picks=0,readCount=0,clipboard;
+  const make=tag=>({tag,children:[],dataset:{},classList:{add(){},remove(){}},append(...els){this.children.push(...els)},set innerHTML(v){this.children=[];this.html=v},textContent:'',setAttribute(){},click(){if(tag==='files')picks++}});
+  const root=make('root');
+  root.querySelector=s=>{const k=s.match(/data-mbfc="(.*?)"/)[1];return scoped[k]??(scoped[k]=make(k));};
+  const get=k=>root.querySelector('[data-mbfc="'+k+'"]');
+  const pick={addEventListener(_,cb){this.open=cb}};
+  const env={document:{querySelector:s=>s==='[data-file-center]'?root:pick,createElement:make,body:make('body')},navigator:{clipboard:{writeText:async t=>{clipboard=JSON.parse(t)}}},URL,window:{print(){}},setTimeout};
+  vm.runInNewContext(read('file-center.js'),env);
+  assert.match(root.html,/type="file" multiple/);
+  pick.open({preventDefault(){}});assert.equal(picks,1);
+  const model={name:'sample.e2k',size:32,text:async()=>{readCount++;return '$ STORIES\n STORY "Level1"'}};
+  const safe={name:'sample.f2k',size:40,text:async()=>{readCount++;return 'TABLE: "GRID LINES"\nLabel=A'}};
+  const binary={name:'sample.EDB',size:30,text:async()=>{throw Error('binary must not be read')}};
+  const csv={name:'loads.csv',size:24,text:async()=>'Name,Force\nA,3\nB,7'};
+  get('files').files=[model,safe,binary,csv];get('files').onchange();
+  await new Promise(setImmediate);
+  assert.equal(get('preview').hidden,false);
+  assert.equal(get('list').children.length,4);
+  await get('copy').onclick();assert.equal(clipboard.analysis.type,'text-inventory');
+  await get('list').children[1].children[0].onclick();
+  await get('copy').onclick();assert.equal(clipboard.analysis.sections['GRID LINES'],1);
+  assert.equal(readCount,2);
+  await get('list').children[2].children[0].onclick();
+  await get('copy').onclick();assert.equal(clipboard.analysis.type,'metadata-only');assert.equal(clipboard.error,undefined);
+  await get('list').children[3].children[0].onclick();
+  await get('copy').onclick();assert.equal(clipboard.analysis.numericStats[1].mean,5);
+  get('clear').onclick();assert.equal(get('preview').hidden,true);assert.equal(get('list').children.length,0);
+  get('drop').ondrop({preventDefault(){},dataTransfer:{files:[safe]}});
+  await new Promise(setImmediate);
+  assert.equal(get('title').textContent,'sample.f2k');assert.equal(get('preview').hidden,false);
+  console.log('PASS: file center opens from home, previews E2K/F2K/CSV, detects EDB, handles multiple files and drop.');
+})().catch(e=>{console.error(e);process.exitCode=1});

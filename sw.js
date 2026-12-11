@@ -1,6 +1,6 @@
-const CACHE='banan-ai-v18-18';
+const CACHE='banan-ai-v18-19';
 const SHELL=['index.html','academy.html','academy-data.json','files.html','desktop.js',
-  'desktop.css','assets/home-motion.css','assets/home-motion.js','assets/brand/mbanan-telegram.webp','assets/brand/site-icon-192.png','assets/brand/site-icon-512.png','media/mbanan-solat-poster.webp','media/mbanan-stair-poster.webp','media/mbanan-software-poster.webp','media/mbanan-github-poster.webp','assets/vazir.css','assets/fonts/Vazir-Regular.woff','assets/fonts/Vazir-Bold.woff','office-reader.js','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
+  'desktop.css','assets/home-motion.css','assets/home-motion.js','assets/brand/mbanan-telegram.webp','assets/brand/site-icon-192.png','assets/brand/site-icon-512.png','media/mbanan-solat-poster.webp','media/mbanan-stair-poster.webp','media/mbanan-software-poster.webp','media/mbanan-github-poster.webp','assets/vazir.css','assets/fonts/Vazir-Regular.woff','assets/fonts/Vazir-Bold.woff','office-reader.js','file-center.js','assets/file-center.css','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
   'icon.svg','seismic.html','beam.html','field.html','library.html','engineering-data.json','resource-catalog.json','resource-catalog.js','offline.html'];
 const scope=new URL(self.registration.scope);
 const canonical=name=>new URL(name,scope).href;
