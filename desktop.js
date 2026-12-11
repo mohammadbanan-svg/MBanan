@@ -32,7 +32,7 @@
   ];
   function active(){
     if(kind==='home') return location.hash==='#motionStudio'?'motion':params.get('mode')==='calc'?'calc':'home';
-    if(kind==='field') return params.get('role')==='construction'?'construction':location.hash==='#records'?'project':'supervision';
+    if(kind==='field') return new URLSearchParams(location.search).get('role')==='construction'?'construction':location.hash==='#records'?'project':'supervision';
     return kind;
   }
   const nav=document.createElement('aside');
@@ -103,6 +103,16 @@
   }
   synchronize();
   addEventListener('hashchange',synchronize);
+  if(kind==='field')document.addEventListener('click',event=>{
+    const tab=event.target.closest?.('[data-role]');
+    const next=tab?.dataset.role;
+    if(next!=='supervision'&&next!=='construction')return;
+    const url=new URL(location.href);
+    url.searchParams.set('role',next);
+    if(url.hash==='#records')url.hash='';
+    history.replaceState(history.state,'',url);
+    synchronize();
+  });
 })();
 ;(() => {
   if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
