@@ -1,8 +1,13 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عضویت و ثبت‌نام رویدادها | Banan AI</title><link rel="stylesheet" href="./assets/vazir.css?v=182"><style>
-*{box-sizing:border-box}body{margin:0;background:#081725;color:#edf6fa;font:15px/1.9 Vazir,Tahoma,sans-serif}main{max-width:900px;margin:auto;padding:24px}a{color:#96efd7}h1{line-height:1.4;font-size:clamp(25px,5vw,40px);margin:12px 0}h2{font-size:20px;line-height:1.5;margin:7px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.card{border:1px solid #3d5f64;background:#152e35;border-radius:15px;padding:16px}.meta,small{color:#c0d6db}.cta{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;background:#98e9cf;color:#102924;font-weight:bold;text-decoration:none}.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}.card a+a{display:block;margin-top:7px}.notice{margin-top:14px;padding:12px;border-inline-start:3px solid #e4b778;background:#162b38;color:#e4eef1}
-.register-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.register-nav a{display:flex;flex-direction:column;text-decoration:none}.register-nav small{margin-top:3px}.register-nav a:focus-visible{outline:2px solid #96efd7;outline-offset:3px}.register-section{scroll-margin-top:18px;margin:18px 0}.register-section .notice{margin-bottom:0}@media(max-width:540px){.register-nav{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#081725;color:#edf6fa;font:15px/1.9 Vazir,Tahoma,sans-serif}main{width:100%;margin:auto;padding:clamp(14px,2.7vw,42px)}a{color:#96efd7}h1{line-height:1.4;font-size:clamp(25px,5vw,40px);margin:12px 0}h2{font-size:20px;line-height:1.5;margin:7px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.card{border:1px solid #3d5f64;background:#152e35;border-radius:15px;padding:16px}.meta,small{color:#c0d6db}.cta{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;background:#98e9cf;color:#102924;font-weight:bold;text-decoration:none}.cta:focus-visible{outline:2px solid #fff;outline-offset:3px}.card a+a{display:block;margin-top:7px}.notice{margin-top:14px;padding:12px;border-inline-start:3px solid #e4b778;background:#162b38;color:#e4eef1}
+.register-layout{display:grid;direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"membership events";align-items:stretch;gap:clamp(14px,2vw,28px);margin-block:18px}
+.register-section{min-width:0;scroll-margin-top:18px;padding:clamp(16px,2vw,28px)}
+#site-membership{grid-area:membership}#current-events{grid-area:events}
+.register-section .notice{margin-bottom:0}.register-section .grid{grid-template-columns:minmax(0,1fr);align-items:start}
+#events article h3{margin:7px 0;font-size:18px;line-height:1.55}
+@media(max-width:760px){.register-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"membership" "events"}}
 .register-membership{--route-ink:#fff0dc;--route-muted:#dec8af;--route-edge:#916640;--route-tag:#ffe1a6;--route-surface:#3c2b20;--route-tint:#523820}
 .register-events{--route-ink:#e8fff9;--route-muted:#b9dad5;--route-edge:#438174;--route-tag:#aff3de;--route-surface:#143c39;--route-tint:#1c4d47}
 .register-membership,.register-events{color:var(--route-ink);border-color:var(--route-edge);background:linear-gradient(145deg,var(--route-tint),var(--route-surface) 80%)}
@@ -14,10 +19,7 @@
 <body><main>
 <a href="./">← صفحهٔ اصلی</a>
 <h1>عضویت و ثبت‌نام</h1>
-<nav class="register-nav" aria-label="مسیرهای ثبت‌نام">
-<a class="card register-membership" href="#site-membership"><strong>عضویت در Banan AI</strong><small>ساخت حساب در خود سایت، با تأیید ایمیل</small></a>
-<a class="card register-events" href="#current-events"><strong>ثبت‌نام رویدادهای جاری</strong><small>رزرو یا خرید از سایت برگزارکننده</small></a>
-</nav>
+<div class="register-layout">
 <section id="site-membership" class="card register-section register-membership" aria-labelledby="membership-heading">
 <span class="register-badge">به‌زودی</span>
 <h2 id="membership-heading">۱. ثبت‌نام در سایت Banan AI</h2>
@@ -31,6 +33,7 @@
 <p id="status" class="meta" role="status">در حال دریافت برنامه‌های جاری…</p>
 <div class="grid" id="events"></div>
 </section>
+</div>
 <p><a href="./academy.html#academy-catalog">مشاهدهٔ آرشیو آکادمی</a> · <a href="https://t.me/MBanan" target="_blank" rel="noopener noreferrer">اطلاعیه‌های کانال</a></p>
 </main><script>
 'use strict';
@@ -44,7 +47,7 @@ fetch('./academy-data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).t
   let url;try{url=new URL(item.registrationPage)}catch{continue}
   if(url.protocol!=='https:'||!hosts.has(url.hostname)||url.username||url.password)continue;
   const card=node('article','','card');
-  card.append(node('div',item.type==='webinar'?'وبینار':'سمینار','meta'),node('h2',item.title),node('p',item.date,'meta'),node('p',item.host));
+  card.append(node('div',item.type==='webinar'?'وبینار':'سمینار','meta'),node('h3',item.title),node('p',item.date,'meta'),node('p',item.host));
   card.append(anchor('ثبت‌نام در سایت برگزارکننده ↗',url.href,'cta'));
   const source=item.links?.find(x=>/^https:\/\/t\.me\/MBanan\/\d+$/.test(x.url));
   if(source)card.append(anchor('اطلاعیهٔ اصلی رویداد ↗',source.url));

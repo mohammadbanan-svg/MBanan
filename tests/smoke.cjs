@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۲۳')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۲۴')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -233,3 +233,8 @@ console.log('PASS: full 28-video Aparat inventory, numerical chapters 1–24, se
 assert.match(reg,/id="site-membership" class="card register-section register-membership"/);
 assert.match(reg,/id="current-events" class="card register-section register-events"/);
 assert.match(reg,/register-badge">به‌زودی/);
+
+assert.match(reg,/main\{width:100%/);
+assert.match(reg,/grid-template-areas:"membership events"/);
+assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membership" "events"/);
+assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
