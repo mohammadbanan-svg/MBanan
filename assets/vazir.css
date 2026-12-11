@@ -1,0 +1,19 @@
+/* Original Vazir, matching the webinar's unmodified Regular and Bold glyphs.
+   License: fonts/OFL-Vazir.txt. No external font requests. */
+@font-face {
+  font-family: Vazir;
+  src: url("./fonts/Vazir-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Vazir;
+  src: url("./fonts/Vazir-Bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+html, body, input, button, select, textarea {
+  font-family: Vazir, Tahoma, Arial, sans-serif;
+}

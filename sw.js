@@ -1,6 +1,6 @@
-const CACHE='banan-ai-v18-1';
+const CACHE='banan-ai-v18-2';
 const SHELL=['index.html','academy.html','academy-data.json','files.html','desktop.js',
-  'desktop.css','office-reader.js','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
+  'desktop.css','assets/vazir.css','assets/fonts/Vazir-Regular.woff','assets/fonts/Vazir-Bold.woff','office-reader.js','field-records.js','quantity.html','motion-catalog.json','manifest.webmanifest',
   'icon.svg','seismic.html','beam.html','field.html','library.html','engineering-data.json','offline.html'];
 const scope=new URL(self.registration.scope);
 const canonical=name=>new URL(name,scope).href;
