@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۲۰')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۲۱')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -198,3 +198,20 @@ assert.ok(!academicEvents.some(x=>x.live?.registrationApi));
 const about=home.slice(home.indexOf('<section id="about">'),home.indexOf('class="mb-social"'));
 assert.ok(about.includes('id="resume"')&&about.includes('رزومهٔ حرفه‌ای محمد بنان'));
 assert.doesNotMatch(about,/سربازی|تأهل|تاریخ تولد|۰۹۱۷/);
+const topics=JSON.parse(read('academy-data.json')).categories;
+assert.ok(home.includes('class="mb-social-link mb-social-aparat" href="https://www.aparat.com/MBanan"'));
+(async()=>{
+  for(const category of ['concrete','wallpost']){
+    assert.ok(acad.includes('topic='+category+'#academy-catalog'));
+    const cache={search:{value:''}};
+    const context={document:{getElementById:k=>cache[k]??(cache[k]=element()),createElement:element,createElementNS:element},URL,URLSearchParams,location:new URL('https://example.com/academy.html?topic='+category+'#academy-catalog'),history:{replaceState(){}},fetch:async()=>({ok:true,json:async()=>({events:academicEvents,categories:topics})})};
+    vm.runInNewContext(acad.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+    await new Promise(setImmediate);
+    assert.equal(cache.cards.children.filter(x=>x.className==='card').length,academicEvents.filter(x=>x.categories.includes(category)).length);
+    assert.ok(cache.cards.children.length>=5);
+  }
+  console.log('PASS: concrete and wallpost academy direct topic links, verified personal Aparat account.');
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+assert.equal(academicEvents.find(x=>x.id==='concrete-site-seminar-1402').materials.length,4);
+assert.equal(academicEvents.find(x=>x.id==='revit-navid-pars-aparat-1401').materials.length,17);

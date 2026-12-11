@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-11",
   "owner": "دکتر محمد بنان",
   "channel": "https://t.me/MBanan",
@@ -63,6 +63,7 @@
       ],
       "note": "بر اساس آخرین سوابق آموزشی؛ پایان دوره هنوز تأیید نشده است. فیلم‌های دارای لایسنس در این آرشیو عمومی قرار نمی‌گیرند.",
       "categories": [
+        "concrete",
         "structural",
         "seismic"
       ]
@@ -270,6 +271,7 @@
       ],
       "note": "سه بخش فیلم طبق پست عمومی؛ فایل‌های ارائه در کتابخانه نیز فهرست شده‌اند.",
       "categories": [
+        "concrete",
         "structural"
       ]
     },
@@ -298,6 +300,7 @@
       ],
       "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
       "categories": [
+        "wallpost",
         "structural"
       ]
     },
@@ -326,6 +329,7 @@
       ],
       "note": "معرفی آرشیوی؛ فایل جلسه برای دانلود عمومی درج نشده است.",
       "categories": [
+        "concrete",
         "structural"
       ]
     },
@@ -585,30 +589,41 @@
       "type": "seminar",
       "status": "past",
       "title": "نکات فنی و اجرایی سازه‌های بتن‌آرمه",
-      "host": "آرشیو سمینار",
+      "host": "معاونت آموزش و پژوهش سازمان نظام مهندسی ساختمان استان فارس",
       "role": "سخنران: دکتر محمد بنان",
       "date": "مرداد ۱۴۰۲",
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "field",
         "structural"
       ],
       "links": [
         {
-          "label": "پست اصلی کانال MBanan",
+          "label": "فایل ارائه در پست اصلی",
           "url": "https://t.me/MBanan/65"
-        },
-        {
-          "label": "فیلم بخش اول در آپارات",
-          "url": "https://www.aparat.com/v/XgOT7"
-        },
-        {
-          "label": "فیلم بخش دوم در آپارات",
-          "url": "https://www.aparat.com/v/Wg4J1"
         }
       ],
-      "note": ""
+      "note": "چهار ویدئوی تأییدشده از کانال آپارات محمد بنان، در دو مجموعهٔ دو قسمتی. تاریخ‌ها مربوط به انتشار در آپارات‌اند.",
+      "materials": [
+        {
+          "label": "انتشار ۶ مرداد ۱۴۰۲ · قسمت اول",
+          "url": "https://www.aparat.com/v/c64u789"
+        },
+        {
+          "label": "انتشار ۶ مرداد ۱۴۰۲ · قسمت دوم",
+          "url": "https://www.aparat.com/v/pm4iM"
+        },
+        {
+          "label": "انتشار ۱۰ مرداد ۱۴۰۲ · قسمت اول",
+          "url": "https://www.aparat.com/v/f30d5lk"
+        },
+        {
+          "label": "انتشار ۱۰ مرداد ۱۴۰۲ · قسمت دوم",
+          "url": "https://www.aparat.com/v/Wg4J1"
+        }
+      ]
     },
     {
       "id": "2800-draft-civiltalks",
@@ -669,6 +684,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "structural"
       ],
       "links": [
@@ -695,6 +711,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "structural"
       ],
       "links": [
@@ -720,6 +737,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "wallpost",
         "field",
         "seismic"
       ],
@@ -742,6 +760,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "wallpost",
         "field",
         "seismic"
       ],
@@ -749,6 +768,10 @@
         {
           "label": "پست اصلی کانال MBanan",
           "url": "https://t.me/MBanan/1360"
+        },
+        {
+          "label": "محورهای فنی ارائه",
+          "url": "https://t.me/MBanan/1335"
         }
       ],
       "note": "لینک فیلم در پست اصلی است."
@@ -764,6 +787,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "wallpost",
         "field",
         "seismic"
       ],
@@ -834,12 +858,17 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "wallpost",
         "seismic",
         "field"
       ],
       "links": [
         {
-          "label": "پست اصلی کانال MBanan",
+          "label": "معرفی و فایل سمینار در کانال",
+          "url": "https://t.me/MBanan/323"
+        },
+        {
+          "label": "پست پیوند فیلم سمینار کشوری",
           "url": "https://t.me/MBanan/327"
         }
       ],
@@ -920,6 +949,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "bim",
         "field"
       ],
@@ -942,6 +972,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "structural"
       ],
       "links": [
@@ -963,6 +994,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "field",
         "structural"
       ],
@@ -1028,6 +1060,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "field"
       ],
       "links": [
@@ -1092,6 +1125,7 @@
       "desc": "",
       "tags": [],
       "categories": [
+        "concrete",
         "field",
         "professional"
       ],
@@ -1116,6 +1150,7 @@
         "آپادانا"
       ],
       "categories": [
+        "concrete",
         "structural"
       ],
       "links": [
@@ -1260,9 +1295,138 @@
         }
       ],
       "note": "لینک‌ها عیناً از فهرست عمومی مدرس هستند."
+    },
+    {
+      "id": "hot-weather-concrete-fars-1405",
+      "type": "webinar",
+      "status": "archive",
+      "title": "چالش‌های اجرایی بتن‌آرمه؛ بتن‌ریزی در هوای گرم",
+      "host": "سازمان نظام مهندسی ساختمان استان فارس",
+      "role": "سخنران: دکتر امیرحسین محرر",
+      "date": "۲۲ تیر ۱۴۰۵؛ اطلاعیهٔ برگزاری",
+      "desc": "بخش دوم مجموعهٔ چالش‌های اجرایی و نکات نظارتی سازه‌های بتن‌آرمه؛ مستقل از جلسهٔ آرماتوربندی.",
+      "tags": [
+        "بتن‌ریزی",
+        "هوای گرم"
+      ],
+      "categories": [
+        "concrete",
+        "field"
+      ],
+      "links": [
+        {
+          "label": "اطلاعیهٔ اصلی در کانال MBanan",
+          "url": "https://t.me/MBanan/1670"
+        }
+      ],
+      "note": "پیوند قدیمی اتاق مجازی عمومی نشده است."
+    },
+    {
+      "id": "revit-navid-pars-aparat-1401",
+      "type": "course",
+      "status": "past",
+      "title": "دورهٔ رایگان Revit Structure مؤسسهٔ نوید پارس",
+      "host": "مؤسسهٔ آموزش عالی آزاد نوید پارس",
+      "role": "مدرس: محمد بنان",
+      "date": "آغاز انتشار در آپارات: ۱۰ شهریور ۱۴۰۱",
+      "desc": "۱۶ جلسهٔ آموزش Revit Structure؛ جلسهٔ دوازدهم در دو قسمت منتشر شده است.",
+      "tags": [
+        "Revit",
+        "BIM",
+        "آپارات"
+      ],
+      "categories": [
+        "bim",
+        "professional"
+      ],
+      "links": [
+        {
+          "label": "کانال آپارات محمد بنان",
+          "url": "https://www.aparat.com/MBanan"
+        }
+      ],
+      "materials": [
+        {
+          "label": "جلسهٔ ۱",
+          "url": "https://www.aparat.com/v/1NeD9"
+        },
+        {
+          "label": "جلسهٔ ۲",
+          "url": "https://www.aparat.com/v/E2oS1"
+        },
+        {
+          "label": "جلسهٔ ۳",
+          "url": "https://www.aparat.com/v/68TWZ"
+        },
+        {
+          "label": "جلسهٔ ۴",
+          "url": "https://www.aparat.com/v/iTRt9"
+        },
+        {
+          "label": "جلسهٔ ۵",
+          "url": "https://www.aparat.com/v/t30y1om"
+        },
+        {
+          "label": "جلسهٔ ۶",
+          "url": "https://www.aparat.com/v/u18xrcp"
+        },
+        {
+          "label": "جلسهٔ ۷",
+          "url": "https://www.aparat.com/v/z172366"
+        },
+        {
+          "label": "جلسهٔ ۸",
+          "url": "https://www.aparat.com/v/s36ozf1"
+        },
+        {
+          "label": "جلسهٔ ۹",
+          "url": "https://www.aparat.com/v/q6863si"
+        },
+        {
+          "label": "جلسهٔ ۱۰",
+          "url": "https://www.aparat.com/v/q767l45"
+        },
+        {
+          "label": "جلسهٔ ۱۱",
+          "url": "https://www.aparat.com/v/p92iwek"
+        },
+        {
+          "label": "جلسهٔ ۱۲ · قسمت اول",
+          "url": "https://www.aparat.com/v/g72d39g"
+        },
+        {
+          "label": "جلسهٔ ۱۲ · قسمت دوم",
+          "url": "https://www.aparat.com/v/l74u9zo"
+        },
+        {
+          "label": "جلسهٔ ۱۳",
+          "url": "https://www.aparat.com/v/eF8P1"
+        },
+        {
+          "label": "جلسهٔ ۱۴",
+          "url": "https://www.aparat.com/v/mOjdw"
+        },
+        {
+          "label": "جلسهٔ ۱۵",
+          "url": "https://www.aparat.com/v/7EGxi"
+        },
+        {
+          "label": "جلسهٔ ۱۶",
+          "url": "https://www.aparat.com/v/v711h2h"
+        }
+      ],
+      "note": "این دوره جدا از دورهٔ رایگان ۱۱ جلسه‌ای دانشگاه تهران است."
     }
   ],
   "categories": [
+    {
+      "id": "concrete",
+      "title": "سازه‌های بتن‌آرمه"
+    },
+    {
+      "id": "wallpost",
+      "title": "وال‌پست و مهار دیوار"
+    },
     {
       "id": "seismic",
       "title": "زلزله و مقررات ملی"

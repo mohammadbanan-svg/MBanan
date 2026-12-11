@@ -142,3 +142,4 @@ header .mb-register-cta:focus-visible,.mb-register-inline:focus-visible{outline:
 .mb-resume-grid section{margin:0;padding:12px;border:1px solid var(--line);background:var(--bg);border-radius:11px}
 .mb-resume-grid h4{margin:0 0 6px}.mb-resume-grid ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:13px}
 @media(max-width:760px){.mb-resume-grid{grid-template-columns:minmax(0,1fr)}}
+.mb-social-aparat svg{color:#f97096}body.light .mb-social-aparat svg{color:#bd1650}
