@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "videos": [],
+  "animations": [
+    {
+      "id": "frame",
+      "title": "از معماری تا سازه",
+      "subtitle": "ARCHITECTURE → STRUCTURE",
+      "kind": "structure"
+    },
+    {
+      "id": "quake",
+      "title": "رفتار ساختمان در زلزله",
+      "subtitle": "SEISMIC RESPONSE · CONCEPT",
+      "kind": "seismic"
+    },
+    {
+      "id": "rebar",
+      "title": "آرماتوربندی و بتن‌ریزی",
+      "subtitle": "CONSTRUCTION SEQUENCE",
+      "kind": "construction"
+    }
+  ]
+}
