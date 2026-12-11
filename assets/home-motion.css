@@ -75,8 +75,30 @@ header .mb-header-tools .theme,body[data-studio=home] header .mb-header-tools .t
 .mb-academy-arrow{color:var(--accent)}
 .mb-academy-more{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:700}
 .mb-academy-list a:hover,.mb-academy-list a:focus-visible{border-color:var(--accent)}
- .mb-resources-panel{border-inline-start-color:var(--accent,#65e2d4)}
- .mb-resources-panel .mb-academy-icon{background:#65e2d420}
+/* Full-card tints: violet academy and teal resources; the motion stage stays navy. */
+.mb-showcase .mb-academy-panel{
+ --show-card:#251b3c;--show-wash:#342449;--show-item:#201730;
+ --show-line:#594472;--show-ink:#f7f1ff;--show-muted:#d2c3e3;--show-accent:#ddbbff;--show-icon:#3b2954;
+ background:linear-gradient(145deg,var(--show-wash),var(--show-card) 70%);
+ color:var(--show-ink);border-color:var(--show-line);border-inline-start-color:var(--show-accent)
+}
+.mb-showcase .mb-resources-panel{
+ --show-card:#102f30;--show-wash:#173e3b;--show-item:#0b2627;
+ --show-line:#3e6260;--show-ink:#eafff8;--show-muted:#bedbd4;--show-accent:#86ead3;--show-icon:#204542
+}
+body.light .mb-showcase .mb-academy-panel{
+ --show-card:#efe8fb;--show-wash:#f8f2ff;--show-item:#faf6ff;
+ --show-line:#caafd9;--show-ink:#2a1941;--show-muted:#5c466f;--show-accent:#623587;--show-icon:#e7d9f5
+}
+body.light .mb-showcase .mb-resources-panel{
+ --show-card:#e2f3ed;--show-wash:#effcf8;--show-item:#f4fffb;
+ --show-line:#9acac1;--show-ink:#143832;--show-muted:#3b5e56;--show-accent:#006353;--show-icon:#d1eee4
+}
+.mb-showcase .mb-academy-panel>p,.mb-showcase .mb-academy-list small{color:var(--show-muted)}
+.mb-showcase .mb-academy-list a{background:var(--show-item);border-color:var(--show-line);color:var(--show-ink)}
+.mb-showcase .mb-academy-panel .eyebrow,.mb-showcase .mb-academy-arrow,.mb-showcase .mb-academy-more{color:var(--show-accent)}
+.mb-showcase .mb-academy-icon{background:var(--show-icon)}
+.mb-showcase .mb-academy-list a:hover,.mb-showcase .mb-academy-list a:focus-visible{border-color:var(--show-accent)}
 @media(max-width:799px){body #roleHub .rolegrid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:800px){
  .rolegrid,.mb-showcase{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

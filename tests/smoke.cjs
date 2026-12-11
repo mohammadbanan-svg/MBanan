@@ -88,7 +88,7 @@ function element(){return {children:[],set innerHTML(_){this.children=[]},setAtt
   }
   console.log('PASS: academy showcase, event links and reset, header branding.');
 })().catch(e=>{console.error(e);process.exitCode=1});
-assert.ok(home.includes('نسخه ۱٫۸٫۱۵')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
+assert.ok(home.includes('نسخه ۱٫۸٫۱۶')&&home.includes('<span>👨‍💻</span><span>🧮</span><span>📊</span>'));
 (async()=>{
  const listeners={},calls=[],saved=[],scope='https://example.com/MBanan/'; let offline=false;
  const cache={put:async(key)=>saved.push(key),match:async(key)=>'cached:'+key};
@@ -112,3 +112,13 @@ assert.match(homeCss,/\.rolegrid,\.mb-showcase\{grid-template-columns:repeat\(3,
 assert.match(home,/<\/div><\/section>\s*<div class="mb-showcase">/);
 assert.ok(showcase.includes('library.html#verified-resources')&&showcase.includes('./files.html'));
 assert.ok(read('library.html').includes('id="verified-resources"'));
+const swatches=[...homeCss.matchAll(/(--show-card:#[a-f0-9]{6};--show-wash:[^}]+)/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--show-([\w-]+):#([a-f0-9]{6})/g)].map(x=>[x[1],x[2]])));
+assert.equal(swatches.length,4);
+assert.equal(new Set(swatches.map(s=>s.card)).size,4);
+assert.match(home,/\.motionstudio\{[^}]*background:#081725/);
+function luma(hex){return [0,2,4].reduce((sum,i)=>{const x=parseInt(hex.slice(i,i+2),16)/255;return sum+[.2126,.7152,.0722][i/2]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},0)}
+for(const colors of swatches)for(const fill of ['card','wash','item'])for(const label of ['ink','muted','accent']){
+  const [a,b]=[luma(colors[fill]),luma(colors[label])].sort((x,y)=>x-y);
+  assert.ok((b+.05)/(a+.05)>=4.5,fill+' / '+label+' contrast');
+}
+console.log('PASS: distinct showcase backgrounds and text contrast in both themes.');
