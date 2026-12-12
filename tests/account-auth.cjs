@@ -7,9 +7,9 @@ const source=html.match(/<script type="module">([\s\S]+)<\/script>/)[1]
 function el(){return {hidden:true,value:'',dataset:{},handlers:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},remove(){this.removed=true},button:{disabled:false,textContent:'send'},addEventListener(n,fn){this.handlers[n]=fn},querySelector(){return this.button},focus(){},options:[],replaceChildren(...children){this.options=children},append(...children){this.options.push(...children)}}}
 async function launch(query='',{valid=true,confirmed=true,sendError=null,profile=null,session=false,wrongEmail=false,loginError=null,updateError=null,storedTemp=new Map()}={}){
   const location=new URL('https://mohammadbanan-svg.github.io/MBanan/account.html'+query);
-  const count=[...html.matchAll(/aria-label="رقم [0-9]+"/g)].length;
-  assert.equal(count,8);
-  const e={},digits=Array.from({length:count},el),calls=[];
+  assert.match(html,/<input id="otpCode"[^>]+autocomplete="one-time-code"/);
+  assert.match(html,/<input id="newPassword"[^>]+minlength="8"/);
+  const e={},calls=[];
   let active=session, onAuth, persisted=new Map();
   const mockUser=()=>({id:'fake',email:wrongEmail?'other@example.test':'pilot@example.test',email_confirmed_at:confirmed?'now':null});
   const nav=['overview','tools','profile'].map(key=>Object.assign(el(),{dataset:{deskSection:key}}));
@@ -27,16 +27,16 @@ async function launch(query='',{valid=true,confirmed=true,sendError=null,profile
   },from(name){calls.push(['read',name]);return {select(){return this},eq(){return this},async maybeSingle(){return {data:name==='member_profiles'?profile:null}},async upsert(value){calls.push(['save',value]);profile={...value};return {}}}}};
   await vm.runInNewContext('(async()=>{'+source+'})()',{
     URL,URLSearchParams,TextEncoder,location,history:{replaceState(_,__,path){calls.push(['clean',path])}},
-    document:{getElementById:get,querySelectorAll:s=>s==='.otp-digits input'?digits:nav,createElement:el},
+    document:{getElementById:get,querySelectorAll:()=>nav,createElement:el},
     sessionStorage:{getItem:k=>storedTemp.get(k),setItem(k,v){storedTemp.set(k,v)},removeItem(k){storedTemp.delete(k)}},
     localStorage:{setItem(k,v){persisted.set(k,v)},getItem:k=>persisted.get(k)},
     mockCreateClient:(_,__,opts)=>{assert.equal(opts.auth.detectSessionInUrl,false);return client},
     fetch:async(path)=>({ok:true,json:async()=>path.includes('iran-profile-cities')?geo:({enabled:true,url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'})}),
     setInterval:()=>1,clearInterval(){},setTimeout
   });
-  return {calls,get,digits,nav,persisted,storedTemp,signout(){active=false;onAuth('SIGNED_OUT')}};
+  return {calls,get,nav,persisted,storedTemp,signout(){active=false;onAuth('SIGNED_OUT')}};
 }
-const testPassword='pilot-only fixture 1848';
+const testPassword='Az7!pQ2m';
 (async()=>{
  const ok=await launch('?v=1837&code=fixture');
  assert.deepEqual(ok.calls.slice(0,2),[['clean','/MBanan/account.html?v=1837'],['exchange','fixture']]);
@@ -66,18 +66,18 @@ const testPassword='pilot-only fixture 1848';
  await a.get('loginForm').handlers.submit(submit);
  assert.equal(a.calls.filter(x=>x[0]==='send').length,1);
  assert.deepEqual(a.calls[0],['send','pilot@example.test','https://mohammadbanan-svg.github.io/MBanan/account.html',true]);
- a.digits[0].value='۱۲۳۴۵۶';a.digits[0].handlers.input();
+ a.get('otpCode').value='۱۲۳۴۵۶۷';a.get('otpCode').handlers.input();
  await a.get('otpForm').handlers.submit(submit);
  assert.ok(!a.calls.some(x=>x[0]==='verify'));
- a.digits[0].handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
+ a.get('otpCode').handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
  await a.get('otpForm').handlers.submit(submit);
  assert.deepEqual(a.calls.find(x=>x[0]==='verify'),['verify','pilot@example.test','01234567','email']);
  assert.equal(a.get('member').hidden,true);
  assert.equal(a.get('passwordSetup').hidden,false);
  assert.equal(a.get('email').readOnly,false);
  assert.ok(!a.calls.some(x=>x[0]==='read'));
- a.get('newPassword').value='short';
- a.get('confirmPassword').value='short';
+ a.get('newPassword').value='Az7!pQ2';
+ a.get('confirmPassword').value='Az7!pQ2';
  await a.get('passwordSetupForm').handlers.submit(submit);
  assert.ok(!a.calls.some(x=>x[0]==='password-set'));
  a.get('newPassword').value=testPassword;
@@ -115,8 +115,9 @@ const testPassword='pilot-only fixture 1848';
  recovery.get('email').value='pilot@example.test';
  await recovery.get('loginForm').handlers.submit(submit);
  assert.equal(recovery.calls.find(x=>x[0]==='send')[3],false);
- recovery.digits[0].handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
+ recovery.get('otpCode').handlers.paste({preventDefault(){},clipboardData:{getData:()=> '٠١٢ ٣٤٥'}});
  await recovery.get('otpForm').handlers.submit(submit);
+ assert.deepEqual(recovery.calls.find(x=>x[0]==='verify'),['verify','pilot@example.test','012345','email']);
  assert.equal(recovery.get('passwordSetup').hidden,false);
  assert.match(recovery.get('passwordSetupHeading').textContent,/تنظیم رمز جدید/);
  assert.equal(recovery.get('member').hidden,true);
@@ -137,7 +138,7 @@ const testPassword='pilot-only fixture 1848';
  mismatch.get('openRecovery').onclick();
  mismatch.get('email').value='pilot@example.test';
  await mismatch.get('loginForm').handlers.submit(submit);
- mismatch.digits[0].handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
+ mismatch.get('otpCode').handlers.paste({preventDefault(){},clipboardData:{getData:()=> '۰۱۲۳۴۵۶۷'}});
  await mismatch.get('otpForm').handlers.submit(submit);
  assert.equal(mismatch.get('passwordSetup').hidden,true);
  assert.equal(mismatch.get('member').hidden,true);
@@ -215,5 +216,5 @@ const testPassword='pilot-only fixture 1848';
  assert.equal(p.get('memberName').textContent,'حساب من');
  console.log('PASS personal desk: verified name, inline tool, back/resume, isolated tool namespace, sign-out teardown.');
  console.log('PASS province/city: all provinces, existing Shiraz restored, province switch clears city, saved selection round-trip.');
- console.log('PASS: PKCE callback cleanup, verified-email and password-setup gates, signup vs recovery, reload, password login, mismatch/weak-password errors, resend lock and Persian eight-digit OTP with mocked auth.');
+ console.log('PASS: PKCE callback cleanup, verified-email and password-setup gates, signup vs recovery, reload, password login, mismatch/weak-password errors, resend lock and Persian eight-digit and Arabic six-digit OTP with mocked auth.');
 })().catch(e=>{console.error(e);process.exitCode=1});
