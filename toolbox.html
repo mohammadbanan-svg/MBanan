@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="جعبه‌ابزار مهندسی بنان: محاسبات، بررسی فایل ETABS و SAFE، نظارت و اجرا، و راهنمای ابزارهای آموزشی.">
+<title>جعبه‌ابزار مهندسی | Banan AI</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./assets/vazir.css?v=182">
+<link rel="stylesheet" href="./assets/guide.css?v=1">
+<link rel="stylesheet" href="./assets/toolbox.css?v=1">
+<script src="./assets/toolbox.js?v=1" defer></script>
+<script src="./site-version.js?v=1830" defer></script>
+</head>
+<body>
+<header class="guide-top"><div class="guide-wrap"><a href="./">خانهٔ بنان</a><a href="./guide.html">راهنما و تمرین‌ها</a><a href="./search.html">جست‌وجو در سایت</a><span class="guide-version">نسخه <span data-site-version="fa">—</span></span></div></header>
+<main class="guide-wrap">
+<section class="guide-hero" aria-labelledby="toolbox-heading">
+<p class="guide-kicker">ابزارهای مهندسی بنان</p>
+<h1 id="toolbox-heading">جعبه‌ابزار مهندسی</h1>
+<p>ابزار مناسب را بر اساس کاری که می‌خواهید انجام دهید پیدا کنید. هر کارت می‌گوید چه ورودی‌ای می‌گیرد و چه چیزی را تحویل می‌دهد.</p>
+<nav class="guide-jumps" aria-label="بخش‌های جعبه‌ابزار"><a href="#live-tools">ابزارهای در دسترس</a><a href="#next-tools">اولویت‌های توسعه</a></nav>
+</section>
+<p class="guide-note"><strong>مبنای استفاده:</strong> خروجی‌های آموزشی را با مدارک مصوب پروژه و مرجع به‌روز تطبیق دهید. در آزمایشگاه اتصالات، مدل سه‌بعدی و PDF یا DXF به معنی طراحی تأییدشده یا نقشهٔ ساخت نیست.</p>
+<section id="live-tools" aria-labelledby="live-tools-title">
+<h2 id="live-tools-title">ابزارهای در دسترس</h2>
+<div class="mb-tool-filters" data-tool-filters hidden>
+<label for="toolbox-query">جست‌وجوی ابزار<input id="toolbox-query" type="search" maxlength="100" placeholder="مثلاً تیر، ETABS یا متره" autocomplete="off"></label>
+<label for="toolbox-area">حوزه<select id="toolbox-area">
+<option value="all">همهٔ حوزه‌ها</option><option value="calc">محاسبات و طراحی</option><option value="file">فایل و نرم‌افزار</option><option value="field">نظارت و اجرا</option><option value="reference">مقررات و منابع</option>
+</select></label>
+<button type="button" id="toolbox-reset">پاک کردن فیلترها</button>
+</div>
+<p class="mb-tool-count" id="toolbox-count" role="status" aria-live="polite"></p>
+<div class="mb-tool-grid" id="toolbox-cards">
+<article class="guide-card mb-tool-card mb-tool-calc" data-category="calc file" data-keywords="واحد واحدها تبدیل مبدل SI kip kN ETABS SAFE نیرو طول گشتاور تنش کیلو نیوتن مگاپاسکال">
+<p class="guide-kicker">محاسبات و نرم‌افزار</p><h3>مبدل واحدهای مهندسی</h3>
+<p>مقدار را با واحد مبدأ وارد کنید و معادل آن را در واحد مقصد ببینید. پیش از مقایسهٔ خروجی نرم‌افزار و دفترچه، واحد هر دو را بررسی کنید.</p>
+<p class="guide-limit">تبدیل واحد صحت داده یا انتخاب واحد پروژه را تأیید نمی‌کند.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./units.html">باز کردن مبدل واحدها</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-calc" data-category="calc" data-keywords="تیر خمش بریده بار متمرکز گسترده لنگر خیز واکنش واکنش‌ها">
+<p class="guide-kicker">محاسبات و طراحی</p><h3>تحلیل تیر</h3>
+<p>با مشخصات تیر، تکیه‌گاه و بار، واکنش‌ها و نمودار برش، لنگر و تغییرمکان را ببینید. مقادیر نمودار در CSV هم قابل دریافت‌اند.</p>
+<p class="guide-limit">برای کنترل دستی و آموزشی؛ ظرفیت، خیز مجاز و شروط طراحی را تأیید نمی‌کند.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./beam.html">باز کردن تحلیل تیر</a><a href="./guide.html#beam">تمرین تیر ساده</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-calc" data-category="calc" data-keywords="زلزله تحلیل ۲۸۰۰ طیف ETABS دریفت زلزله برش پایه csv txt">
+<p class="guide-kicker">محاسبات و طراحی</p><h3>آزمایشگاه زلزله و طیف</h3>
+<p>با داده‌های ساختگاه، سیستم و طبقات، روند محاسبه و طیف را مرور کنید. خروجی TXT طیف برای بررسی قالب ورود داده به ETABS در دسترس است.</p>
+<p class="guide-limit">انتخاب پارامترها، ضریب مقیاس و کنترل آیین‌نامه‌ای پروژه بر عهدهٔ طراح است.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./seismic.html">باز کردن ابزار زلزله</a><a href="./guide.html#seismic">تمرین خواندن فایل طیف</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-calc" data-category="calc" data-keywords="اتصالات فولادی فلزی RBS BFP WUF فلنج پیچ لچکی AISC مبحث دهم پیش تایید شده PDF DXF">
+<p class="guide-kicker">محاسبات و طراحی</p><h3>آزمایشگاه اتصالات فولادی</h3>
+<p>خانوادهٔ اتصال را انتخاب کنید و هندسه، نماها و خروجی‌های آموزشی PDF و DXF را بررسی کنید.</p>
+<p class="guide-limit">ارجاع به خانوادهٔ اتصال در مبحث دهم یا AISC، اتصال پروژهٔ شما را پیش‌تأیید یا قابل ساخت نمی‌کند.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./steel-connections.html">باز کردن آزمایشگاه اتصالات</a><a href="./guide.html#connections">تمرین مدل RBS</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-calc" data-category="calc field" data-keywords="متره برآورد بتن قالب آرماتور دیوار بار سقف وزن مصالح">
+<p class="guide-kicker">محاسبات و اجرا</p><h3>متره و بارگذاری</h3>
+<p>با ابعاد و تعداد، برآورد اولیهٔ حجم بتن، قالب، وزن آرماتور یا بارهای ساده را مرور کنید.</p>
+<p class="guide-limit">پرت، بندهای پرداخت و شرایط خاص پروژه را جداگانه بررسی کنید.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./quantity.html">باز کردن متره</a><a href="./guide.html#quantity">تمرین مترهٔ چهار ستون</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-files" data-category="file" data-keywords="ETABS SAFE REVIT AUTOCAD DWG EDB FDB RVT E2K F2K IFC DXF CSV EXCEL تحلیل مدل مقایسه ایتبس سیف">
+<p class="guide-kicker">فایل و نرم‌افزار</p><h3>مرکز فایل مهندسی</h3>
+<p>فایل متنی یا خروجی مهندسی مانند E2K، F2K یا CSV را در مرورگر مرور کنید. برای فرمت‌های بومی EDB، FDB، RVT و DWG ابزار فقط شناسایی فایل انجام می‌دهد.</p>
+<p class="guide-limit">این ابزار مدل سازه را اجرا یا صحت نتایج ETABS و SAFE را تأیید نمی‌کند.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./files.html">باز کردن مرکز فایل</a><a href="./guide.html#files">تمرین فایل CSV</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-field" data-category="field" data-keywords="نظارت اجرا بازدید کارگاه گزارش مغایرت چک لیست چکلیست ثبت محلی">
+<p class="guide-kicker">نظارت و اجرا</p><h3>ثبت مشاهده و چک‌لیست کارگاهی</h3>
+<p>موضوع بازدید را انتخاب کنید و وضعیت مشاهده، یادداشت و گزارش تمرینی را ثبت کنید. پروندهٔ ذخیره‌شده در همان مرورگر و دستگاه می‌ماند.</p>
+<p class="guide-limit">گزارش ابزار جایگزین فرم رسمی پروژه یا مجوز ادامهٔ عملیات نیست.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./field.html?role=supervision">مسیر نظارت</a><a href="./field.html?role=construction">مسیر اجرا</a><a href="./guide.html#field">تمرین گزارش</a></div>
+</article>
+<article class="guide-card mb-tool-card mb-tool-reference" data-category="reference" data-keywords="کتابخانه مقررات ملی استاندارد ۲۸۰۰ مبحث نهم دهم نشریه ۵۵ دیتایل آیین نامه">
+<p class="guide-kicker">مقررات و منابع</p><h3>کتابخانه و دیتایل‌ها</h3>
+<p>مباحث مقررات ملی، ویرایش‌های ۲۸۰۰، نشریات و دیتایل‌های آموزشی را با عنوان و موضوع پیدا کنید.</p>
+<p class="guide-limit">اعتبار ویرایش و دامنهٔ کاربرد را پیش از استناد با منبع رسمی بررسی کنید.</p>
+<div class="mb-tool-actions"><a class="guide-open" href="./library.html">باز کردن کتابخانه</a><a href="./library.html#standard2800">ویرایش‌های ۲۸۰۰</a></div>
+</article>
+</div>
+</section>
+<section class="mb-tool-roadmap" id="next-tools" aria-labelledby="next-tools-title"><h2 id="next-tools-title">اولویت‌های پیشنهادی توسعه</h2>
+<p>این فهرست برای تصمیم‌گیری دربارهٔ قدم بعد است؛ مواردِ «پیشنهادی» هنوز ابزار قابل اجرا ندارند.</p>
+<ol class="mb-tool-roadmap-list">
+<li><div><h3>پیش‌بررسی دو خروجی ETABS یا SAFE</h3><span class="mb-tool-planned">پیشنهادی · منتشر نشده</span><p>دو فایل خروجی متنی یا جدولی را کنار هم بگذاریم و تفاوت نام طبقات، واحدها و وجود جدول‌های لازم را علامت بزنیم؛ نه اینکه درستی تحلیل سازه را تأیید کنیم.</p></div></li>
+<li><div><h3>پیگیری مغایرت‌های بازدید</h3><span class="mb-tool-planned">پیشنهادی · منتشر نشده</span><p>برای هر مشاهده شناسه، مسئول پیگیری و وضعیت ثبت کنیم تا در بازدید بعدی معلوم باشد کدام مورد هنوز باز است. ثبت و بستن اداری موارد همچنان مستقل از ابزار است.</p></div></li>
+<li><div><h3>ردیابی منبع و ویرایش در گزارش‌ها</h3><span class="mb-tool-planned">پیشنهادی · منتشر نشده</span><p>کنار هر کنترل، بند، شمارهٔ ویرایش، پیوند مرجع و تاریخ بررسی را ثبت کنیم. کنترل‌هایی که منبعشان در ابزار تعریف نشده با برچسب «بررسی نشده» بمانند.</p></div></li>
+</ol></section>
+</main>
+<footer class="guide-wrap guide-footer"><a href="./guide.html">شش تمرین کوتاه ابزارها</a><a href="./paths.html">مسیرهای یادگیری</a></footer>
+</body>
+</html>

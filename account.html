@@ -51,10 +51,10 @@
       <button type="button" data-desk-tool="files"><small>بررسی فایل</small><strong>مرکز فایل مهندسی</strong><span>باز کردن فایل‌های مهندسی در مرورگر</span></button>
     </div>
   </section>
-  <section id="desk-tools" class="card desk-panel" hidden><h2>ابزارهای مهندسی</h2><p><a href="./guide.html">راهنما و تمرین ابزارها</a></p><div class="desk-cards">
+  <section id="desk-tools" class="card desk-panel" hidden><h2>ابزارهای مهندسی</h2><p><a href="./toolbox.html">جعبه‌ابزار مهندسی</a> · <a href="./guide.html">راهنما و تمرین ابزارها</a></p><div class="desk-cards">
     <button type="button" data-desk-tool="beam"><strong>تحلیل تیر</strong><span>دیاگرام نیرو و خیز</span></button>
     <button type="button" data-desk-tool="seismic"><strong>محاسبات لرزه‌ای</strong><span>طیف، برش پایه و کنترل‌ها</span></button>
-    <button type="button" data-desk-tool="quantity"><strong>متره</strong><span>برآورد مقادیر</span></button>
+    <button type="button" data-desk-tool="quantity"><strong>متره</strong><span>برآورد مقادیر</span></button><button type="button" data-desk-tool="units"><strong>مبدل واحد</strong><span>نیرو، تنش، طول و واحدهای پرکاربرد</span></button>
     <button type="button" data-desk-tool="connections"><strong>Banan AI Connection</strong><span>نمایش و ترسیم اتصال فولادی</span></button>
     <button type="button" data-desk-tool="supervision"><strong>نظارت کارگاهی</strong><span>پرونده، چک‌لیست و گزارش</span></button>
     <button type="button" data-desk-tool="construction"><strong>آماده‌سازی اجرا</strong><span>پرونده و ترتیب عملیات</span></button>
@@ -153,7 +153,7 @@ otpCode.addEventListener('paste',e=>{
 function cooldown(){clearInterval(timer);let t=60;const b=$('resend');b.disabled=true;b.textContent='ارسال مجدد ('+t+')';timer=setInterval(()=>{t--;b.textContent=t?'ارسال مجدد ('+t+')':'ارسال مجدد';if(!t){clearInterval(timer);timer=undefined;b.disabled=false;$('loginForm').querySelector('button').disabled=false}},1000)}
 function renderRows(){const q=$('search').value.trim().toLowerCase();$('rows').replaceChildren();for(const p of records.filter(p=>[p.full_name,p.city,kindLabels[p.kind]].some(x=>String(x||'').toLowerCase().includes(q)))){const tr=document.createElement('tr');for(const v of [p.full_name||'—',kindLabels[p.kind]||'—',p.city||'—',new Date(p.created_at).toLocaleDateString('fa-IR')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('rows').append(tr)}}
 const deskTools={
- beam:['تحلیل تیر','./beam.html','tools'], seismic:['محاسبات لرزه‌ای','./seismic.html','tools'], quantity:['متره','./quantity.html','tools'], connections:['اتصالات فولادی','./steel-connections.html','tools'], supervision:['نظارت کارگاهی','./field.html?role=supervision','tools','field'], construction:['آماده‌سازی اجرا','./field.html?role=construction','tools','field'], files:['مرکز فایل مهندسی','./files.html','files'], academy:['آکادمی و دوره‌ها','./academy.html','resources'], library:['مقررات و کتابخانه','./library.html','resources'], events:['رویدادهای جاری','./registration.html#current-events-heading','resources']
+ beam:['تحلیل تیر','./beam.html','tools'], seismic:['محاسبات لرزه‌ای','./seismic.html','tools'], quantity:['متره','./quantity.html','tools'], units:['مبدل واحد','./units.html','tools'], connections:['اتصالات فولادی','./steel-connections.html','tools'], supervision:['نظارت کارگاهی','./field.html?role=supervision','tools','field'], construction:['آماده‌سازی اجرا','./field.html?role=construction','tools','field'], files:['مرکز فایل مهندسی','./files.html','files'], academy:['آکادمی و دوره‌ها','./academy.html','resources'], library:['مقررات و کتابخانه','./library.html','resources'], events:['رویدادهای جاری','./registration.html#current-events-heading','resources']
 };
 const deskPanels=['overview','tools','resources','learning','work','profile'], frameCache=new Map();
 const isDeskTool=key=>Object.prototype.hasOwnProperty.call(deskTools,key);

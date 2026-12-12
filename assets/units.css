@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--u-bg:#081321;--u-card:#112237;--u-border:#35516d;--u-text:#eff6ff;--u-dim:#bdcde0;--u-accent:#9af0df}
+*{box-sizing:border-box}body{margin:0;background:var(--u-bg);color:var(--u-text);font:16px/1.8 Vazir,Tahoma,sans-serif}a{color:var(--u-accent);text-underline-offset:4px}
+.u-wrap{width:min(100%,1050px);margin:auto;padding-inline:clamp(14px,4vw,36px)}
+.u-top{background:#0d1b2c;border-bottom:1px solid var(--u-border)}.u-top .u-wrap{display:flex;gap:10px 20px;flex-wrap:wrap;padding-block:10px}.u-top a{font-size:.91rem;min-height:38px;align-content:center}
+.u-hero,.u-card{border:1px solid var(--u-border);border-radius:14px;background:var(--u-card);padding:clamp(14px,3vw,23px)}
+.u-hero{margin:16px 0;background:linear-gradient(125deg,#203651,#102135)}.u-hero span{font-size:.87rem;color:#b5d7f3}.u-hero h1{margin:0;font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.5}.u-hero p{margin:6px 0 0;color:var(--u-dim)}
+.u-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}.u-card{min-width:0}.u-card h2{margin:0 0 7px;font-size:1.2rem}
+.u-card label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem;margin-block:0 9px;min-width:0}.u-card input,.u-card select,.u-card button{font:inherit;color:inherit;border:1px solid #4a6985;border-radius:8px;min-height:45px;padding:7px 9px;background:#0a1a2d;min-width:0}.u-card input,.u-card select{width:100%}.u-card button{cursor:pointer;background:#173b51;color:#e8f7ff}.u-card button:disabled{opacity:.55;cursor:default}.u-card input[aria-invalid=true]{border-color:#fd9f8d}
+.u-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.u-result{border-top:3px solid #7be4cd}.u-number{min-height:54px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}.u-number output{font-size:clamp(1.4rem,4vw,2.15rem);font-weight:700;color:var(--u-accent)}.u-number b{font:700 1rem system-ui;color:#b5d7f3}
+.u-help,.u-foot{font-size:.89rem;color:var(--u-dim);margin-block:7px}.u-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.u-example{margin-top:12px}.u-foot{padding-block:3px 20px}
+.u-card :focus-visible,.u-top a:focus-visible,.u-foot a:focus-visible{outline:2px solid #f2bd8f;outline-offset:2px}
+@media(max-width:680px){.u-grid{grid-template-columns:1fr}}@media(max-width:385px){.u-pair{grid-template-columns:1fr}}

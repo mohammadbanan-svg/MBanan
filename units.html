@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="تبدیل واحدهای پرکاربرد مهندسی؛ نیرو، لنگر، تنش، طول و چگالی.">
+<title>مبدل واحدهای مهندسی | Banan AI</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./assets/vazir.css?v=182">
+<link rel="stylesheet" href="./assets/units.css?v=1855">
+<script src="./units.js?v=1855" defer></script>
+<script src="./site-version.js?v=1830" defer></script>
+</head>
+<body>
+<header class="u-top"><div class="u-wrap"><a href="./">خانهٔ بنان</a><a href="./toolbox.html">جعبه‌ابزار مهندسی</a><a href="./search.html">جست‌وجوی سایت</a></div></header>
+<main class="u-wrap">
+<section class="u-hero"><span>جعبه‌ابزار مهندسی | نسخهٔ <span data-site-version="fa">۱٫۸٫۵۵</span></span><h1>مبدل واحدهای مهندسی</h1><p>برای تبدیل واحدهای پرکاربرد در نقشه، متره و انتقال ورودی بین نرم‌افزارها. تبدیل عددی است، نه کنترل مهندسی.</p></section>
+<noscript><p class="u-card">برای محاسبه، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+<div class="u-grid" id="unit-work">
+<section class="u-card" aria-labelledby="unit-head">
+<h2 id="unit-head">تبدیل واحد</h2>
+<form id="unit-form">
+<label>کمیت<select id="unit-cat"></select></label>
+<label>مقدار<input id="unit-amount" type="text" inputmode="decimal" dir="ltr" maxlength="65" autocomplete="off" aria-describedby="unit-note"></label>
+<div class="u-pair"><label>از واحد<select id="unit-from"></select></label><label>به واحد<select id="unit-to"></select></label></div>
+<button type="button" id="unit-swap">تبدیل برعکس</button>
+<p class="u-help">ارقام فارسی، عربی و لاتین پذیرفته می‌شوند. جداکنندهٔ اعشار: «٫» یا نقطه.</p>
+</form></section>
+<section class="u-card u-result" aria-labelledby="u-output-heading">
+<h2 id="u-output-heading">نتیجه</h2>
+<div class="u-number" dir="ltr" aria-live="polite"><output id="unit-result" form="unit-form">—</output> <b id="unit-label"></b></div>
+<p id="unit-note" class="u-help"></p>
+<label>عدد قابل کپی با واحد<input id="unit-ascii" readonly dir="ltr"></label>
+<div class="u-actions"><button type="button" id="unit-copy" disabled>کپی نتیجه</button><span id="unit-copy-status" role="status"></span></div>
+</section></div>
+<section class="u-card u-example" aria-labelledby="u-example-heading"><h2 id="u-example-heading">تبدیل‌های نمونه</h2><div class="u-actions">
+<button type="button" data-unit-example="stress">مگاپاسکال به کیلوگرم‌نیرو بر سانتی‌متر مربع</button>
+<button type="button" data-unit-example="force">تن‌نیرو به کیلونیوتن</button>
+<button type="button" data-unit-example="moment">تن‌نیرو متر به کیلونیوتن‌متر</button>
+<button type="button" data-unit-example="line">کیلوگرم‌نیرو بر متر به کیلونیوتن بر متر</button>
+</div></section>
+<p class="u-foot">«کیلوگرم» واحد جرم است و «کیلوگرم‌نیرو» واحد نیرو. چگالی جرمی و وزن مخصوص جدا هستند. مبنای ضرایب: <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" rel="noopener noreferrer" target="_blank">راهنمای دستگاه SI مؤسسهٔ NIST</a>.</p>
+</main></body></html>
