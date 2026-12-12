@@ -1,0 +1,11 @@
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path-card h2{line-height:1.55}.path-card details{margin-block-start:auto}
+.path-card .path-steps{display:grid;gap:12px;width:100%;margin-block:14px;padding:0;list-style-type:decimal;list-style-type:persian;list-style-position:inside}
+.path-steps li{padding:9px 10px 10px;border-inline-start:2px solid #42627d;border-radius:8px;background:#0d1b2c;color:#b1e9e1;position:relative}
+.path-steps li::marker{font-weight:bold}
+.path-steps li div{display:inline}
+.path-steps h3{display:inline;color:var(--guide-text);font-size:1rem}
+.path-steps li p{margin-block:5px;color:var(--guide-muted)}
+.path-steps a{display:inline-block;padding-block:5px;line-height:1.55;font-size:.94rem}
+@media(max-width:1020px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){.path-grid{grid-template-columns:minmax(0,1fr)}}
