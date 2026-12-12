@@ -2,6 +2,20 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const page=read('toolbox.html');
+const name='ابزارهای مهندسی بنان';
+assert.ok(page.includes('<h1 id="toolbox-heading">'+name+'</h1>'));
+assert.ok(page.includes('<title>'+name+' | Banan AI</title>'));
+assert.match(page,/<meta name="description" content="ابزارهای مهندسی بنان:/);
+for(const f of ['index.html','account.html','guide.html','units.html'])assert.ok(read(f).includes('href="./toolbox.html">'+name+'</a>'),f);
+assert.ok(read('desktop.js').includes("['toolbox','"+name+"','./toolbox.html']"));
+for(const f of ['toolbox.html','index.html','account.html','guide.html','units.html','desktop.js'])
+ assert.doesNotMatch(read(f),/جعبه[‌ ]ابزار مهندسی/,f);
+const search=require('../site-search.js');
+const found=search.build().find(r=>r.id==='toolbox');
+assert.equal(found.title,name);
+assert.equal(found.href,'./toolbox.html');
+assert.equal(search.search([found],'جعبه‌ابزار مهندسی','tools').length,1);
+
 assert.match(page,/<html lang="fa" dir="rtl">/);
 assert.match(page,/data-tool-filters hidden/);
 assert.match(page,/مدل سه‌بعدی و PDF یا DXF به معنی طراحی تأییدشده یا نقشهٔ ساخت نیست/);

@@ -23,7 +23,7 @@
   }
   const route=(path,params,hash)=>'./'+path+(params?'?'+new URLSearchParams(params):'')+(hash?'#'+hash:'');
   const staticRecords=[
-    ['tools','toolbox','جعبه‌ابزار مهندسی','فهرست ابزارهای آماده، تمرین‌ها و اولویت‌های بعدی','toolbox.html','جعبه ابزار کاتالوگ ابزارهای مهندسی برنامه توسعه'],
+    ['tools','toolbox','ابزارهای مهندسی بنان','فهرست ابزارهای آماده، تمرین‌ها و اولویت‌های بعدی','toolbox.html','جعبه ابزار مهندسی کاتالوگ برنامه توسعه'],
     ['tools','units','مبدل واحدهای مهندسی','تبدیل طول، مساحت، حجم، جرم، نیرو، لنگر، تنش، بار خطی و چگالی','units.html','تبدیل واحدها kgf kN MPa psi SI نیوتن تن نیرو گشتاور ETABS'],
     ['tools','steel','آزمایشگاه اتصالات فولادی','Banan AI Connection · مدل سه‌بعدی، PDF و DXF','steel-connections.html','اتصال فولادی پیچ فلنج لچکی AISC IDEA StatiCa اتوکد steel connection 4E 4ES 8ES'],
     ['tools','beam','تحلیل تیر و نمودار تغییرمکان','برش، لنگر، عکس‌العمل و خیز تیر','beam.html','تیر خمش نمودار جابجایی ممان برش لنگر'],

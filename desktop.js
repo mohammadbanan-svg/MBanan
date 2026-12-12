@@ -28,7 +28,7 @@
     ['library','منابع و ابزارها',[
       ['files','مرکز فایل مهندسی','./files.html'],
       ['library','مقررات و دیتایل','./library.html'],
-      ['toolbox','جعبه‌ابزار مهندسی','./toolbox.html'],
+      ['toolbox','ابزارهای مهندسی بنان','./toolbox.html'],
       ['guide','راهنما و تمرین ابزارها','./guide.html'],
       ['motion','موشن استودیو','./#motionStudio']
     ]]
