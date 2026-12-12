@@ -44,5 +44,5 @@ for(const [query,id,link] of [
  assert.equal(found?.href,'./'+link,query);
 }
 assert.match(read('sw.js'),/'paths\.html','assets\/paths\.css'/);
-assert.equal(JSON.parse(read('site-version.json')).version,'1.8.52');
+assert.match(JSON.parse(read('site-version.json')).version,/^1\.8\.[0-9]+$/);
 console.log('PASS learning paths: three step sequences, actual public source records, internal links and anchors, searchable deep links, responsive layout and offline assets.');

@@ -110,7 +110,7 @@ for(const page of [home,acad]){assert.match(page,/>آکادمی دکتر محم�
 
 assert.ok(showcase.indexOf('id="mb-academy-heading"')<showcase.indexOf('id="mb-resources-heading"')&&showcase.indexOf('id="mb-resources-heading"')<showcase.indexOf('id="motionStudio"'));
 assert.match(homeCss,/\.rolegrid,\.mb-showcase\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\);gap:12px/);
-assert.match(home,/<\/div><\/section>\s*<div class="mb-showcase">/);
+assert.match(home,/<\/div><\/section>\s*<section id="startHere"[^>]*>[\s\S]*?<\/section>\s*<div class="mb-showcase">/);
 assert.ok(showcase.includes('library.html#verified-resources')&&showcase.includes('data-home-catalog="resources"'));
 assert.ok(read('library.html').includes('id="verified-resources"'));
 const swatches=[...homeCss.matchAll(/(--show-card:#[a-f0-9]{6};--show-wash:[^}]+)/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--show-([\w-]+):#([a-f0-9]{6})/g)].map(x=>[x[1],x[2]])));
@@ -243,7 +243,7 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.52');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.53');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1830/);
@@ -257,7 +257,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.52');assert.equal(fa.textContent,'۱٫۸٫۵۲');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.53');assert.equal(fa.textContent,'۱٫۸٫۵۳');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
