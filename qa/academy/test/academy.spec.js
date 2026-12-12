@@ -39,7 +39,7 @@ test('Homepage search and adjacent panel alignment', async ({ page }, info) => {
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('[data-home-catalog="academy"] li')).toHaveCount(3);
   await expect(page.locator('[data-home-catalog="resources"] li')).toHaveCount(3);
-  if (info.project.name==='desktop') {
+  if (info.project.name==='desktop' || info.project.name==='chromium-desktop') {
     const first = await a.boundingBox(), second = await b.boundingBox();
     expect(Math.abs(first.y-second.y)).toBeLessThanOrEqual(1);
     const x = await page.locator('[data-home-catalog="academy"] li').first().boundingBox();

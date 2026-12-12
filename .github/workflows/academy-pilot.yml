@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: '24'
       - run: node tests/academy-audit.cjs && node tests/smoke.cjs
-      - name: Run Firefox frontend checks
+      - name: Run Firefox and Chromium frontend checks
         working-directory: qa/academy
         run: |
           npm ci --ignore-scripts
-          npx --no-install playwright install --with-deps firefox
+          npx --no-install playwright install --with-deps firefox chromium
           npm test
       - name: Test IFC geometry and viewer without uploads
         working-directory: qa/ifc
