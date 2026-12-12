@@ -1,0 +1,30 @@
+.mb-global-search{margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:end;padding:12px;border:1px solid var(--line,#30495f);border-radius:14px;background:var(--panel,#102135)}
+.mb-global-search label{font-weight:700;grid-column:1/-1;color:inherit;font-size:.95rem;line-height:1.55}
+.mb-global-search input,.mb-global-search button{font:inherit;min-height:44px;border-radius:9px;padding:8px 11px}
+.mb-global-search input{width:100%;min-width:0;border:1px solid var(--line,#405973);background:var(--field,#081321);color:inherit}
+.mb-global-search input::placeholder{color:var(--muted,#a8bdd3);opacity:1}.mb-global-search button{border:1px solid #65e2d4;background:#65e2d4;color:#08242a;font-weight:700;cursor:pointer}
+.mb-search-shortcut{font:inherit;font-size:.85rem;display:inline-flex!important;align-items:center;min-height:44px;margin:0 0 8px;padding:3px 10px;border:1px solid var(--line,#405973);border-radius:9px;color:var(--accent,#65e2d4);background:var(--panel,#102135);text-decoration:none}
+@media(min-width:1100px){.mb-search-shortcut{display:none!important}}
+@media print{.mb-global-search,.mb-search-shortcut{display:none!important}}
+.search-page{margin:0;background:#081321;color:#edf6ff;font:16px/1.8 Vazir,Tahoma,sans-serif;color-scheme:dark}
+.search-page *, .search-page *:before,.search-page *:after{box-sizing:border-box}
+.search-wrap{width:min(100%,1040px);margin-inline:auto;padding-inline:clamp(14px,4vw,36px)}
+.search-top{border-block-end:1px solid #2a4057;padding-block:12px;color:#b9c9dc}
+.search-top .search-wrap{display:flex;justify-content:space-between;align-items:center;gap:8px}.search-top a{color:#8feddf}.search-ver{font-size:.84rem}
+.search-hero{margin-block:20px 14px;padding:clamp(16px,3vw,26px);border:1px solid #34516a;border-radius:16px;background:linear-gradient(125deg,#142c46,#102237)}
+.search-hero h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.55;margin:0 0 6px}
+.search-hero p{margin:0;color:#b0c5d9}.search-controls{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) max-content;gap:8px;align-items:end;margin-top:14px}
+.search-controls label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem;min-width:0}
+.search-page input,.search-page select,.search-page button{font:inherit;font-size:.93rem;min-height:44px;border:1px solid #49627c;background:#0b1b2e;color:#edf6ff;border-radius:9px;padding:8px 10px;min-width:0}
+.search-page input::placeholder{color:#a7bdd3;opacity:1}.search-page button{cursor:pointer}.search-page button[disabled]{opacity:.55;cursor:default}
+.search-page button.primary{background:#65e2d4;color:#08242a;border-color:#65e2d4;font-weight:700}.search-actions{display:flex;gap:6px;flex-wrap:wrap}
+.search-page a:focus-visible,.search-page button:focus-visible,.search-page input:focus-visible,.search-page select:focus-visible,.mb-global-search :focus-visible{outline:2px solid #edb67e;outline-offset:3px}
+.search-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:.85rem;color:#bacbdb}
+.search-chip{display:inline-flex;align-items:center;min-height:38px;border-radius:99px;border:1px solid #405a74;padding:4px 10px;color:#b7d8ff;text-decoration:none}
+.search-chip:hover{background:#284663}
+.search-results{list-style:none;padding:0;margin:0;display:grid;gap:8px}.search-result{border:1px solid #2d4863;border-radius:12px;padding:12px 15px;background:#102135;overflow-wrap:anywhere}
+.search-result-link{color:#9df1e5;font-size:1.05rem;font-weight:700}.search-result p{margin:4px 0 0;color:#bdcfe0;font-size:.92rem}.search-badge{font-size:.85rem;font-weight:700;color:#b6d6ff}
+.search-status{color:#b4cadf;margin:12px 0}.search-note{padding:10px;border-inline-start:3px solid #e8ad75;font-size:.88rem;color:#d4dfeb}
+.search-page [hidden]{display:none!important}.search-footer{padding-block:18px 34px;font-size:.88rem;color:#b4cadf}
+@media(max-width:720px){.search-controls{grid-template-columns:minmax(0,1fr) max-content}.search-controls label:first-child{grid-column:1/-1}}
+@media(max-width:450px){.search-controls{grid-template-columns:1fr}.search-actions button{flex:1}}

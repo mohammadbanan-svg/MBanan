@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>جست‌وجوی سراسری | Banan AI</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./assets/vazir.css?v=182">
+<link rel="stylesheet" href="./assets/site-search.css?v=1847">
+<script src="./site-search.js?v=1847" defer></script>
+<script src="./site-version.js?v=1830" defer></script>
+</head>
+<body class="search-page">
+<header class="search-top"><div class="search-wrap"><a href="./">بازگشت به سایت بنان</a><span class="search-ver">نسخه <span data-site-version="fa">۱٫۸٫۴۷</span></span></div></header>
+<main class="search-wrap" id="banan-site-search">
+<section class="search-hero">
+<h1>جست‌وجوی سراسری سایت بنان</h1>
+<p>ابزارها، مقررات، فایل‌ها و دوره‌ها رو از یک جا پیدا کن.</p>
+<form action="./search.html" role="search" aria-label="جست‌وجوی سراسری" class="search-controls">
+<label for="site-query">عبارت جست‌وجو<input id="site-query" name="q" type="search" maxlength="100" placeholder="مثلاً ۲۸۰۰، تحلیل تیر یا Revit" autocomplete="off"></label>
+<label for="site-kind">نوع نتیجه<select id="site-kind" name="kind">
+<option value="all">همهٔ بخش‌ها</option><option value="tools">ابزارهای مهندسی</option><option value="standards">مقررات و دیتایل</option><option value="resources">فایل‌ها و منابع</option><option value="academy">آکادمی</option><option value="events">رویدادها</option><option value="media">موشن و گالری</option>
+</select></label>
+<div class="search-actions"><button type="submit" class="primary">جست‌وجو</button><button type="button" id="site-search-clear" disabled>پاک کردن</button></div>
+</form>
+<div class="search-chips"><span>برای شروع:</span><div class="search-chips" id="site-search-suggestions" style="margin:0"></div></div>
+</section>
+<p id="site-search-notice" class="search-note" hidden>بخشی از فهرست بارگیری نشد؛ نتایج موجود نمایش داده می‌شوند. برای بارگیری دوباره، صفحه را تازه‌سازی کنید.</p>
+<p role="status" aria-live="polite" class="search-status"></p>
+<ol id="site-search-results" class="search-results" aria-label="نتایج جست‌وجو"></ol>
+<button type="button" id="site-search-more" hidden>نتایج بیشتر</button>
+<noscript><p>برای کار با جست‌وجوی سراسری جاوااسکریپت را فعال کنید. <a href="./library.html">کتابخانه</a> و <a href="./academy.html">آکادمی</a> مستقیماً در دسترس‌اند.</p></noscript>
+</main>
+<footer class="search-wrap search-footer">فقط محتوای عمومی فهرست شده است. متن داخل PDFها، حساب‌ها و فایل‌های بارگذاری‌شده جست‌وجو نمی‌شوند.</footer>
+</body></html>

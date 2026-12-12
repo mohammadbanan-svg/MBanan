@@ -54,6 +54,24 @@
     return a;
   }
   nav.append(link(dashboard));
+  icons.search='<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>';
+  if(window.top===window.self){
+    const search=link(['search','جست‌وجوی سراسری','./search.html']);
+    nav.append(search);
+    if(kind!=='home'){
+      const main=document.querySelector('main');
+      if(main){
+        const css=document.createElement('link');css.rel='stylesheet';css.href='./assets/site-search.css?v=1847';document.head.append(css);
+        const shortcut=document.createElement('a');shortcut.href='./search.html';shortcut.className='mb-search-shortcut';shortcut.textContent='جست‌وجو در کل سایت';main.prepend(shortcut);
+      }
+    }
+    addEventListener('keydown',e=>{
+      if(e.defaultPrevented||e.repeat||!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='k')return;
+      e.preventDefault();
+      const input=document.getElementById('mb-global-query');
+      if(input)input.focus();else location.assign('./search.html');
+    });
+  }
   nav.append(link(['member','حساب کاربری','./account.html']));
   for(const [id,title,children] of groups){
     const section=document.createElement('details');
