@@ -9,7 +9,7 @@
   const isAcademy=root.dataset.homeCatalog==='academy',form=root.querySelector('form'),input=form.querySelector('input'),list=root.querySelector('ul'),status=root.querySelector('[role=status]'),more=root.querySelector('[data-catalog-more]');
   const href=(path,params,fragment)=>{const qs=new URLSearchParams(params).toString();return path+(qs?'?'+qs:'')+'#'+fragment};
   const detail=x=>{
-   if(isAcademy)return href('./academy.html',{event:x.id},x.archiveKind==='materials'?'academy-materials':'academy-catalog');
+   if(isAcademy)return './course.html?'+new URLSearchParams({course:x.id});
    if(x.id==='code-ref-2800')return './library.html#standard2800';
    if(/^code-ref-\d+$/.test(x.id))return href('./library.html',{chapter:x.id.slice('code-ref-'.length)},'national-catalog');
    return href('./library.html',{resource:x.id},'verified-resources');

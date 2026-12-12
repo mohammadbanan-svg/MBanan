@@ -62,7 +62,7 @@
       if(!['recordings','materials'].includes(x.archiveKind))continue;
       const materials=x.archiveKind==='materials';
       records.push({id:x.id,kind:'academy',title:x.title,desc:x.desc,detail:[sectionTypes[x.type],x.date,materials?'پوستر یا فایل':x.recording==='provider'?'دسترسی با خرید دوره':'بازپخش عمومی'].filter(Boolean).join(' · '),
-        href:route('academy.html',{event:x.id},materials?'academy-materials':'academy-catalog'),
+        href:route('course.html',{course:x.id}),
         extra:[x.host,x.role,...(x.tags||[])].join(' ')});
     }
     for(const x of engineering.details||[]){

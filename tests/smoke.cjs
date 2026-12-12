@@ -243,7 +243,7 @@ assert.match(reg,/@media\(max-width:760px\)[\s\S]*grid-template-areas:"membershi
 assert.match(reg,/<div class="register-layout">\s*<section id="site-membership"[\s\S]*?<section id="current-events"[\s\S]*?id="events"[\s\S]*?<\/section>\s*<\/div>/);
 
 const release=JSON.parse(read('site-version.json')).version;
-assert.equal(release,'1.8.47');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
+assert.equal(release,'1.8.48');assert.ok(!read('desktop.js').includes('DESKTOP STUDIO / 1.8.7'));
 assert.match(read('desktop.js'),/data-site-version="en"/);
 assert.match(read('sw.js'),/'site-version.json','site-version.js'/);
 for(const i of ['index','academy','beam','field','files','library','live','quantity','seismic','registration'])assert.match(read(i+'.html'),/site-version.js\?v=1830/);
@@ -257,7 +257,7 @@ for(let vol=1;vol<=10;vol++){const card=curated.items.find(x=>x.id==='pub55-'+vo
   const en={dataset:{siteVersion:'en'}},fa={dataset:{siteVersion:'fa'}};let operations=0;
   vm.runInNewContext(read('site-version.js'),{document:{querySelectorAll:()=>[en,fa]},addEventListener(){},fetch:async(u,o)=>{assert.equal(u,'./site-version.json');assert.equal(o.cache,'no-cache');operations++;return {ok:true,json:async()=>({version:release})}}});
   await new Promise(setImmediate);
-  assert.equal(operations,1);assert.equal(en.textContent,'1.8.47');assert.equal(fa.textContent,'۱٫۸٫۴۷');
+  assert.equal(operations,1);assert.equal(en.textContent,'1.8.48');assert.equal(fa.textContent,'۱٫۸٫۴۸');
   console.log('PASS: consolidated desktop/mobile version and audit counts for academy, resources, and volumes.');
 })().catch(e=>{console.error(e);process.exitCode=1});
 assert.equal(academicEvents.filter(x=>x.archiveKind==='materials').length,4);
@@ -279,7 +279,7 @@ assert.ok(!registrationEvents.some(x=>academicEvents.some(y=>x.id===y.id)));
  vm.runInNewContext(read('home-catalog.js'),{document:{querySelectorAll:()=>[a.root,r.root],createElement:element},URLSearchParams,fetch:async(path)=>({ok:true,json:async()=>path.includes('academy-data')?{events:academicEvents}:curated})});
  await new Promise(setImmediate);
  assert.equal(a.list.children.length,3);assert.equal(r.list.children.length,3);
- const first=a.list.children[0].children[0];assert.match(first.href,/event=revit-tehran/);
+ const first=a.list.children[0].children[0];assert.match(first.href,/course=revit-tehran/);
  assert.ok(first.children[1].children.some(x=>x.dateTime==='2026-11-04'));
  a.input.value='وال‌پست';a.input.changed();assert.ok(a.list.children.length>0);assert.match(a.more.href,/\?q=/);
  a.input.value='مقایسه ASCE';a.input.changed();assert.ok(a.list.children.length>=1);

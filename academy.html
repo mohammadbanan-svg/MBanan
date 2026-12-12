@@ -11,8 +11,8 @@ body.light .academy-access[data-mode="provider"]{color:#754102;background:#fff0d
 label[for="search"]{font-size:14px;font-weight:700}
 #search::placeholder{color:#9fb5c7;opacity:1}
 body.light #search::placeholder{color:#566c78}
-</style><link rel="stylesheet" href="./assets/vazir.css?v=182"></head><body data-mb-area="academy"><main><small class="mb-page-release">نسخهٔ سایت <span data-site-version="fa">—</span></small>
-<a href="./?v=16">← صفحه اصلی</a><section class="hero"><div class="tag">MBANAN / ACADEMY</div><h1>آکادمی دکتر محمد بنان</h1><p>دوره‌ها و ارائه‌های شخصی یا مشترک محمد بنان، به‌ترتیب تاریخ برگزاری یا انتشار. فیلم‌ها و رویدادهایی که فقط پوستر یا فایل دارند در دو بخش جدا آمده‌اند.</p><a class="bannerlink" href="https://t.me/MBanan" target="_blank" rel="noopener">کانال آموزشی MBanan ↗</a> <a class="bannerlink" href="./registration.html#current-events">ثبت‌نام رویدادها ↗</a><div class="stats"><div class="stat"><b id="nAll">—</b><small>مدخل آرشیو</small></div><div class="stat"><b id="nCourse">—</b><small>دوره آموزشی</small></div><div class="stat"><b id="nEvents">—</b><small>رویداد با پوستر یا فایل</small></div><div class="stat"><b id="nTutorial">—</b><small>آموزش کوتاه</small></div></div></section><section class="section academy-topics" aria-labelledby="academy-topics-title">
+.academy-card-detail{font-weight:700;min-height:44px;display:inline-flex!important;align-items:center}</style><link rel="stylesheet" href="./assets/vazir.css?v=182"></head><body data-mb-area="academy"><main><small class="mb-page-release">نسخهٔ سایت <span data-site-version="fa">—</span></small>
+<a href="./?v=16">← صفحه اصلی</a><section class="hero"><div class="tag">MBANAN / ACADEMY</div><h1>آکادمی دکتر محمد بنان</h1><p>دوره‌ها و ارائه‌های شخصی یا مشترک محمد بنان، به‌ترتیب تاریخ برگزاری یا انتشار. فیلم‌ها و رویدادهایی که فقط پوستر یا فایل دارند در دو بخش جدا آمده‌اند.</p><a class="bannerlink" href="https://t.me/MBanan" target="_blank" rel="noopener">کانال آموزشی MBanan ↗</a> <a class="bannerlink" href="./registration.html#current-events">ثبت‌نام رویدادها ↗</a> <a class="bannerlink" href="./course.html?course=revit-tehran">آرشیو Revit دانشگاه تهران؛ فیلم و تمرین</a><div class="stats"><div class="stat"><b id="nAll">—</b><small>مدخل آرشیو</small></div><div class="stat"><b id="nCourse">—</b><small>دوره آموزشی</small></div><div class="stat"><b id="nEvents">—</b><small>رویداد با پوستر یا فایل</small></div><div class="stat"><b id="nTutorial">—</b><small>آموزش کوتاه</small></div></div></section><section class="section academy-topics" aria-labelledby="academy-topics-title">
 <h2 id="academy-topics-title">آرشیوهای موضوعی</h2>
 <div class="grid">
 <a class="card academy-topic" href="./academy.html?topic=telegram#academy-catalog"><b>آرشیو کانال تلگرام MBanan</b><span>دوره‌ها، رویدادها و مجموعه‌های آموزشی با پیوند پست اصلی</span></a>
@@ -54,6 +54,7 @@ function render(){
   for(const value of [x.host,x.role])if(value)card.append(node('div',value,'meta'));
   if(x.desc)card.append(node('p',x.desc));
   const acts=node('div',undefined,'actions');
+  const detail=node('a','صفحهٔ اختصاصی','academy-card-detail');detail.href='./course.html?'+new URLSearchParams({course:x.id});acts.append(detail);
   for(const l of x.links||[]){if(!/^https:\/\//.test(l.url))continue;const a=node('a',l.label);a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';acts.append(a)}
   card.append(acts);
   if(x.materials?.length){const list=node('details',undefined,'academy-materials');list.append(node('summary','فهرست ویدئوها و جلسه‌ها'));const ul=node('ul');

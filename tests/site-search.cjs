@@ -10,6 +10,7 @@ assert.equal(ids('مبحث ٩')[0],'code-ref-9');assert.equal(ids('مبحث ده
 assert.equal(ids('تحلیل تیر')[0],'beam');assert.equal(ids('RBS')[0],'connection-rbs');assert.equal(ids('SidePlate')[0],'connection-sideplate');
 assert.ok(ids('ایده استاتیکا').includes('steel'));assert.deepEqual(ids('رویـت','academy'),ids('Revit','academy'));
 assert.deepEqual(ids('وال پست'),ids('وال‌پست'));assert.deepEqual(ids('اتـبس'),ids('ETABS'));
+assert.equal(byId('revit-tehran').href,'./course.html?course=revit-tehran');
 assert.ok(ids('پله پارک آبی','media').includes('waterpark'));assert.ok(ids('نشريه ۵۵','standards').length>=10);
 assert.equal(byId('connection-rbs').href,'./steel-connections.html#rbs');assert.equal(byId('code-ref-9').href,'./library.html?chapter=9#national-catalog');
 assert.ok(ids('عبارتغیرواقعی').length===0);
