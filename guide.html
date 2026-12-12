@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="تمرین‌های کوتاه برای یادگیری ابزارهای مهندسی بنان: تحلیل تیر، اتصالات فولادی، متره، زلزله، مرکز فایل و نظارت.">
+<title>راهنمای ابزارهای مهندسی | Banan AI</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./assets/vazir.css?v=182">
+<link rel="stylesheet" href="./assets/guide.css?v=1851">
+<script src="./site-version.js?v=1830" defer></script>
+</head>
+<body>
+<header class="guide-top"><div class="guide-wrap">
+<a href="./">خانهٔ بنان</a><a href="./academy.html">آکادمی</a><a href="./search.html">جست‌وجو در سایت</a>
+<span class="guide-version">نسخه <span data-site-version="fa">—</span></span>
+</div></header>
+<main class="guide-wrap">
+<section class="guide-hero" aria-labelledby="guide-title">
+<p class="guide-kicker">یادگیری با مثال</p>
+<h1 id="guide-title">راهنمای ابزارهای مهندسی بنان</h1>
+<p>یک ابزار انتخاب کنید، تمرین کوتاه را انجام دهید و نتیجه را با پاسخ نمونه مقایسه کنید. تمرین‌ها مستقل‌اند و نیازی به ورود ندارند.</p>
+<nav class="guide-jumps" aria-label="تمرین‌های این صفحه">
+<a href="#beam">تحلیل تیر</a><a href="#connections">اتصالات فولادی</a><a href="#quantity">متره</a><a href="#seismic">زلزله</a><a href="#files">مرکز فایل</a><a href="#field">نظارت و اجرا</a>
+</nav>
+</section>
+<p class="guide-note"><strong>این‌ها تمرین آموزشی‌اند.</strong> از اعداد، شماتیک‌ها و گزارش‌های نمونه در طراحی، ساخت یا تأیید پروژه استفاده نکنید. برای کار حرفه‌ای، فرض‌ها، واحدها و مدارک مصوب پروژه را بررسی کنید.</p>
+<div class="guide-grid">
+<article id="beam" class="guide-card" aria-labelledby="beam-title">
+<p class="guide-kicker">تحلیل سازه</p><h2 id="beam-title">خواندن نمودارهای یک تیر ساده</h2>
+<p class="guide-goal"><strong>هدف:</strong> تشخیص واکنش، لنگر و خیز در یک نمونهٔ متقارن.</p>
+<ol><li>در «مشخصات تیر»، طول را <strong>۶ متر</strong> و <bdi dir="ltr">EI</bdi> را <strong>۱۸٬۰۰۰ کیلو‌نیوتن‌متر مربع</strong> وارد کنید. تکیه‌گاه «مفصلی–غلتکی» را بزنید.</li><li>بارهای موجود را پاک کنید. یک «بار گسترده» با شدت <strong>۱۲ کیلو‌نیوتن بر متر</strong>، از ابتدا تا انتهای تیر (۰ تا ۶ متر) اضافه کنید.</li><li>محاسبه کنید؛ در نمودار لنگر و خیز، مقدار وسط دهانه را بخوانید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>واکنش هر تکیه‌گاه <strong>۳۶ کیلو‌نیوتن</strong> و لنگر وسط <strong>۵۴ کیلو‌نیوتن‌متر</strong> است. خیز وسط <strong>۱۱٫۲۵ میلی‌متر رو به پایین</strong> است؛ در CSV مقدار علامت‌دار خیز به <strong>متر</strong> ذخیره می‌شود.</p></details>
+<p class="guide-limit">این مثال سختی خمشی ثابت دارد و کنترل مقاومت یا خیز مجاز نیست.</p>
+<a class="guide-open" href="./beam.html">باز کردن تحلیل تیر</a>
+</article>
+
+<article id="connections" class="guide-card" aria-labelledby="connections-title">
+<p class="guide-kicker">جزئیات فولادی</p><h2 id="connections-title">آشنایی با نمونهٔ اتصال RBS</h2>
+<p class="guide-goal"><strong>هدف:</strong> پیدا کردن ناحیهٔ کاهش مقطع و خواندن خروجی آموزشی.</p>
+<ol><li>مدل نمونهٔ <bdi>RBS</bdi> را از پیوند زیر باز کنید. ورودی‌های نمونه را برای این تمرین تغییر ندهید.</li><li>مدل را بچرخانید و ناحیهٔ کاهش عرض بال تیر را پیدا کنید. آن را با نماهای خروجی تطبیق دهید.</li><li>در همان ماژول، خروجی نقشهٔ آموزشی یا فایل <bdi>DXF</bdi> را بگیرید؛ واحدها و بخش نمایش‌داده‌شده را وارسی کنید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>ناحیهٔ کاهش عرض در بال‌های تیر و نزدیک اتصال به ستون قرار دارد. خروجی، هندسهٔ نمونه را نشان می‌دهد؛ از وجود آن نمی‌توان نتیجه گرفت که اتصال طرح شما پذیرفته شده یا ضوابط آن بررسی شده است.</p></details>
+<p class="guide-limit">مدل، PDF و DXF آموزشی‌اند و نقشهٔ ساخت یا نتیجهٔ کنترل آیین‌نامه نیستند.</p>
+<a class="guide-open" href="./steel-connections.html#rbs">باز کردن مدل RBS</a>
+</article>
+
+<article id="quantity" class="guide-card" aria-labelledby="quantity-title">
+<p class="guide-kicker">برآورد مقادیر</p><h2 id="quantity-title">مترهٔ بتن و قالب چهار ستون</h2>
+<p class="guide-goal"><strong>هدف:</strong> تشخیص تفاوت حجم بتن و مساحت قالب.</p>
+<ol><li>در ابزار متره، «متره بتن و قالب ستون» را انتخاب کنید.</li><li>هر دو بُعد مقطع را <strong>۰٫۴ متر</strong>، ارتفاع را <strong>۳ متر</strong> و تعداد را <strong>۴</strong> وارد کنید.</li><li>حجم و مساحت چهار وجه ستون‌ها را با محاسبهٔ دستی مقایسه کنید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>حجم ناخالص چهار ستون <strong>۱٫۹۲ مترمکعب</strong> و مساحت قالب چهار وجه جانبی <strong>۱۹٫۲ مترمربع</strong> است. برای کنترل: حجم یک ستون برابر مساحت مقطع × ارتفاع است؛ قالب چهارطرفه برابر محیط مقطع × ارتفاع است.</p></details>
+<p class="guide-limit">درزها، پرت، هم‌پوشانی، بازشوها و شیوهٔ پرداخت در این مثال لحاظ نشده‌اند.</p>
+<a class="guide-open" href="./quantity.html">باز کردن متره و بارگذاری</a>
+</article>
+
+<article id="seismic" class="guide-card" aria-labelledby="seismic-title">
+<p class="guide-kicker">طیف و خروجی</p><h2 id="seismic-title">خواندن فایل طیف آموزشی</h2>
+<p class="guide-goal"><strong>هدف:</strong> بررسی قالب داده، بدون وارد کردن طیف نمونه در مدل پروژه.</p>
+<ol><li>در ابزار زلزله، با داده‌های نمونه صفحه را باز کنید و «نمایش همه بخش‌ها» را بزنید.</li><li>در بخش طیف، «TXT مستقیم ETABS» را بگیرید و فایل را در یک ویرایشگر متن باز کنید.</li><li>نام کمیت هر ستون، وجود سربرگ و ترتیب دوره‌ها را با پاسخ مقایسه کنید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>فایل <bdi>TXT</bdi> دو ستون بدون سربرگ دارد: <bdi dir="ltr">T(s)</bdi> در ستون اول و <bdi dir="ltr">Sa/g</bdi> در ستون دوم؛ دوره‌ها از کوچک به بزرگ مرتب‌اند. <bdi dir="ltr">Sa/g</bdi> بی‌بعد است؛ ضریب مقیاس و واحدهای نرم‌افزار ورودی‌های جداگانه‌اند.</p></details>
+<p class="guide-limit">این تمرین دربارهٔ قالب فایل است، نه تعیین طیف پروژه یا کنترل ضوابط لرزه‌ای.</p>
+<a class="guide-open" href="./seismic.html">باز کردن ابزار زلزله</a>
+</article>
+
+<article id="files" class="guide-card" aria-labelledby="files-title">
+<p class="guide-kicker">داده و پیش‌نمایش</p><h2 id="files-title">بررسی یک فایل CSV کوچک</h2>
+<p class="guide-goal"><strong>هدف:</strong> پیدا کردن خلاصهٔ عددی بدون استفاده از فایل پروژه.</p>
+<ol><li><a href="./assets/guide-sample.csv" download>فایل تمرینی دو سطری CSV را دانلود کنید</a>.</li><li>در مرکز فایل، فایل را انتخاب کنید. اگر چند فایل دارید، نمونهٔ تمرینی را از فهرست بزنید.</li><li>خلاصهٔ ستون <bdi>Force</bdi> را در گزارش بررسی کنید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>مقادیر ستون <bdi>Force</bdi> برابر ۳ و ۷ هستند؛ میانگین عددی <strong>۵</strong> است. این دادهٔ ساختگی برای تمرین خواندن گزارش است، نه بار یک مدل.</p></details>
+<p class="guide-limit">پیش‌نمایش مرکز فایل به معنای اجرای مدل، طراحی یا تأیید داده نیست.</p>
+<a class="guide-open" href="./files.html">باز کردن مرکز فایل</a>
+</article>
+
+<article id="field" class="guide-card" aria-labelledby="field-title">
+<p class="guide-kicker">ثبت بازدید</p><h2 id="field-title">ساخت یک گزارش فرضی نظارت</h2>
+<p class="guide-goal"><strong>هدف:</strong> تمرین ثبت مشاهده و بازیابی پرونده در همان مرورگر.</p>
+<ol><li>مسیر «نظارت» را باز کنید و «کنترل بستر پیش از بتن مگر» را پیدا کنید.</li><li>نام پروژه را «آموزشی» بگذارید. برای یک ردیف وضعیت انتخاب کنید و این یادداشت فرضی را بنویسید: «تراز برداشت هنوز برای تطبیق دریافت نشده است.»</li><li>«ذخیره پرونده روی دستگاه» را بزنید و ثبت را در «پرونده‌های ذخیره‌شده» پیدا کنید. در صورت نیاز خروجی TXT را هم باز کنید.</li></ol>
+<details><summary>پاسخ نمونه را ببینید</summary><p>پرونده باید در همان نمای نظارت، مرورگر و دستگاه دیده شود. در خروجی متنی دنبال نام پروژه، وضعیت ردیف و جملهٔ یادداشت بگردید.</p></details>
+<p class="guide-limit">پروندهٔ تمرینی را گزارش رسمی یا مجوز ادامهٔ عملیات تلقی نکنید؛ اطلاعات واقعی اشخاص را برای این تمرین وارد نکنید.</p>
+<a class="guide-open" href="./field.html?role=supervision">باز کردن ابزار نظارت</a>
+</article>
+</div>
+</main>
+<footer class="guide-wrap guide-footer">
+<a href="./academy.html">دوره‌ها و بازپخش‌های آکادمی</a><a href="./library.html">کتابخانهٔ مهندسی</a>
+</footer>
+</body>
+</html>

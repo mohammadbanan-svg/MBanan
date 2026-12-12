@@ -8,6 +8,7 @@
   })[page] || 'home';
   document.body.dataset.studio = kind;
   const icons={member:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',live:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',academy:'<path d="M2 9l10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',files:'<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h8"/>',home:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2"/>',supervision:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M8 12l2 2 5-5M8 17h8"/>',construction:'<path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-7h6v7"/>',seismic:'<path d="M2 12h4l3-8 5 16 3-8h5"/>',beam:'<path d="M3 7h18M5 7l-3 7h6zm14 0-3 7h6zM2 17h6m8 0h6"/>',quantity:'<path d="m3 8 9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',library:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3-1 4 15-3 1z"/>',motion:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',project:'<path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 3h9v2"/>'};
+  icons.guide=icons.library;
   const dashboard=['home','داشبورد','./'];
   const groups=[
     ['calc','محاسبات',[
@@ -27,6 +28,7 @@
     ['library','منابع و ابزارها',[
       ['files','مرکز فایل مهندسی','./files.html'],
       ['library','مقررات و دیتایل','./library.html'],
+      ['guide','راهنما و تمرین ابزارها','./guide.html'],
       ['motion','موشن استودیو','./#motionStudio']
     ]]
   ];

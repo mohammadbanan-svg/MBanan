@@ -64,6 +64,7 @@
     if(x.lessons.length)jumps.append(a('#lessons','فهرست جلسه‌ها و فیلم‌ها',{cls:'ac-button ac-primary'}));
     if(x.practice)jumps.append(a(x.practice.href,'پوشهٔ فایل‌های تمرینی',{external:true,cls:'ac-button'}));
     if(!x.lessons.length&&x.sources.length)jumps.append(a('#sources',x.access==='provider'?'اطلاعات دسترسی':'پیوندهای این عنوان',{cls:'ac-button ac-primary'}));
+    jumps.append(a('./account.html?'+new URLSearchParams({saveCourse:x.id})+'#learning','ذخیره در فهرست یادگیری',{cls:'ac-button'}));
     intro.append(jumps);hero.append(intro);
     if(x.image){const img=el('img');img.src=x.image.image;img.alt=x.image.alt||'';img.width=480;img.height=270;img.addEventListener('error',()=>img.remove());hero.append(img)}
     const cols=el('div','ac-columns');
