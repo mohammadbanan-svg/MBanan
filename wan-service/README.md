@@ -1,0 +1,11 @@
+# Wan studio (owner-only pilot)
+The GitHub Pages form is a preview until a separately deployed Worker is configured. It does not send files in preview mode. Wan 3.0 requests are billable by Alibaba Cloud; submitting unknown requests again can create extra jobs.
+
+1. Get an Alibaba Cloud Model Studio workspace with Wan 3.0 available. Confirm that model and workspace endpoint belong to the same region and review its billing. Use the workspace-specific HTTPS endpoint, without a trailing slash. See https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference/.
+2. In your own Cloudflare account create a separate private D1 database and apply schema.sql. Copy wrangler.toml.example to a deploy config. Bind D1 as DB, fill WAN_ENDPOINT and the exact verified UUID of the site owner's Supabase Auth user (WAN_OWNER_ID), and copy the publishable key from account-config.json. Use an owned workers.dev hostname and enable workers_dev for this service.
+3. Put DASHSCOPE_API_KEY directly in the Cloudflare dashboard secret (or via wrangler secret put). Never use a GitHub file, an environment variable baked into the static bundle, or chat. Keep WAN_ENABLED off while doing setup; enable only when ready.
+4. Set wan-config.json api to the exact HTTPS Worker origin (no trailing slash). It must under an account-owned workers.dev subdomain. Production requests must originate at https://mohammadbanan-svg.github.io. Sign in through the existing account page first. The backend verifies the session through Supabase and enforces the owner's UUID, three authorized submission attempts per UTC day and a 24-hour lookup window. Database stores request ID, provider task ID and times only; it does not store prompts or images. Failed or uncertain submissions still count.
+5. Enter a non-sensitive prompt, check the cost consent box and run one short test. Check MP4 playback and verify that an unauthorized account cannot submit. Neither credentials nor live setup were verified by mock tests.
+6. Disable WAN_ENABLED to stop all new requests immediately. No scheduled video generation is included.
+
+Local service tests: node wan-service/test.mjs (Node 24+, no credentials or outbound traffic).
