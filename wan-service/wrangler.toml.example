@@ -1,0 +1,21 @@
+name = "banan-wan-video"
+main = "worker.mjs"
+compatibility_date = "2026-12-15"
+workers_dev = false
+
+[observability]
+enabled = false
+
+[vars]
+WAN_ENABLED = "false"
+WAN_ENDPOINT = ""
+WAN_OWNER_ID = ""
+SUPABASE_PUBLISHABLE_KEY = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "banan-wan-video"
+database_id = "<owner-managed D1 UUID>"
+
+[triggers]
+crons = ["20 3 * * *"]
