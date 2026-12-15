@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ویدئوساز آزمایشی Banan AI با مدل Wan؛ ساخت کلیپ از متن یا رندر معماری.">
+<title>ویدئوساز Wan | Banan AI</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./assets/vazir.css">
+<link rel="stylesheet" href="./assets/guide.css">
+<link rel="stylesheet" href="./assets/wan-video.css">
+<script type="module" src="./assets/wan-video.mjs"></script>
+</head>
+<body>
+<header class="guide-top"><div class="guide-wrap"><a href="./toolbox.html">ابزارهای بنان</a><a href="./account.html">حساب کاربری</a><span class="guide-version" dir="ltr">Banan AI · Wan</span></div></header>
+<main class="guide-wrap wan-wrap">
+<section class="wan-hero"><p class="guide-kicker">استودیوی ویدئو · دسترسی آزمایشی مدیر</p><h1>از رندر تا ویدئو با Wan</h1><p>حرکت دوربین را توصیف کنید. با متن شروع کنید، یا یک رندر بدهید تا فریم اول کلیپ باشد.</p></section>
+<p id="service" class="wan-status" role="status">اتصال زنده هنوز فعال نیست. می‌توانید فرم را امتحان کنید؛ هیچ داده‌ای به Alibaba ارسال نمی‌شود.</p>
+<div class="wan-grid">
+<form id="generator" class="wan-card">
+<h2>۱. صحنه را مشخص کنید</h2>
+<label for="prompt">شرح صحنه و حرکت دوربین</label>
+<textarea id="prompt" required maxlength="1500" rows="5" placeholder="مثلاً دوربین آرام از سمت راست به ورودی ساختمان نزدیک شود."></textarea>
+<button id="example" type="button" class="wan-example">نمونهٔ حرکت دوربین معماری</button>
+<label class="wan-upload" for="first-frame">رندر یا تصویر آغازین <small>اختیاری · PNG، JPEG یا WebP · حداکثر ۲ مگابایت</small><input type="file" id="first-frame" accept="image/png,image/jpeg,image/webp"></label>
+<div class="wan-options">
+<label>مدت<select id="duration"><option value="3">۳ ثانیه</option><option value="5" selected>۵ ثانیه</option><option value="8">۸ ثانیه</option></select></label>
+<label>کیفیت<select id="resolution"><option value="480P">۴۸۰p</option><option value="720P" selected>۷۲۰p</option><option value="1080P">۱۰۸۰p</option></select></label>
+<label>قاب<select id="ratio"><option value="16:9">افقی ۱۶:۹</option><option value="9:16">عمودی ۹:۱۶</option><option value="1:1">مربعی ۱:۱</option></select></label>
+</div>
+<label id="billing-box" hidden><input type="checkbox" id="billing"> می‌دانم این ساخت ممکن است هزینه داشته باشد و ورودی برای تولید ویدئو به Alibaba Cloud ارسال می‌شود.</label>
+<button id="generate" class="wan-primary" type="submit">پیش‌نمایش تنظیمات</button>
+</form>
+<section class="wan-card" aria-labelledby="out-title">
+<h2 id="out-title">۲. پیش‌نمایش و خروجی</h2>
+<div class="wan-stage"><span id="empty">فریم آغازین یا خروجی اینجا دیده می‌شود.</span><img id="image-preview" alt="فریم آغازین انتخاب‌شده" hidden><video id="output" controls playsinline preload="metadata" hidden></video></div>
+<p id="status" role="status" aria-live="polite">در حالت پیش‌نمایش فقط تنظیمات بررسی می‌شود؛ ویدئویی تولید نمی‌شود.</p>
+<a id="download" target="_blank" rel="noopener noreferrer" hidden>باز کردن ویدئو برای ذخیره (MP4)</a>
+</section>
+</div>
+<p class="wan-note">خروجی برای معرفی بصری پروژه است، نه نمایش دقیق جزئیات اجرایی. فقط تصویری را استفاده کنید که مجاز به ارسالش هستید.</p>
+</main>
+</body></html>
