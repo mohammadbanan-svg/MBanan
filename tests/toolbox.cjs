@@ -22,20 +22,22 @@ assert.match(page,/مدل سه‌بعدی و PDF یا DXF به معنی طراح
 const live=page.split('<div class="mb-tool-grid" id="toolbox-cards">')[1].split('</section>')[0];
 const pending=page.split('id="next-tools"')[1].split('</section>')[0];
 const ready=live.includes('href="./units.html"');
-assert.equal((live.match(/<article\b/g)||[]).length,ready?8:7);
+const expectedTools=(ready?8:7)+Number(live.includes('id="banan-media"'))+1;
+assert.match(live,/id="wan-video"[\s\S]*?href="\.\/wan-video\.html"/);
+assert.equal((live.match(/<article\b/g)||[]).length,expectedTools);
 assert.equal(ready,pending.includes('data-release-slot="units"')===false);
 if(!ready)assert.match(pending,/data-release-status="pending"[\s\S]*?هنوز منتشر نشده/);
 assert.ok(!/href="\.\/units\.html"/.test(pending));
 assert.equal((pending.match(/پیشنهادی · منتشر نشده/g)||[]).length,3);
 for(const value of page.matchAll(/\bhref="([^"]+)"/g)){
  const u=new URL(value[1],'https://example.test/toolbox.html');
- assert.equal(u.origin,'https://example.test');
+ if(u.origin!=='https://example.test'){assert.ok(['https://drive.google.com','https://t.me'].includes(u.origin),value[1]);continue;}
  const target=u.pathname.slice(1)||'index.html';
  assert.ok(fs.existsSync(path.join(root,target)),value[1]);
  if(u.hash)assert.ok(read(target).includes('id="'+u.hash.slice(1)+'"'),value[1]);
 }
 const rows=[...live.matchAll(/<article[^>]+data-category="([^"]+)" data-keywords="([^"]+)">([\s\S]*?)<\/article>/g)];
-assert.equal(rows.length,ready?8:7);
+assert.equal(rows.length,expectedTools);
 const mk=(props={})=>({...props,hidden:false,events:{},addEventListener(key,fn){this.events[key]=fn},focus(){this.focused=true}});
 function render(url){
  const form=mk({hidden:true}),query=mk({value:''}),area=mk({value:'all',options:['all','calc','file','field','reference'].map(value=>({value}))});
@@ -51,7 +53,8 @@ assert.equal(a.form.hidden,false);assert.equal(a.visible().length,ready?2:1);ass
 a.query.value='سیف';a.query.events.input();assert.equal(a.visible().length,ready?2:1);
 a.area.value='field';a.query.value='';a.area.events.change();assert.equal(a.visible().length,2);
 a.query.value='هیچ نتیجه تست';a.query.events.input();assert.equal(a.visible().length,0);assert.match(a.status.textContent,/پیدا نشد/);
-a.clear.events.click();assert.equal(a.visible().length,ready?8:7);assert.equal(a.query.focused,true);
+a.clear.events.click();assert.equal(a.visible().length,expectedTools);assert.equal(a.query.focused,true);
+const wan=render('?q=Wan&area=file');assert.equal(wan.visible().length,1);assert.match(wan.visible()[0].textContent,/ویدئوساز Wan/);
 const b=render('?q=٢٨٠٠');assert.ok(b.visible().some(c=>/اولویت/.test(c.textContent)===false&&c.dataset.category==='reference'));
 assert.ok(b.visible().length>=2);
 assert.match(read('assets/toolbox.css'),/@media\(max-width:640px\)/);
